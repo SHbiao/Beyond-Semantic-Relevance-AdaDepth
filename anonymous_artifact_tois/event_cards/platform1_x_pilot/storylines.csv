@@ -1,0 +1,3 @@
+storyline_id,storyline_name,description,domain,time_span,source_ids
+SL22_ARGENTINA_QATAR_2022,Argentina at Qatar 2022,Argentina's 2022 FIFA World Cup path from the opening Saudi Arabia upset to the final victory over France.,football,2022-11-22 to 2022-12-18,"[""SRC22_01_FIFA_ARG_KSA"", ""SRC22_02_FIFA_NED_ARG"", ""SRC22_03_FIFA_ARG_FRA""]"
+SL26_ARGENTINA_WC_2026,Argentina at World Cup 2026,"Argentina's 2026 FIFA World Cup title-defense run, frozen at the July 15 semifinal win over England.",football,2026-06-17 to 2026-07-15,"[""SRC26_01_FIFA_ARG_ALG"", ""SRC26_02_FIFA_ARG_EGY"", ""SRC26_03_AP_ENG_ARG""]"

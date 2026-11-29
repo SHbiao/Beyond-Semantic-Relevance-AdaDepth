@@ -1,0 +1,54 @@
+{
+  "sealed_at": "2026-11-29T15:44:26+08:00",
+  "scope": "TOIS Stage-2 Blind Reserve-160 (72 leaf cands)",
+  "files": {
+    "adadepth_m7b_hn_reserve_72_PRE_GOLD.csv": {
+      "bytes": 7003,
+      "sha256": "a412ff4ce409e823f82478ea122d385a4bcdfa19e76b66d5c69b85613819a406"
+    },
+    "adadepth_m4b_hn_reserve_72_PRE_GOLD.csv": {
+      "bytes": 7061,
+      "sha256": "c7ea0679e7d23d512249b26d73fa4d12db9caa14eeb90181eea9fc31475c3600"
+    },
+    "nli_deberta_hn_all.jsonl": {
+      "bytes": 61057,
+      "sha256": "994734c71594730d4351655a53dae3d6ffdeadd68614989bbbdea0135d63c0e3"
+    },
+    "nli_bart_hn_all.jsonl": {
+      "bytes": 61338,
+      "sha256": "96c13791bdde5ac4b6e4f119fdfe34784227aa48d7a40cdb86de578669216293"
+    },
+    "bi_bge_large_hn_all.jsonl": {
+      "bytes": 22808,
+      "sha256": "49345d1494be708873ee3ef93d4c1afe315f1b64b59cc7a04bf7553040212681"
+    },
+    "ce_minilm_hn_all.jsonl": {
+      "bytes": 20591,
+      "sha256": "896b26d52e073d79618b640b6a4f9cf9dca959d76166d983091bd427c4675a82"
+    },
+    "m7b_hns_direct.jsonl": {
+      "bytes": 18090,
+      "sha256": "21f7ef2c69c9be92d4e17b750a7e6ef86dd27f09da38101b6697d2db3c5fd261"
+    },
+    "m7b_hns_sym_nli.jsonl": {
+      "bytes": 26928,
+      "sha256": "06fc49365a682ca878304460be9aa6cbddc88ed710599791be0154711713905f"
+    },
+    "m7b_hns_layer_sim.jsonl": {
+      "bytes": 124343,
+      "sha256": "712c7ee5881f597e682939e133121e54d9e0298395aa64eaf2281e8a4be956b8"
+    },
+    "m4b_hns_direct.jsonl": {
+      "bytes": 18053,
+      "sha256": "14a574b426dfdfa92e190fc34401be481cd58a46555684dae75ef9a4d59ab822"
+    },
+    "m4b_hns_sym_nli.jsonl": {
+      "bytes": 26312,
+      "sha256": "a222699b22d4606bcf4b8db3932c4dca3789b3fadd3057d6f28ce0dae2aafc74"
+    },
+    "m4b_hns_layer_sim.jsonl": {
+      "bytes": 124197,
+      "sha256": "b7cfdcecd2e025eec55c2de112396fd1c83adc4a4cad2764a83cfcd153aca778"
+    }
+  }
+}

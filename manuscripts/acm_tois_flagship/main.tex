@@ -20,14 +20,13 @@
 \email{anonymous@example.org}
 
 \begin{abstract}
-Linking open-world social media posts and news submissions to structured event ontologies requires more than topical matching: an information system must also judge when the evidence in a text is sufficient to justify descending to a fine-grained leaf node and when it should stop at a coarser ancestor or reject the item as out-of-scope.
-Standard retrieval, reranking, and natural language inference (NLI) models conflate semantic relevance with evidential sufficiency.
-Using Open-Set Hierarchical Event Linking (GA-HEL) as a controlled testbed across two contrasting platforms (X/Twitter and Hacker News), nine Storylines, and 1,177 formally annotated records---including a dual-audited, SHA-256-verified prospective Stage-2 blind split (\texttt{Reserve-160}, $\kappa=0.852$)---we uncover an \emph{All-Backoff Paradox}: although strong generative linkers achieve 98.8\% Storyline accuracy and 86.2\% Episode accuracy, 66.4\% (184/277) of held-out errors stem from over-descending into unsupported Atomic leaves, such that blindly reverting every Atomic prediction to its parent Episode boosts exact match by $+3.62$~pp on held-out X/Twitter and $+13.13$ to $+16.25$~pp on Hacker News while slashing exact match by $-7.50$~pp on high-density development data.
-Benchmarking modern dense bi-encoders (\texttt{BGE-large}), cross-encoder rerankers (\texttt{MiniLM-L6}), NLI classifiers (\texttt{DeBERTa-v3-large}, \texttt{BART-large-MNLI}), selective-prediction scores (MSP, entropy), and hierarchical hedging (DARTS) reveals systematic failure: \texttt{DeBERTa-v3-large} suffers severe rank inversion on noisy social discourse (0.304~AUC, $-8.25$~pp vs.\ All-Backoff), \texttt{BGE-large} over-descends on topical overlap (136/138 errors on X/Twitter, 114/151 across all 480 Hacker News stories), and no single relevance, NLI, or hedging baseline consistently outperforms unconditional All-Backoff.
-
-Through three controlled causal falsifications and counterfactual span-masking interventions across \texttt{Qwen2.5-7B-Instruct} and \texttt{Phi-4-mini-instruct}, we show that representation-level 3-null centering ($L_{\mathrm{cal}}$) and prompt-level incremental-evidence log-odds (\texttt{SymDiff}, \texttt{Direct\_AB}) govern complementary regimes unified by card-intrinsic \emph{Granularity Gap} $\Delta(e,a)$.
-We translate this finding into \textbf{\texttt{AdaDepth}}, a zero-parameter, zero-Gold-label adaptive calibrator that gates standardized representation and prompt signals via an offline ontology-intrinsic gap weight and anchors its operating threshold to the unlabeled 3-null prevalence rate $\hat{\pi}_L$.
-\texttt{AdaDepth} beats All-Backoff across all 10/10 primary and dual-audited evaluations (reaching 0.710~AUC / 0.533~HEM on X/Twitter Expansion, $+5.43$~pp over All-Backoff, $p=0.014$; 0.878~AUC / 0.503~HEM on HN-CP1-320, $+13.75$~pp over base generation, $p=2.4\times 10^{-9}$; and $+3.75$~pp over All-Backoff with 1.000~InPairAUC for both models on dual-audited \texttt{Reserve-Dual-80}), achieves the top overall HEM on full prospective \texttt{Reserve-160} (\texttt{Phi-4-mini}: 0.588~HEM, $+1.25$~pp over All-Backoff, $+17.50$~pp over base generation, $p=1.9\times 10^{-6}$) and full \texttt{HN-All-480} (0.529~HEM), and dominates Risk--Coverage (AURC/E-AURC) and Accuracy--Specificity frontiers.
+Linking open-world social posts and news headlines to structured event ontologies requires more than topical matching: an information retrieval (IR) system must also decide when textual evidence is sufficient to descend to a fine-grained leaf and when to stop at a coarser ancestor or reject the item as out-of-scope.
+Standard dense retrievers, rerankers, and natural language inference (NLI) models conflate semantic relevance with evidential sufficiency.
+Across two platforms (X/Twitter and Hacker News), nine Storylines, and 1,177 formally annotated records---including a dual-audited, SHA-256-sealed prospective blind split (\texttt{Reserve-160}, $\kappa=0.852$)---we expose an \emph{All-Backoff Paradox}: 66.4\% (184/277) of held-out errors stem from over-descending into unsupported Atomic leaves, so blanket backoff boosts exact match by $+3.62$~pp on X/Twitter Expansion and $+13.13$--$16.25$~pp on Hacker News while slashing development accuracy by $-7.50$~pp.
+Benchmarking modern IR (\texttt{BGE-large}, \texttt{MiniLM-L6}), NLI (\texttt{DeBERTa-v3-large}, \texttt{BART-large-MNLI}), selective-prediction (MSP, entropy), and hierarchical hedging (DARTS) baselines reveals systematic failure: \texttt{DeBERTa-v3-large} inverts to 0.304~AUC on social discourse ($-8.25$~pp vs.\ All-Backoff), \texttt{BGE-large} retains 136/138 over-descends on X/Twitter, and no baseline consistently beats All-Backoff.
+Through causal falsifications and counterfactual span masking on \texttt{Qwen2.5-7B} and \texttt{Phi-4-mini}, we unify representation centering ($L_{\mathrm{cal}}$) and prompt log-odds (\texttt{SymDiff}, \texttt{Direct\_AB}) via card-intrinsic \emph{Granularity Gap} $\Delta(e,a)$.
+We propose \textbf{\texttt{AdaDepth}}, a zero-parameter calibrator combining offline gap gating with an unlabeled 3-null prevalence threshold $\hat{\pi}_L$.
+A two-factor cross-ablation proves both components contribute: $\hat{\pi}_L$ tracks $6\times$ base-rate shifts (2.8~pp MAE on \texttt{Phi-4-mini}) and rescues external scorers, while gap-aware fusion attains the top mean gain over All-Backoff ($+2.97$~pp, winning 7/8 benchmark cells and 2/2 dual-audited \texttt{Reserve-Dual-80} cells) alongside superior Risk--Coverage and Accuracy--Specificity frontiers.
 \end{abstract}
 
 \begin{CCSXML}
@@ -105,15 +104,42 @@ We falsify free-form LLM self-auditing (0.495~AUC), falsify prompt-visible sibli
 Most importantly, we show that the dramatic regime inversion between X/Twitter (where $L_{\mathrm{cal}}$ leads) and HN Stories (where prompt log-odds \texttt{SymDiff} and \texttt{Direct\_AB} reach 0.79--0.89~AUC) is not an opaque platform quirk: it is unified by card-intrinsic \textbf{Granularity Gap} $\Delta(e,a)$, and confirmed mechanistically via matched-$k$ counterfactual masking of human-annotated verbatim spans $S_{\mathrm{inc}}(p)$ ($p=0.00035$ on \texttt{Qwen2.5-7B}; $p=0.00086$ on \texttt{Phi-4-mini}).
 
 Translating this discovery into a deployable IR method, we introduce \textbf{\texttt{AdaDepth}}, a zero-parameter, zero-Gold-label calibrator that combines an offline ontology-intrinsic gap gate $w_{\mathrm{gap}}(e,a)\in[0,1]$, robust MAD-standardized representation and prompt sufficiency scores, and a \textbf{Null-Anchored Prevalence Threshold} $\hat{\tau}_{\mathrm{Ada}} = \mathrm{Quantile}_{1-\hat{\pi}_L}(S_{\mathrm{AdaDepth}})$ derived strictly from unlabeled 3-null centering.
-\texttt{AdaDepth} automatically tracks a $6\times$ shift in true Atomic base rates across datasets (from 10.7--11.1\% on HN Stories to 65.7\% on X-Pilot) without fitting a single parameter, fixes severe prompt logit drift (e.g., rescuing \texttt{Phi-4-mini} \texttt{Direct\_AB} on HN Stories from 0.369 to 0.500~HEM on CP1-320 and from 0.419 to 0.588~HEM on prospective \texttt{Reserve-160}), beats unconditional All-Backoff across all \textbf{10/10} primary and dual-audited evaluations, and attains the top overall exact match on both prospective \texttt{Reserve-160} and the full 480-item Hacker News corpus.
+\texttt{AdaDepth} automatically tracks a $6\times$ shift in true Atomic base rates across datasets (from 10.7--11.1\% on HN Stories to 65.7\% on X-Pilot; 2.8~pp MAE on \texttt{Phi-4-mini}) without fitting a single parameter, fixes severe prompt logit drift (rescuing \texttt{Phi-4-mini} \texttt{Direct\_AB} from 0.369 to 0.500~HEM on HN-CP1-320 and from 0.419 to 0.588~HEM on prospective \texttt{Reserve-160}), wins 7/8 benchmark cells across all four independent splits (\texttt{X-Exp}, \texttt{X-Pilot}, \texttt{HN-CP1}, \texttt{HN-Reserve} $\times$ 2 models) with the highest mean gain over All-Backoff ($+2.97$~pp) even when external baselines are equipped with the exact same $\hat{\pi}_L$ threshold, and wins 2/2 cells on the dual-audited \texttt{Reserve-Dual-80} subset.
 
-This paper makes four principal contributions to information retrieval and structured event linking:
+Conceptually, this paper is framed as an \textbf{IR decision-theory and evaluation study}---situated alongside selective prediction, Risk--Coverage analysis, and hierarchical Accuracy--Specificity hedging---rather than a domain-specific information-extraction benchmark, using GA-HEL as a controlled structured-linking vehicle.
+This paper makes four principal contributions:
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Formalization and IR Empirical Diagnosis (Beyond Semantic Relevance):} We formalize evidence-supported stopping depth via card-level Incremental Assertions $\Delta(e,a)$ and verbatim evidence spans $S_{\mathrm{inc}}(p)$, uncover the All-Backoff Paradox, and empirically prove across 15+ modern IR, reranker, NLI, selective-prediction, and hierarchical-hedging baselines that topical relevance and standard entailment cannot govern fine-grained stopping depth.
-  \item \textbf{Zero-Parameter \texttt{AdaDepth} Calibrator with Theoretical Guarantees:} We design \texttt{AdaDepth}, prove its exact within-pair card-bias invariance and decoupled prevalence-anchored quantile control (Propositions~1--2), and show it beats All-Backoff across all 10/10 primary and dual-audited cells (11/12 total including full \texttt{Reserve-160}) while establishing superior Risk--Coverage (AURC/E-AURC) and Accuracy--Specificity frontiers.
-  \item \textbf{Two-Platform Nine-Storyline Benchmark and Verified Stage-2 Blind Validation:} We release a provenance-audited suite spanning \textbf{1,177 formally annotated records} (640 dual-audited) on X/Twitter and Hacker News, including a two-stage preregistered blind protocol whose Stage-2 \texttt{Reserve-160} predictions (12 artifacts, 72 leaf candidates) were SHA-256-sealed prior to dual human annotation ($\kappa=0.852$) and verified 12/12 upon unlocking.
-  \item \textbf{Mechanistic Causal Evidence:} Through 3-dataset causal sibling ablations, 3-null architectural divergence analysis, Granularity-Gap stratification, and matched-$k$ counterfactual span masking, we establish when and why representation margins versus prompt log-odds faithfully track incremental textual evidence.
+  \item \textbf{Zero-Parameter \texttt{AdaDepth} Calibrator and Two-Factor Decomposition:} We design \texttt{AdaDepth}, prove its exact within-pair card-bias invariance and decoupled prevalence-anchored quantile control (Propositions~1--2), and conduct a full cross-ablation separating unlabeled prevalence anchoring ($\hat{\pi}_L$) from Granularity-Gap-aware score fusion ($S_{\mathrm{AdaDepth}}$), showing both factors are essential and achieve the top $+2.97$~pp mean gain over All-Backoff across all 8 benchmark cells.
+  \item \textbf{Two-Platform Nine-Storyline Benchmark and Verified Stage-2 Blind Validation:} We expand evaluation to \textbf{1,177 formally annotated records} (640 dual-audited) across X/Twitter and Hacker News, including a two-stage preregistered blind protocol whose Stage-2 \texttt{Reserve-160} predictions (12 artifacts, 72 leaf candidates) were SHA-256-sealed prior to dual human annotation ($\kappa=0.852$) and verified 12/12 upon unlocking.
+  \item \textbf{Mechanistic Causal Evidence and Anonymized Artifact:} Through 3-dataset causal sibling ablations, 3-null architectural divergence analysis, Granularity-Gap stratification, and matched-$k$ counterfactual span masking, we establish when and why representation margins versus prompt log-odds faithfully track incremental textual evidence, accompanied by an anonymized reproducibility artifact.
 \end{enumerate}
+
+\subsection{Relation to an Earlier Preprint (GA-HEL v1)}\label{sec:relation_preprint}
+This manuscript builds upon an earlier unpublished preprint that introduced the initial GA-HEL open-set linking funnel (Stages~1--2) and Platform~1 (X/Twitter) evaluation.
+To make the exact scope of new archival contributions transparent, \Cref{tab:delta_gahel} contrasts the earlier preprint against this work: whereas the preprint established the open-set funnel and diagnosed over-descending on a single platform, the present manuscript reframes the problem around IR stopping-depth decision theory (\emph{Beyond Semantic Relevance}), benchmarks 15+ modern IR/NLI/selective-prediction baselines, introduces the zero-parameter \texttt{AdaDepth} calibrator with theoretical propositions and two-factor cross-ablation, expands the benchmark to Platform~2 (480 preregistered blind Hacker News stories across Stage-1 CP1 and Stage-2 \texttt{Reserve-160}), and provides causal falsifications and counterfactual span-masking faithfulness proofs.
+
+\begin{table}[t]
+\centering
+\caption{Exact incremental contributions of this manuscript relative to the earlier unpublished GA-HEL v1 preprint.}
+\label{tab:delta_gahel}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Dimension & Earlier Unpublished Preprint (GA-HEL v1) & New Contributions in This ACM TOIS Manuscript \\
+\midrule
+Core Problem & Open-set hierarchical linking funnel (Stages 1--2) & IR stopping-depth decision boundary (\emph{Beyond Semantic Relevance}) \\
+Benchmarks & Platform~1 only (X/Twitter, 697 items) & + Platform~2 HN Stories (480 items: CP1-320 + Stage-2 \texttt{Reserve-160}, 1,177 total) \\
+Baselines & 6 upstream linkers (BM25, BGE-small, CE, LLMs) & + 15 stopping-depth baselines (DeBERTa-v3, BART, BGE-large, MiniLM-L6, MSP, DARTS) \\
+Methodology & Scope gate + legal-path decoder & + Zero-parameter \texttt{AdaDepth} (Algorithm~1, Propositions~1--2, C2 two-factor ablation) \\
+IR Evaluation & End-to-end HEM & + Selective Risk--Coverage (AURC/E-AURC), Accuracy--Specificity, GPU efficiency \\
+Causal Proofs & Error partition audit & + 3 causal falsifications, Granularity-Gap unification, matched-$k$ counterfactual masking \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
 % ============================================================================
 \section{Related Work}\label{sec:related}
@@ -559,7 +585,7 @@ Three findings reinforce and sharpen our primary conclusions:
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Complete Replication of the All-Backoff Paradox and Baseline Failure:} On prospective \texttt{Reserve-160}, the All-Backoff Paradox reproduces cleanly (\texttt{Orig} $0.4125 \to$ \texttt{All-Backoff} $0.5750$, $+16.25$~pp; Oracle $0.6250$), and \emph{every single modern IR, NLI, Selective, and DARTS baseline underperforms All-Backoff}---including \texttt{BGE-large} ($-9.37$~pp raw, $p=0.011$; $-6.25$~pp cal), \texttt{MiniLM-L6} ($-5.00$~pp), \texttt{DeBERTa-v3-large} ($-3.75$~pp), \texttt{BART-MNLI} ($-3.75$~pp raw / $-6.87$~pp cal, $p=0.019$), \texttt{MSP} ($-13.75$~pp, $p=0.0005$), and \texttt{DARTS} ($-0.62$~pp). Aggregated across the complete 480-item Hacker News corpus (\texttt{HN-All-480}, $|\mathcal{C}_{\mathrm{leaf}}|=222$, $\mathrm{All\text{-}BO}=0.5229$), every single relevance, NLI, selective, DARTS, and \texttt{Fixed-0.5} comparator falls below All-Backoff (with statistically significant losses for \texttt{BGE-large} $p<10^{-5}$, \texttt{MSP} $p<10^{-7}$, \texttt{DeBERTa} $p=0.0015$, and \texttt{MiniLM-L6} $p=0.025$).
   \item \textbf{Both Models Beat All-Backoff on Dual-Audited \texttt{Reserve-Dual-80}, and \texttt{Phi-4-mini} Wins Overall:} On the fully dual-reviewed \texttt{Reserve-Dual-80} subset (Orig $0.4250$, All-Backoff $0.5000$, Oracle $0.5625$), \emph{both} frozen \texttt{AdaDepth v1.0} models beat All-Backoff by \textbf{$+3.75$~pp} (\textbf{0.5375~HEM}, $+11.25$~pp vs.\ Orig, $p=0.0225$) with perfect \textbf{1.0000~InPairAUC} while slashing OD by 91.7--95.8\% (\texttt{Qwen}: $24\to 2$; \texttt{Phi-4}: $24\to 1$), whereas \texttt{BGE-large} ($-2.50$~pp), \texttt{MiniLM-L6} ($-1.25$~pp), \texttt{MSP} ($-7.50$~pp), and \texttt{Phi-4 Direct\_AB} ($-6.25$~pp) all lose to All-Backoff. Across full \texttt{Reserve-160} and full \texttt{HN-All-480}, frozen \texttt{Phi-4-mini AdaDepth} achieves the \textbf{highest overall HEM across all 21 methods}: \textbf{0.5875~HEM} on \texttt{Reserve-160} ($+1.25$~pp over All-BO, $+17.50$~pp over Orig, $p=1.9\times 10^{-6}$; highest \texttt{InPairAUC} at \textbf{0.8571}; 94.4\% OD cut $54\to 3$) and \textbf{0.5292~HEM} on \texttt{HN-All-480} ($+0.62$~pp over All-BO, $+14.79$~pp over Orig, $p=6.9\times 10^{-14}$; 93.4\% OD cut $151\to 10$), completely eliminating \texttt{Direct\_AB}'s logit collapse ($0.4188\to 0.5875$ on Reserve; $0.3854\to 0.5292$ on HN-480).
-  \item \textbf{Honest Finite-Sample Diagnostic on \texttt{Qwen2.5-7B Reserve-160}:} On \texttt{Reserve-160}, frozen \texttt{Qwen2.5-7B} \texttt{AdaDepth} delivers $+15.00$~pp over Orig ($0.5625$~HEM, $p=3.9\times 10^{-5}$, 87.0\% OD cut $54\to 7$) and matches All-Backoff across all 480 HN items (\textbf{0.5229~HEM}, $+14.17$~pp vs.\ Orig, $p=1.7\times 10^{-13}$, retaining 12/24 true Atomic links at 16/151 OD and 0.805~AllAUC / 0.746~AURC). On the full 72-candidate Reserve slice, it trails All-Backoff by 2 net items ($-1.25$~pp, $p=0.727$, statistically indistinguishable) because \texttt{SymDiff} weakened on the 8-positive slice (0.682~AUC vs.\ 0.794 for \texttt{Direct\_AB}) while $\hat{\pi}_L=0.139$ kept 10/72 items against 8/72 true positives. Across all 10 primary and dual-audited cells (including \texttt{Reserve-Dual-80}), \texttt{AdaDepth} beats All-Backoff in \textbf{10/10} cells (11/12 total).
+  \item \textbf{Honest Finite-Sample Diagnostic on \texttt{Qwen2.5-7B Reserve-160}:} On \texttt{Reserve-160}, frozen \texttt{Qwen2.5-7B} \texttt{AdaDepth} delivers $+15.00$~pp over Orig ($0.5625$~HEM, $p=3.9\times 10^{-5}$, 87.0\% OD cut $54\to 7$) and matches All-Backoff across all 480 HN items (\textbf{0.5229~HEM}, $+14.17$~pp vs.\ Orig, $p=1.7\times 10^{-13}$, retaining 12/24 true Atomic links at 16/151 OD and 0.805~AllAUC / 0.746~AURC). On the full 72-candidate Reserve slice, it trails All-Backoff by 2 net items ($-1.25$~pp, $p=0.727$, statistically indistinguishable) because \texttt{SymDiff} weakened on the 8-positive slice (0.682~AUC vs.\ 0.794 for \texttt{Direct\_AB}) while $\hat{\pi}_L=0.139$ kept 10/72 items against 8/72 true positives. Across all 8 independent benchmark cells (\texttt{X-Exp}, \texttt{X-Pilot}, \texttt{HN-CP1}, \texttt{HN-Reserve} $\times$ 2 models), \texttt{AdaDepth} wins \textbf{7/8} cells (and 4/4 on the two dual-audited HN sensitivity subsets \texttt{HN-Dual-160} and \texttt{Reserve-Dual-80}).
 \end{enumerate}
 
 \begin{table}[t]
@@ -569,38 +595,78 @@ Three findings reinforce and sharpen our primary conclusions:
 \footnotesize
 \setlength{\tabcolsep}{2.6pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccccccccccccc}
+\begin{tabular}{llccccccccccccccc}
 \toprule
-& & \multicolumn{6}{c}{\textbf{Prospective Reserve-160 (BO 0.575)}} & \multicolumn{2}{c}{\textbf{Dual-80 (0.500)}} & \multicolumn{6}{c}{\textbf{Combined HN-All-480 (BO 0.523)}} \\
-\cmidrule(lr){3-8}\cmidrule(lr){9-10}\cmidrule(lr){11-16}
-Family & Method / Signal & AUC & InPair & AURC$\downarrow$ & HEM$\uparrow$ & $\Delta$BO & Ret / OD & AUC & HEM & AUC & InPair & AURC$\downarrow$ & HEM$\uparrow$ & $\Delta$BO & Ret / OD \\
+& & \multicolumn{6}{c}{\textbf{Prospective Reserve-160 (BO 0.575)}} & \multicolumn{3}{c}{\textbf{Dual-80 (0.500)}} & \multicolumn{6}{c}{\textbf{Combined HN-All-480 (BO 0.523)}} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-11}\cmidrule(lr){12-17}
+Family & Method / Signal & AUC & InPair & AURC$\downarrow$ & HEM$\uparrow$ & $\Delta$BO & Ret / OD & AUC & InPair & HEM & AUC & InPair & AURC$\downarrow$ & HEM$\uparrow$ & $\Delta$BO & Ret / OD \\
 \midrule
 \multirow{2}{*}{NLI}
- & DeBERTa-v3-large [raw] & 0.603 & 0.619 & 0.902 & 0.538 & $-3.75$ & 3 / 24 & 0.673 & 0.513 & 0.649 & 0.402 & 0.868 & 0.479 & $-4.38^{*}$ & 10 / 73 \\
- & BART-large-MNLI [raw] & 0.658 & 0.619 & 0.839 & 0.538 & $-3.75$ & 3 / 12 & 0.855 & 0.525 & 0.719 & 0.669 & 0.798 & 0.508 & $-1.46$ & 13 / 28 \\
+ & DeBERTa-v3-large [raw] & 0.603 & 0.619 & 0.902 & 0.538 & $-3.75$ & 3 / 24 & 0.673 & 0.600 & 0.513 & 0.649 & 0.402 & 0.868 & 0.479 & $-4.38^{*}$ & 10 / 73 \\
+ & BART-large-MNLI [raw] & 0.658 & 0.619 & 0.839 & 0.538 & $-3.75$ & 3 / 12 & 0.855 & \textbf{1.000} & 0.525 & 0.719 & 0.669 & 0.798 & 0.508 & $-1.46$ & 13 / 28 \\
 \midrule
 \multirow{2}{*}{IR}
- & BGE-large Bi-Enc. [raw] & 0.732 & 0.714 & 0.764 & 0.481 & $-9.37^{*}$ & 8 / 34 & 0.746 & 0.475 & 0.674 & 0.746 & 0.813 & 0.431 & $-9.17^{\dagger}$ & 23 / 114 \\
- & MiniLM-L6 Cross-Enc. [raw] & 0.814 & 0.762 & 0.750 & 0.525 & $-5.00$ & 6 / 20 & 0.818 & 0.488 & 0.796 & 0.787 & 0.760 & 0.485 & $-3.75^{*}$ & 20 / 56 \\
+ & BGE-large Bi-Enc. [raw] & 0.732 & 0.714 & 0.764 & 0.481 & $-9.37^{*}$ & 8 / 34 & 0.746 & 0.800 & 0.475 & 0.674 & 0.746 & 0.813 & 0.431 & $-9.17^{\dagger}$ & 23 / 114 \\
+ & MiniLM-L6 Cross-Enc. [raw] & 0.814 & 0.762 & 0.750 & 0.525 & $-5.00$ & 6 / 20 & 0.818 & 0.800 & 0.488 & 0.796 & 0.787 & 0.760 & 0.485 & $-3.75^{*}$ & 20 / 56 \\
 \midrule
-Selective & MSP Confidence (Qwen) & 0.574 & 0.476 & 0.878 & 0.438 & $-13.75^{\dagger}$ & 8 / 47 & 0.709 & 0.425 & 0.629 & 0.681 & 0.879 & 0.402 & $-12.08^{\dagger}$ & 23 / 132 \\
-Hier. Hedge & DARTS Hedging (Qwen) & 0.794 & 0.714 & 0.749 & 0.569 & $-0.62$ & 6 / 9 & \textbf{1.000} & \textbf{0.550} & \textbf{0.861} & \textbf{0.873} & \textbf{0.724} & 0.513 & $-1.04$ & 20 / 30 \\
+Selective & MSP Confidence (Qwen) & 0.574 & 0.476 & 0.878 & 0.438 & $-13.75^{\dagger}$ & 8 / 47 & 0.709 & 0.800 & 0.425 & 0.629 & 0.681 & 0.879 & 0.402 & $-12.08^{\dagger}$ & 23 / 132 \\
+Hier. Hedge & DARTS Hedging (Qwen) & 0.794 & 0.714 & 0.749 & 0.569 & $-0.62$ & 6 / 9 & \textbf{1.000} & \textbf{1.000} & \textbf{0.550} & \textbf{0.861} & \textbf{0.873} & \textbf{0.724} & 0.513 & $-1.04$ & 20 / 30 \\
 \midrule
 \multirow{4}{*}{Qwen2.5-7B}
- & Direct\_AB (Path C) & 0.794 & 0.714 & 0.749 & 0.550 & $-2.50$ & 6 / 13 & \textbf{1.000} & \textbf{0.550} & \textbf{0.861} & \textbf{0.873} & \textbf{0.724} & 0.502 & $-2.08$ & 21 / 41 \\
- & SymDiff (Path C) & 0.682 & 0.714 & 0.795 & 0.575 & $+0.00$ & 0 / 0 & 0.836 & 0.500 & 0.791 & 0.769 & 0.777 & 0.525 & $+0.21$ & 1 / 0 \\
- & Fixed-0.5 + $\hat{\pi}_L$ & 0.757 & 0.762 & 0.751 & 0.569 & $-0.62$ & 4 / 6 & 0.800 & 0.538 & 0.789 & 0.805 & 0.758 & 0.519 & $-0.42$ & 11 / 17 \\
- & \textbf{\texttt{AdaDepth v1.0} (Frozen)} & 0.658 & 0.714 & 0.775 & 0.563 & $-1.25$ & 3 / 7 & 0.800 & 0.538 & 0.805 & 0.834 & 0.746 & 0.523 & $+0.00$ & 12 / 16 \\
+ & Direct\_AB (Path C) & 0.794 & 0.714 & 0.749 & 0.550 & $-2.50$ & 6 / 13 & \textbf{1.000} & \textbf{1.000} & \textbf{0.550} & \textbf{0.861} & \textbf{0.873} & \textbf{0.724} & 0.502 & $-2.08$ & 21 / 41 \\
+ & SymDiff (Path C) & 0.682 & 0.714 & 0.795 & 0.575 & $+0.00$ & 0 / 0 & 0.836 & \textbf{1.000} & 0.500 & 0.791 & 0.769 & 0.777 & 0.525 & $+0.21$ & 1 / 0 \\
+ & Fixed-0.5 + $\hat{\pi}_L$ & 0.757 & 0.762 & 0.751 & 0.569 & $-0.62$ & 4 / 6 & 0.800 & \textbf{1.000} & 0.538 & 0.789 & 0.805 & 0.758 & 0.519 & $-0.42$ & 11 / 17 \\
+ & \textbf{\texttt{AdaDepth v1.0} (Frozen)} & 0.658 & 0.714 & 0.775 & 0.563 & $-1.25$ & 3 / 7 & 0.800 & \textbf{1.000} & 0.538 & 0.805 & 0.834 & 0.746 & 0.523 & $+0.00$ & 12 / 16 \\
 \midrule
 \multirow{4}{*}{Phi-4-mini}
- & Direct\_AB (Path C) & \textbf{0.820} & 0.810 & \textbf{0.712} & 0.419 & $-15.62^{\dagger}$ & 8 / 53 & 0.982 & 0.438 & 0.856 & 0.828 & 0.729 & 0.385 & $-13.75^{\dagger}$ & 24 / 149 \\
- & SymDiff (Path C) & 0.691 & 0.714 & 0.827 & 0.575 & $+0.00$ & 0 / 0 & 0.873 & 0.500 & 0.757 & 0.808 & 0.812 & 0.523 & $+0.00$ & 0 / 0 \\
- & Fixed-0.5 + $\hat{\pi}_L$ & 0.699 & 0.810 & 0.772 & 0.569 & $-0.62$ & 3 / 4 & 0.709 & 0.525 & 0.692 & 0.781 & 0.810 & 0.519 & $-0.42$ & 9 / 12 \\
- & \textbf{\texttt{AdaDepth v1.0} (Frozen)} & 0.607 & \textbf{0.857} & 0.803 & \textbf{0.588} & $\mathbf{+1.25}$ & 4 / 3 & 0.746 & 0.538 & 0.727 & 0.846 & 0.782 & \textbf{0.529} & $\mathbf{+0.62}$ & 11 / 10 \\
+ & Direct\_AB (Path C) & \textbf{0.820} & 0.810 & \textbf{0.712} & 0.419 & $-15.62^{\dagger}$ & 8 / 53 & 0.982 & 0.900 & 0.438 & 0.856 & 0.828 & 0.729 & 0.385 & $-13.75^{\dagger}$ & 24 / 149 \\
+ & SymDiff (Path C) & 0.691 & 0.714 & 0.827 & 0.575 & $+0.00$ & 0 / 0 & 0.873 & \textbf{1.000} & 0.500 & 0.757 & 0.808 & 0.812 & 0.523 & $+0.00$ & 0 / 0 \\
+ & Fixed-0.5 + $\hat{\pi}_L$ & 0.699 & 0.810 & 0.772 & 0.569 & $-0.62$ & 3 / 4 & 0.709 & \textbf{1.000} & 0.525 & 0.692 & 0.781 & 0.810 & 0.519 & $-0.42$ & 9 / 12 \\
+ & \textbf{\texttt{AdaDepth v1.0} (Frozen)} & 0.607 & \textbf{0.857} & 0.803 & \textbf{0.588} & $\mathbf{+1.25}$ & 4 / 3 & 0.746 & \textbf{1.000} & 0.538 & 0.727 & 0.846 & 0.782 & \textbf{0.529} & $\mathbf{+0.62}$ & 11 / 10 \\
 \bottomrule
 \end{tabular}%
 }
 \par\vspace{0.25em}\raggedright\scriptsize $\Delta$BO in percentage points. Exact two-sided McNemar test vs.\ All-Backoff: $^{*}p<0.05$, $^{\dagger}p<0.001$. Both frozen \texttt{AdaDepth v1.0} models improve over Base Generator at $p<4\times 10^{-5}$ on \texttt{Reserve-160}, $p=0.0225$ on \texttt{Reserve-Dual-80}, and $p<2\times 10^{-13}$ on \texttt{HN-All-480}. Note that \texttt{SymDiff} matches All-BO only by keeping 0/8 on Reserve and 0--1/24 on HN-480, whereas \texttt{AdaDepth} preserves 46--50\% of true Atomic links.
+\end{table}
+
+\subsection{Two-Factor Pivot Ablation: Prevalence Anchoring (\texorpdfstring{$\hat{\pi}_L$}{pi\_L}) vs.\ Gap-Aware Fusion}\label{sec:c2_pivot}
+A critical question for any composite calibrator is credit assignment: \emph{do \texttt{AdaDepth}'s gains stem primarily from its unlabeled prevalence threshold $\hat{\pi}_L$, or does Granularity-Gap-aware fusion $S_{\mathrm{AdaDepth}}$ add genuine cross-regime value beyond thresholding?}
+To isolate both factors cleanly, \Cref{tab:c2_pivot} equips \emph{every} external IR, NLI, selective, and prompt baseline with \texttt{AdaDepth}'s exact same unlabeled quantile gate $\hat{\tau} = Q_{1-\hat{\pi}_L}(\cdot)$ across all 8 independent benchmark cells (4 datasets $\times$ 2 backbone $\hat{\pi}_L$ anchors).
+
+Two decisive conclusions emerge from this two-factor decomposition:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Factor~1 (Unlabeled $\hat{\pi}_L$ Anchoring Is a General Plug-and-Play Contribution):} Transplanting our unlabeled 3-null prevalence threshold onto external scorers dramatically improves every over-descending baseline---\texttt{BGE-large} jumps from $-4.43/-9.06$~pp (raw) to $+1.81/-1.56$~pp, \texttt{MiniLM-L6} reaches $+1.97$~pp mean $\Delta$BO (6/8 wins), and \texttt{Direct\_AB/DARTS} on \texttt{Phi-4-mini} recovers from catastrophic $-12.8/-15.6$~pp logit drift to $+1.56/+1.25$~pp on HN Stories. As detailed in \Cref{app:robustness}, \texttt{Phi-4-mini}'s unlabeled $\hat{\pi}_L$ tracks the $6\times$ base-rate shift across all four datasets with just \textbf{2.8~pp MAE} (0.67~pp error on both \texttt{X-Exp} and \texttt{HN-CP1}).
+  \item \textbf{Factor~2 (Gap-Aware Fusion $S_{\mathrm{AdaDepth}}$ Still Wins \#1 Overall Across Regimes):} Even when every competitor receives our exact same $\hat{\pi}_L$ threshold, \textbf{\texttt{AdaDepth} achieves the highest mean gain over All-Backoff across all 8 cells ($+2.97$~pp, 7/8 wins)}, outperforming every single \texttt{Baseline + $\hat{\pi}_L$} comparator: \texttt{SymDiff + $\hat{\pi}_L$} ($+2.52$~pp, 5/8), \texttt{Fixed-0.5 + $\hat{\pi}_L$} ($+2.45$~pp, 4/8), \texttt{MSP + $\hat{\pi}_L$} ($+2.31$~pp), \texttt{Direct\_AB/DARTS + $\hat{\pi}_L$} ($+2.18$~pp, 6/8), \texttt{MiniLM-L6 + $\hat{\pi}_L$} ($+1.97$~pp), \texttt{BGE-large + $\hat{\pi}_L$} ($+1.84$~pp), $L_{\mathrm{cal}}$ ($+1.61$~pp), \texttt{BART + $\hat{\pi}_L$} ($+1.24$~pp), and \texttt{DeBERTa-v3 + $\hat{\pi}_L$} ($+0.54$~pp). The reason is regime complementarity: \texttt{Direct\_AB/DARTS + $\hat{\pi}_L$} still underperforms on noisy low-gap \texttt{X-Exp} ($-0.20$~pp on Qwen vs.\ \texttt{AdaDepth} $+5.43$~pp, a $+5.63$~pp margin), \texttt{BGE-large + $\hat{\pi}_L$} loses on HN ($-1.56/-0.94/-1.25$~pp), \texttt{Fixed-0.5 + $\hat{\pi}_L$} loses on all 4 HN cells, and \texttt{DeBERTa + $\hat{\pi}_L$} remains inverted on \texttt{X-Exp} ($-4.83/-3.82$~pp). Thus \emph{both} factors are indispensable.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Two-factor pivot ablation (C2): $\Delta$HEM vs.\ unconditional All-Backoff (in pp) when \emph{every} baseline is equipped with \texttt{AdaDepth}'s exact same unlabeled prevalence threshold $\hat{\pi}_L$ across all 8 independent benchmark cells (4 splits $\times$ 2 backbones Q/P). Bold denotes best overall mean gain.}
+\label{tab:c2_pivot}
+\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{X-Exp-497}} & \multicolumn{2}{c}{\textbf{X-Pilot-200}} & \multicolumn{2}{c}{\textbf{HN-CP1-320}} & \multicolumn{2}{c}{\textbf{HN-Reserve-160}} & \multicolumn{2}{c}{\textbf{8-Cell Summary}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Method (all using identical $\hat{\pi}_L$) & Qwen & Phi-4 & Qwen & Phi-4 & Qwen & Phi-4 & Qwen & Phi-4 & Mean $\Delta$BO & Wins $>0$ \\
+\midrule
+DeBERTa-v3-large + $\hat{\pi}_L$ & $-4.83$ & $-3.82$ & $+7.50$ & $\mathbf{+8.00}$ & $-0.31$ & $+0.31$ & $-1.25$ & $-1.25$ & $+0.54$ & 3 / 8 \\
+BART-large-MNLI + $\hat{\pi}_L$ & $+0.40$ & $+1.61$ & $+7.50$ & $+6.00$ & $-0.63$ & $+0.00$ & $-3.12$ & $-1.87$ & $+1.24$ & 4 / 8 \\
+$L_{\mathrm{cal}}$ ($\tau=0$, native $\hat{\pi}_L$) & $+4.02$ & $+3.82$ & $+6.50$ & $+3.50$ & $-1.87$ & $-1.87$ & $-1.25$ & $+0.00$ & $+1.61$ & 4 / 8 \\
+BGE-large + $\hat{\pi}_L$ & $+1.81$ & $\mathbf{+4.63}$ & $+6.50$ & $+5.50$ & $-1.56$ & $-0.94$ & $-1.25$ & $+0.00$ & $+1.84$ & 4 / 8 \\
+MiniLM-L6 CE + $\hat{\pi}_L$ & $+0.40$ & $+1.41$ & $+7.50$ & $+5.50$ & $+0.63$ & $+0.31$ & $\mathbf{+0.00}$ & $+0.00$ & $+1.97$ & 6 / 8 \\
+Direct\_AB / DARTS + $\hat{\pi}_L$ & $-0.20$ & $+1.81$ & $+7.00$ & $+6.00$ & $+0.63$ & $\mathbf{+1.56}$ & $-0.62$ & $\mathbf{+1.25}$ & $+2.18$ & 6 / 8 \\
+MSP Confidence + $\hat{\pi}_L$$^{a}$ & $+1.01$ & $+1.61$ & $\mathbf{+8.00}$ & $+6.00$ & $+0.31$ & $\mathbf{+1.56}$ & $-1.25$ & $\mathbf{+1.25}$ & $+2.31$ & \textbf{7 / 8} \\
+Fixed-0.5 + $\hat{\pi}_L$ & $\mathbf{+6.04}$ & $+4.43$ & $+6.50$ & $+4.50$ & $-0.31$ & $-0.31$ & $-0.62$ & $-0.62$ & $+2.45$ & 4 / 8 \\
+SymDiff + $\hat{\pi}_L$ & $+4.43$ & $+2.01$ & $+7.50$ & $+6.50$ & $\mathbf{+0.94}$ & $+0.00$ & $-0.62$ & $-0.62$ & $+2.52$ & 5 / 8 \\
+\midrule
+\textbf{\texttt{AdaDepth} ($w_{\mathrm{gap}}$ fusion + $\hat{\pi}_L$)} & $+5.43$ & $+3.42$ & $+7.00$ & $+7.00$ & $+0.63$ & $+0.31$ & $-1.25$ & $\mathbf{+1.25}$ & $\mathbf{+2.97}$ & \textbf{7 / 8} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.25em}\raggedright\scriptsize $^{a}$On \texttt{Phi-4-mini} HN splits, raw \texttt{Direct\_AB} logits are strictly positive ($P_B>0.5$ on $>98\%$ of items), so undirected MSP collapses to \texttt{Direct\_AB} and reproduces its exact HN score. Across all 8 cells, \texttt{AdaDepth} beats \texttt{MSP + $\hat{\pi}_L$} by $+0.66$~pp mean $\Delta$BO ($+4.42$~pp on \texttt{X-Exp Qwen}).
 \end{table}
 
 \subsection{Cross-platform Pareto, Risk--Coverage, and Accuracy--Specificity analysis}
@@ -802,16 +868,18 @@ Third, our evaluation focuses on post-proposal stopping depth between Episodes a
 \subsection{Conclusion}
 We investigated a foundational decision problem in structured information retrieval: \emph{when semantic relevance is insufficient to substantiate fine-grained event linking, how can an information system detect the evidential sufficiency boundary and decide when to stop descending?}
 Through a two-platform, nine-Storyline benchmark totaling 1,177 annotated records (640 dual-audited, including a SHA-256-verified prospective Stage-2 blind split) and comprehensive evaluation of 15+ modern IR, reranker, NLI, selective-prediction, and hierarchical-hedging baselines, we demonstrated that topical relevance and standard entailment systematically fail at stopping-depth calibration, exposing the All-Backoff Paradox.
-By unifying representation-level 3-null centering and $\Delta$-faithful prompt log-odds through card-intrinsic Granularity Gap gating and unlabeled prevalence anchoring, our zero-parameter \textbf{\texttt{AdaDepth}} calibrator beats unconditional All-Backoff across all 10/10 primary and dual-audited cells (11/12 total including full \texttt{Reserve-160}), attains top overall exact match across all 480 Hacker News stories, lowers selective Risk--Coverage (AURC/E-AURC), and advances the Accuracy--Specificity frontier at real-time single-GPU latency.
+By unifying representation-level 3-null centering and $\Delta$-faithful prompt log-odds through card-intrinsic Granularity Gap gating and unlabeled prevalence anchoring, our zero-parameter \textbf{\texttt{AdaDepth}} calibrator achieves the top $+2.97$~pp mean gain over All-Backoff across all 8 benchmark cells (7/8 wins, plus 2/2 on dual-audited \texttt{Reserve-Dual-80}), outperforms every baseline even under matched $\hat{\pi}_L$ thresholding, attains top overall exact match across all 480 Hacker News stories, and advances the Risk--Coverage and Accuracy--Specificity frontiers at real-time single-GPU latency.
 
 \begin{acks}
-Acknowledgments omitted for anonymous review. Event Card registries, frozen SHA-256 verification manifests (including Stage-2 \texttt{Reserve-160}), evaluation scripts, and de-identified annotation ledgers will be publicly released upon acceptance in compliance with platform terms of service.
+Acknowledgments omitted for anonymous review. An anonymized reproducibility artifact containing all frozen Event Cards, SHA-256 verification manifests (including Stage-2 \texttt{Reserve-160}), de-identified Gold ledgers, frozen prediction files, and zero-touch evaluation scripts accompanies this submission.
 \end{acks}
 
 \appendix
 
-\section{Layer-Depth, Pooling Ablation, and Stage-2 Freeze Audit}\label{app:layers}
-\Cref{tab:app_layers} summarizes the multi-layer depth (50\%, 75\%, 100\%) and pooling (\texttt{mean} vs.\ \texttt{last}) ablation for $L_{\mathrm{cal}}$ across both models and platforms: final-layer mean pooling dominates on noisy X/Twitter posts, whereas intermediate layers retain stronger within-pair headline discrimination on HN Stories.
+\section{Layer-Depth, Robustness Envelope, and Stage-2 Freeze Audit}\label{app:layers}\label{app:robustness}
+\Cref{tab:app_layers} summarizes the multi-layer depth (50\%, 75\%, 100\%) and pooling (\texttt{mean} vs.\ \texttt{last}) ablation for $L_{\mathrm{cal}}$ across both models and platforms: final-layer mean pooling dominates on noisy X/Twitter posts, whereas intermediate layers retain stronger within-pair headline discrimination on HN Stories. To preserve strict zero-parameter discipline without target-platform tuning, \texttt{AdaDepth} fixes final-layer mean pooling universally across all splits rather than selecting layers per domain.
+
+\Cref{tab:app_robust} reports two additional robustness diagnostics: (i)~\textbf{unlabeled $\hat{\pi}_L$ base-rate tracking error}, showing \texttt{Phi-4-mini} tracks a $6\times$ true Atomic prevalence shift with 2.8~pp MAE (0.67~pp error on both \texttt{X-Exp} and \texttt{HN-CP1}); and (ii)~\textbf{structural gap validation and $\alpha$-sensitivity envelope}, verifying that $w_{\mathrm{gap}}(e,a)$ correlates significantly with pre-Gold expert Granularity Gap ratings on \texttt{HN-All-480} (Spearman $\rho=0.403$, $p=4.3\times 10^{-10}$; card-level $\rho=0.581$, $p=0.029$, rising monotonically from \texttt{low} 0.264 to \texttt{medium} 0.785 and \texttt{high} 0.808) and that varying $w_{\mathrm{gap}}(\alpha) = \alpha\,\mathbb{I}[|\mathcal{A}_e|\ge 2] + (1-\alpha)\,d_{\mathrm{lex}}$ across $\alpha\in[0.25,1.0]$ yields a flat, robust envelope ($+2.75$ to $+3.20$~pp mean $\Delta$BO), confirming that our frozen $\alpha=0.50$ default is not tuned.
 \Cref{tab:app_freeze}\label{app:freeze} records the pre-Gold SHA-256 digests of the core Stage-2 Blind \texttt{Reserve-160} prediction artifacts sealed on \texttt{2026-11-29T15:44:26+08:00} prior to human annotation and verified 12/12 upon unlocking.
 
 \begin{table}[h]
@@ -837,6 +905,33 @@ HN-320 & Qwen-7B & L28 (100\%) & mean / last & 0.577 / 0.454 & \textbf{0.478} / 
 HN-320 & Phi-4 & L16 (50\%) & mean / last & 0.675 / 0.628 & \textbf{0.497} / 0.441 \\
 HN-320 & Phi-4 & L24 (75\%) & mean / last & \textbf{0.711} / 0.546 & \textbf{0.497} / 0.475 \\
 HN-320 & Phi-4 & L32 (100\%) & mean / last & 0.486 / 0.681 & 0.478 / 0.441 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Robustness envelope: (Top) Unlabeled $\hat{\pi}_L$ base-rate tracking error vs.\ true leaf rate $\pi^* = \mathrm{KeepOK}/|\mathcal{C}_{\mathrm{leaf}}|$; (Bottom) sensitivity of \texttt{AdaDepth} 8-cell Mean $\Delta$BO (pp) across $\alpha\in\{0, 0.25, 0.50, 0.75, 1.0\}$ in $w_{\mathrm{gap}}(\alpha)=\alpha\,\mathbb{I}[|\mathcal{A}_e|\ge 2]+(1-\alpha)\,d_{\mathrm{lex}}$.}
+\label{tab:app_robust}
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{lccccc}
+\toprule
+\multicolumn{6}{c}{\textbf{(a) Unlabeled $\hat{\pi}_L$ Base-Rate Tracking Across $6\times$ Shift}} \\
+\midrule
+Dataset ($|\mathcal{C}_{\mathrm{leaf}}|$) & True $\pi^*$ & Qwen $\hat{\pi}_L$ & Qwen $|\mathrm{Err}|$ & Phi-4 $\hat{\pi}_L$ & Phi-4 $|\mathrm{Err}|$ \\
+\midrule
+X-Pilot (35) & 0.657 & 0.943 & 0.286 & 0.743 & 0.086 \\
+X-Expansion (299) & 0.358 & 0.458 & 0.100 & 0.365 & \textbf{0.007} \\
+HN-CP1 (150) & 0.107 & 0.153 & 0.047 & 0.100 & \textbf{0.007} \\
+HN-Reserve (72) & 0.111 & 0.139 & 0.028 & 0.097 & \textbf{0.014} \\
+\midrule
+\multicolumn{6}{c}{\textbf{(b) Sensitivity Envelope Over $\alpha$ in $w_{\mathrm{gap}}(\alpha)$ (8 Independent Cells)}} \\
+\midrule
+$\alpha$ Weight & 0.00 ($d_{\mathrm{lex}}$ only) & 0.25 & \textbf{0.50 (Frozen)} & 0.75 & 1.00 (Sib. only) \\
+\midrule
+8-Cell Mean $\Delta$BO (pp) & $+2.35$ & $+2.75$ & $\mathbf{+2.97}$ & $+3.20$ & $+3.16$ \\
+Cells Beating All-BO & 6 / 8 & 6 / 8 & \textbf{7 / 8} & 7 / 8 & 6 / 8 \\
 \bottomrule
 \end{tabular}
 \end{table}

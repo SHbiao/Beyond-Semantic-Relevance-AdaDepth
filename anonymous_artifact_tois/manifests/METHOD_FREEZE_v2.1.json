@@ -1,0 +1,75 @@
+{
+  "freeze_id": "stopping_depth_method_freeze_v2.1",
+  "frozen_at": "2026-11-28T14:11:38+08:00",
+  "prior_work_reference": "arXiv:2611.16194",
+  "candidate_generator_freeze_required": {
+    "status": "pending_new_storyline_cards",
+    "must_record_before_gold": [
+      "generator_script_sha256",
+      "model_id_and_weight_revision_hash",
+      "tokenizer_config_sha256",
+      "prompt_template_sha256",
+      "decoding_config",
+      "card_serialization_order_sha256",
+      "per_post_raw_candidates_jsonl_sha256"
+    ]
+  },
+  "frozen_worker_script": "frozen_scorer_v2.0.py",
+  "frozen_worker_sha256": "dfcbacd553523436dc8657db107db696a4d74c6b8b5f68e6d3e0e2f8f5b78916",
+  "frozen_models": [
+    {
+      "tag": "m7b",
+      "model": "Qwen2.5-7B-Instruct",
+      "dtype": "bfloat16",
+      "pooling": "final_layer_mean"
+    },
+    {
+      "tag": "m4b",
+      "model": "Phi-4-mini-instruct",
+      "dtype": "bfloat16",
+      "pooling": "final_layer_mean"
+    }
+  ],
+  "frozen_null_texts": [
+    {
+      "tag": "empty",
+      "text": "",
+      "encoder_fallback": "eos_or_space"
+    },
+    {
+      "tag": "na",
+      "text": "N/A"
+    },
+    {
+      "tag": "placeholder",
+      "text": "[No content]"
+    }
+  ],
+  "error_budget_formula": {
+    "OD_raw": "count of posts in C_atomic with gold_label == episode_only",
+    "budget_q": [
+      0.25,
+      0.5
+    ],
+    "rounding": "floor(q * OD_raw)",
+    "tie_handling": "discrete thresholds T = {+inf} U {s_i}; keep_i(t) = I[s_i >= t] keeps tied items together as a block",
+    "ranking_metrics": [
+      "Ret@OD_0.25",
+      "Ret@OD_0.50",
+      "AllAUC",
+      "InPairAUC"
+    ],
+    "deployable_decision_metrics": [
+      "HEM(0)",
+      "Ret(0)",
+      "OD(0)"
+    ],
+    "implementation_sanity_check": "abs(InPairAUC_cal - InPairAUC_raw) < 1e-12"
+  },
+  "iaa_reporting": {
+    "four_class_kappa": "schema-matched to prior work 4-class kappa=0.472",
+    "binary_depth_kappa": "episode_only vs atomic_exact among mutually assigned Episode/Atomic posts",
+    "evidence_span_agreement": "token-F1 and overlap on incremental_evidence_span",
+    "no_uncontrolled_improvement_claim": "Do not claim Delta(e,a) sheet improved IAA without controlled A/B with-vs-without sheet split"
+  }
+}
