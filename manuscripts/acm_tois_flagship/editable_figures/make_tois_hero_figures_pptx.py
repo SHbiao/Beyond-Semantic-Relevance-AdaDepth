@@ -556,7 +556,7 @@ def draw_fig01(c: Canvas) -> None:
 # ============================================================================
 def draw_fig02(c: Canvas) -> None:
     lx_c = 0.140
-    c.textbox(0.005, 0.928, 0.270, 0.056, [[R("Upstream Funnel (Stages 1–2)", 9.4, bold=True)]])
+    c.textbox(0.005, 0.928, 0.270, 0.056, [[R("EviLink Funnel (Stages 1–2)", 9.4, bold=True)]])
 
     # Post p card
     c.rbox(0.024, 0.790, 0.232, 0.126, fc=C_SLATE_BG, ec=C_BLUE_BD, lw=1.2, radius=0.14)
@@ -584,7 +584,7 @@ def draw_fig02(c: Canvas) -> None:
     t2 = c.shape(MSO_SHAPE.TRAPEZOID, 0.036, 0.330, 0.208, 0.148, fc=C_TRAP_BG, ec=C_BLUE_BD, lw=1.2, rotation=180)
     t2.adjustments[0] = 0.12
     c.textbox(0.044, 0.402, 0.192, 0.052, [[R("Stage 2: Decode", 8.6, bold=True)]])
-    c.textbox(0.044, 0.348, 0.192, 0.046, [[R("GA-HEL-G / Top-1 Gen.", 7.1, color=C_MUTED)]])
+    c.textbox(0.044, 0.348, 0.192, 0.046, [[R("EviLink-G / Top-1 Gen.", 7.1, color=C_MUTED)]])
 
     # Side exit Coarse
     c.line(0.048, 0.404, 0.030, 0.404, color=C_SAGE_DK, lw=1.2)

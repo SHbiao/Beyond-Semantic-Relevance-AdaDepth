@@ -356,9 +356,9 @@ def make_fig02_adadepth_architecture() -> None:
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    # ---- LEFT COLUMN: UPSTREAM OPEN-SET FUNNEL (Stages 1-2) ----
+    # ---- LEFT COLUMN: EVILINK UPSTREAM FUNNEL (Stages 1-2) ----
     lx_c = 0.140
-    ax.text(lx_c, 0.960, "Upstream Funnel (Stages 1–2)", ha="center", va="center",
+    ax.text(lx_c, 0.960, "EviLink Funnel (Stages 1–2)", ha="center", va="center",
             fontsize=9.6, fontweight="bold", color=C_INK)
 
     # Post p card
@@ -387,7 +387,7 @@ def make_fig02_adadepth_architecture() -> None:
     t2 = [(0.032, 0.484), (0.248, 0.484), (0.222, 0.332), (0.058, 0.332)]
     ax.add_patch(Polygon(t2, closed=True, facecolor=C_TRAP_BG, edgecolor=C_BLUE_BD, lw=1.2, zorder=3))
     ax.text(lx_c, 0.432, "Stage 2: Decode", ha="center", va="center", fontsize=8.8, fontweight="bold", color=C_INK, zorder=6)
-    ax.text(lx_c, 0.372, "GA-HEL-G / Top-1 Gen.", ha="center", va="center", fontsize=7.3, color=C_MUTED, zorder=6)
+    ax.text(lx_c, 0.372, "EviLink-G / Top-1 Gen.", ha="center", va="center", fontsize=7.3, color=C_MUTED, zorder=6)
 
     # Clean side exit for Coarse stops
     ax.plot([0.045, 0.032, 0.032], [0.408, 0.408, 0.312], color=C_SAGE_DK, lw=1.15, zorder=3)
@@ -420,7 +420,7 @@ def make_fig02_adadepth_architecture() -> None:
     rx0, ry0, rw, rh = 0.296, 0.022, 0.692, 0.920
     rbox(ax, rx0, ry0, rw, rh, fc="#FFFFFF", ec="#B6C6D8", lw=1.3, r=0.022, ls="--", zorder=1)
     rbox(ax, rx0 + 0.072, 0.910, 0.548, 0.068, fc=C_BLUE_HDR, ec="none", r=0.012, zorder=5)
-    ax.text(rx0 + rw / 2, 0.944, "Stage 3: AdaDepth (Zero Params · Zero Gold Labels)", ha="center", va="center",
+    ax.text(rx0 + rw / 2, 0.944, "Stage 3: AdaDepth (Zero Params · Zero Target Labels)", ha="center", va="center",
             fontsize=9.2, fontweight="bold", color="#FFFFFF", zorder=6)
 
     # Three Rich Parallel Pastel Cards (Path A, Path B, Path C)
