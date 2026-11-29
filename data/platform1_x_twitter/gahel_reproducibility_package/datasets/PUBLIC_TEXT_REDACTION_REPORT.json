@@ -1,0 +1,184 @@
+{
+  "policy": "public release excludes source social-media text and unstructured evidence excerpts",
+  "text_hash": "SHA-256 over the released record's original text field(s), UTF-8 encoded",
+  "files_redacted": [
+    {
+      "path": "datasets/expansion/annotation_reliability/corrected_dual_subset_disagreement_queue_typed.csv",
+      "rows": 150,
+      "dropped_fields": [
+        "text",
+        "A_evidence_span",
+        "B_evidence_span",
+        "adjudication_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/annotation_reliability/primary_reviewer_650_checkpoint_corrected.csv",
+      "rows": 650,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "review_notes"
+      ]
+    },
+    {
+      "path": "datasets/expansion/annotation_reliability/secondary_reviewer_200_checkpoint_corrected.csv",
+      "rows": 200,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "review_notes"
+      ]
+    },
+    {
+      "path": "datasets/expansion/gold/expansion_clean_gold_v1_0.csv",
+      "rows": 497,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/gold/expansion_clean_gold_v1_0_audited_subset.csv",
+      "rows": 200,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/gold/expansion_clean_gold_v1_0_exclusion_log.csv",
+      "rows": 3,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/bge_joined_audited_subset.csv",
+      "rows": 200,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/bge_joined_full_expansion.csv",
+      "rows": 497,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/bm25_joined_audited_subset.csv",
+      "rows": 200,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/bm25_joined_full_expansion.csv",
+      "rows": 497,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/cross_encoder_joined_audited_subset.csv",
+      "rows": 200,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/cross_encoder_joined_full_expansion.csv",
+      "rows": 497,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/full_cards_llm_joined_audited_subset.csv",
+      "rows": 200,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/full_cards_llm_joined_full_expansion.csv",
+      "rows": 497,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/gahel_g_joined_audited_subset.csv",
+      "rows": 200,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/gahel_g_joined_full_expansion.csv",
+      "rows": 497,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/gahel_s_joined_audited_subset.csv",
+      "rows": 200,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/expansion/model_evaluation_v1_0/gahel_s_joined_full_expansion.csv",
+      "rows": 497,
+      "dropped_fields": [
+        "text",
+        "evidence_span",
+        "expert_reason"
+      ]
+    },
+    {
+      "path": "datasets/pilot/gold/pilot_gold_v1.0.csv",
+      "rows": 200,
+      "dropped_fields": [
+        "text"
+      ]
+    },
+    {
+      "path": "datasets/pilot/gold/pilot_gold_v1.0.jsonl",
+      "rows": 200,
+      "dropped_fields": [
+        "text"
+      ]
+    }
+  ],
+  "file_count": 20
+}

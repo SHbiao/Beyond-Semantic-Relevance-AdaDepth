@@ -1,0 +1,10 @@
+{
+  "version": "fusion_meta_selector_oof_diagnostic_v1.0",
+  "status": "development_diagnostic_not_independent_test",
+  "created_at": "2026-07-23T02:11:24.967533+00:00",
+  "folds": 5,
+  "seed": 2026072302,
+  "feature_policy": "prediction labels, prediction depths, and inter-method agreement only; no provenance/storyline/hard-pool/gold-source features",
+  "summary_sha256": "0d0aa6b55570eacb963df6c2b2021ce68fde7080706a7fb1d2b886d3831043d1",
+  "predictions_sha256": "9545ad80979a3272b996d1b8d75d5dd877e18289282940a64bfb5029a287002e"
+}

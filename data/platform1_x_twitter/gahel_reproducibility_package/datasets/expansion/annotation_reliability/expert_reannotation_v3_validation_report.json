@@ -1,0 +1,49 @@
+{
+  "version": "secondary_reannotation_v3_validation",
+  "status": "passed",
+  "event_card_version": "event_card_v3.2",
+  "protocol_version": "v1.1",
+  "secondary_rows": 200,
+  "unique_ids": 200,
+  "validation_error_count": 0,
+  "source_fields_unchanged_from_blank": true,
+  "label_distribution": [
+    {
+      "gold_eligibility": "exclude",
+      "reviewer_label": "NA",
+      "n": 2
+    },
+    {
+      "gold_eligibility": "include",
+      "reviewer_label": "atomic_exact",
+      "n": 72
+    },
+    {
+      "gold_eligibility": "include",
+      "reviewer_label": "episode_only",
+      "n": 70
+    },
+    {
+      "gold_eligibility": "include",
+      "reviewer_label": "none",
+      "n": 32
+    },
+    {
+      "gold_eligibility": "include",
+      "reviewer_label": "storyline_only",
+      "n": 24
+    }
+  ],
+  "raw_agreement_vs_primary_reannotated_v2": {
+    "dual_rows": 200,
+    "eligibility_agreement": 0.985,
+    "eligibility_kappa": -0.006711409395972404,
+    "mutually_included_rows": 197,
+    "four_class_agreement_mutually_included": 0.6396,
+    "four_class_kappa_mutually_included": 0.4715505516094907,
+    "linkable_agreement_all_dual": 0.915,
+    "linkable_kappa_all_dual": 0.6719413353917407,
+    "path_agreement_mutually_included": 0.5939
+  },
+  "note": "This validation does not update Expansion Gold, frozen predictions, or any published analysis."
+}

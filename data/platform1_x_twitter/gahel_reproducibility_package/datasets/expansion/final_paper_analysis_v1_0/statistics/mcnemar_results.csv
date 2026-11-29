@@ -1,0 +1,13 @@
+split,comparison,method_a,method_b,metric,n,a_correct_b_wrong,a_wrong_b_correct,raw_p_mcnemar_exact,holm_adjusted_p_mcnemar
+full_expansion,GA-HEL-G vs Full Cards,gahel_g,full_cards_llm,HEM,497,3,2,1.0,1.0
+full_expansion,GA-HEL-G vs Full Cards,gahel_g,full_cards_llm,Hard Pool HEM,109,3,0,0.25,0.75
+full_expansion,GA-HEL-G vs Cross-encoder,gahel_g,cross_encoder,HEM,497,139,42,2.4954346600150187e-13,7.486303980045056e-13
+full_expansion,GA-HEL-G vs Cross-encoder,gahel_g,cross_encoder,Hard Pool HEM,109,20,25,0.5514843298025198,1.0
+full_expansion,GA-HEL-S vs Full Cards,gahel_s,full_cards_llm,HEM,497,34,51,0.08205429958748713,0.16410859917497425
+full_expansion,GA-HEL-S vs Full Cards,gahel_s,full_cards_llm,Hard Pool HEM,109,6,7,1.0,1.0
+audited_subset,GA-HEL-G vs Full Cards,gahel_g,full_cards_llm,HEM,200,1,1,1.0,1.0
+audited_subset,GA-HEL-G vs Full Cards,gahel_g,full_cards_llm,Hard Pool HEM,45,1,0,1.0,1.0
+audited_subset,GA-HEL-G vs Cross-encoder,gahel_g,cross_encoder,HEM,200,49,25,0.007084252673880489,0.021252758021641466
+audited_subset,GA-HEL-G vs Cross-encoder,gahel_g,cross_encoder,Hard Pool HEM,45,4,14,0.0308837890625,0.0926513671875
+audited_subset,GA-HEL-S vs Full Cards,gahel_s,full_cards_llm,HEM,200,10,21,0.07075554598122835,0.1415110919624567
+audited_subset,GA-HEL-S vs Full Cards,gahel_s,full_cards_llm,Hard Pool HEM,45,2,0,0.5,1.0

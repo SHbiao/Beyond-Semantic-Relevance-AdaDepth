@@ -1,0 +1,100 @@
+{
+  "version": "reannotation_v2_validation",
+  "status": "passed_with_independence_warning",
+  "frozen_event_card_version": "event_card_v3.2",
+  "input_files": {
+    "primary": {
+      "path": "E:\\blue_bird\\download_data\\gahel_release\\datasets\\expansion\\annotation_reliability\\primary_reviewer_650_reannotated_v2.csv",
+      "sha256": "4343e2ba41e86edd40060571de4fdc21b44b652418cc5e6af6367f33770289b1",
+      "row_count": 650,
+      "expected_row_count": 650,
+      "unique_clean_gold_id_count": 650,
+      "duplicate_clean_gold_id_count": 0,
+      "source_invariants_match": true,
+      "reviewer_label_distribution": {
+        "episode_only": 369,
+        "atomic_exact": 164,
+        "none": 93,
+        "storyline_only": 19
+      },
+      "eligibility_distribution": {
+        "include": 645,
+        "exclude": 5
+      },
+      "changes_vs_checkpoint_corrected": {
+        "common_rows": 650,
+        "changed_core_decisions": 197
+      }
+    },
+    "secondary": {
+      "path": "E:\\blue_bird\\download_data\\gahel_release\\datasets\\expansion\\annotation_reliability\\secondary_reviewer_200_reannotated_v2.csv",
+      "sha256": "b7379faa5fe97826ec3a3733f835211691f12ed149dd94ed4091b8e7a30c316d",
+      "row_count": 200,
+      "expected_row_count": 200,
+      "unique_clean_gold_id_count": 200,
+      "duplicate_clean_gold_id_count": 0,
+      "source_invariants_match": true,
+      "reviewer_label_distribution": {
+        "episode_only": 115,
+        "atomic_exact": 47,
+        "none": 26,
+        "storyline_only": 11
+      },
+      "eligibility_distribution": {
+        "include": 199,
+        "exclude": 1
+      },
+      "changes_vs_checkpoint_corrected": {
+        "common_rows": 200,
+        "changed_core_decisions": 156
+      }
+    }
+  },
+  "secondary_subset_of_primary": true,
+  "primary_secondary_overlap": 200,
+  "validation_error_count": 0,
+  "raw_dual_review_agreement": {
+    "dual_rows": 200,
+    "eligibility_agreement": 1.0,
+    "eligibility_kappa": 1.0,
+    "A_include_B_exclude": 0,
+    "A_exclude_B_include": 0,
+    "mutually_included_rows": 199,
+    "four_class_agreement_mutually_included": 1.0,
+    "four_class_kappa_mutually_included": 1.0,
+    "linkable_agreement_all_dual": 1.0,
+    "linkable_kappa_all_dual": 1.0,
+    "path_agreement_mutually_included": 1.0,
+    "full_human_decision_row_matches": 200,
+    "full_human_decision_row_match_rate": 1.0,
+    "independent_dual_review_interpretable": false,
+    "label_confusion": {
+      "atomic_exact": {
+        "atomic_exact": 47,
+        "episode_only": 0,
+        "none": 0,
+        "storyline_only": 0
+      },
+      "episode_only": {
+        "atomic_exact": 0,
+        "episode_only": 115,
+        "none": 0,
+        "storyline_only": 0
+      },
+      "none": {
+        "atomic_exact": 0,
+        "episode_only": 0,
+        "none": 26,
+        "storyline_only": 0
+      },
+      "storyline_only": {
+        "atomic_exact": 0,
+        "episode_only": 0,
+        "none": 0,
+        "storyline_only": 11
+      }
+    }
+  },
+  "independence_warning": "All shared rows have identical human decision fields. These files are structurally valid, but their agreement statistics cannot be interpreted as independent double-review reliability.",
+  "note": "This report validates reannotation inputs only. It does not modify Expansion Gold, model predictions, or frozen v1_0 analyses."
+}

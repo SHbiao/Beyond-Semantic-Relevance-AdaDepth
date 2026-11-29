@@ -1,0 +1,121 @@
+{
+  "collected_at": "2026-11-28T15:58:57+08:00",
+  "genre": "homogeneous_hn_story_submissions_only",
+  "raw_unique_object_ids": 2849,
+  "cleaned_total": 2418,
+  "drops": {
+    "len_out_of_range": 63,
+    "non_english": 0,
+    "dup_url": 330,
+    "dup_title": 24,
+    "near_dup_title": 14
+  },
+  "query_stats": [
+    {
+      "storyline_id": "SL25_DEEPSEEK_R1",
+      "query_id": "QS_DS_01",
+      "query": "DeepSeek",
+      "nb_hits": 1050,
+      "fetched": 1000
+    },
+    {
+      "storyline_id": "SL25_DEEPSEEK_R1",
+      "query_id": "QS_DS_02",
+      "query": "DeepSeek Nvidia",
+      "nb_hits": 55,
+      "fetched": 55
+    },
+    {
+      "storyline_id": "SL25_DEEPSEEK_R1",
+      "query_id": "QS_DS_03",
+      "query": "DeepSeek OpenAI",
+      "nb_hits": 107,
+      "fetched": 107
+    },
+    {
+      "storyline_id": "SL25_DEEPSEEK_R1",
+      "query_id": "QS_DS_04",
+      "query": "Nvidia stock AI",
+      "nb_hits": 9,
+      "fetched": 9
+    },
+    {
+      "storyline_id": "SL25_TIKTOK_US_BAN",
+      "query_id": "QS_TT_01",
+      "query": "TikTok",
+      "nb_hits": 442,
+      "fetched": 442
+    },
+    {
+      "storyline_id": "SL25_TIKTOK_US_BAN",
+      "query_id": "QS_TT_02",
+      "query": "TikTok Supreme Court",
+      "nb_hits": 23,
+      "fetched": 23
+    },
+    {
+      "storyline_id": "SL25_TIKTOK_US_BAN",
+      "query_id": "QS_TT_03",
+      "query": "TikTok Trump",
+      "nb_hits": 58,
+      "fetched": 58
+    },
+    {
+      "storyline_id": "SL24_STARLINER_CFT",
+      "query_id": "QS_ST_01",
+      "query": "Starliner",
+      "nb_hits": 203,
+      "fetched": 203
+    },
+    {
+      "storyline_id": "SL24_STARLINER_CFT",
+      "query_id": "QS_ST_02",
+      "query": "Sunita Williams",
+      "nb_hits": 3,
+      "fetched": 3
+    },
+    {
+      "storyline_id": "SL24_STARLINER_CFT",
+      "query_id": "QS_ST_03",
+      "query": "Crew-9 Dragon",
+      "nb_hits": 0,
+      "fetched": 0
+    },
+    {
+      "storyline_id": "HARD_POOL",
+      "query_id": "QS_HP_01",
+      "query": "DeepSeek",
+      "nb_hits": 81,
+      "fetched": 81
+    },
+    {
+      "storyline_id": "HARD_POOL",
+      "query_id": "QS_HP_02",
+      "query": "Nvidia",
+      "nb_hits": 1458,
+      "fetched": 500
+    },
+    {
+      "storyline_id": "HARD_POOL",
+      "query_id": "QS_HP_03",
+      "query": "TikTok",
+      "nb_hits": 283,
+      "fetched": 283
+    },
+    {
+      "storyline_id": "HARD_POOL",
+      "query_id": "QS_HP_04",
+      "query": "Boeing 737",
+      "nb_hits": 326,
+      "fetched": 326
+    },
+    {
+      "storyline_id": "HARD_POOL",
+      "query_id": "QS_HP_05",
+      "query": "SpaceX Dragon",
+      "nb_hits": 3,
+      "fetched": 3
+    }
+  ],
+  "out_csv_sha256": "e599f0aed4f9da26953b6913bbc982c833ac4d8dbfe9fec2c03b618d9abe27f6"
+}

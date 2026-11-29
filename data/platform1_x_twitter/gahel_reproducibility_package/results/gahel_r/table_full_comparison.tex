@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Exploratory frozen Expansion comparison. GA-HEL-R is included only for negative-transfer analysis and is not part of the paper's main baseline table.}
+\label{tab:full_comparison_gahel_r}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Method & n & HEM & assignment\_macro\_f1 & none\_f1 & linkable\_f1 & storyline\_accuracy & episode\_accuracy & atomic\_accuracy & hard\_pool\_HEM & hierarchy\_violations \\
+\midrule
+BM25 & 497.000000 & 0.161000 & 0.184000 & 0.275000 & 0.568000 & 0.042000 & 0.004000 & 0.200000 & 0.376000 & 0.000000 \\
+BGE-small & 497.000000 & 0.235000 & 0.199000 & 0.371000 & 0.558000 & 0.000000 & 0.021000 & 0.277000 & 0.578000 & 0.000000 \\
+Cross-encoder & 497.000000 & 0.247000 & 0.246000 & 0.398000 & 0.655000 & 0.146000 & 0.008000 & 0.323000 & 0.587000 & 0.000000 \\
+Full Cards & 497.000000 & 0.441000 & 0.430000 & 0.615000 & 0.949000 & 0.042000 & 0.305000 & 0.831000 & 0.514000 & 0.000000 \\
+GA-HEL-S & 497.000000 & 0.406000 & 0.418000 & 0.629000 & 0.947000 & 0.042000 & 0.326000 & 0.638000 & 0.505000 & 7.000000 \\
+GA-HEL-G & 497.000000 & 0.443000 & 0.424000 & 0.629000 & 0.947000 & 0.021000 & 0.305000 & 0.823000 & 0.541000 & 0.000000 \\
+GA-HEL-R-Full & 497.000000 & 0.423000 & 0.400000 & 0.534000 & 0.920000 & 0.021000 & 0.310000 & 0.738000 & 0.541000 & 0.000000 \\
+Hierarchical Cross-encoder & 497.000000 & 0.215000 & 0.185000 & 0.347000 & 0.532000 & 0.021000 & 0.134000 & 0.015000 & 0.578000 & 0.000000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

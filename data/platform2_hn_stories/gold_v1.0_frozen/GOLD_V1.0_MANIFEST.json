@@ -1,0 +1,18 @@
+{
+  "frozen_at": "2026-11-28T23:16:32+08:00",
+  "total_records": 320,
+  "provenance_counts": {
+    "single_reviewed": 160,
+    "dual_consensus": 130,
+    "expert_adjudicated": 30
+  },
+  "assignment_level_counts": {
+    "episode_only": 140,
+    "none": 124,
+    "storyline_only": 35,
+    "atomic_exact": 21
+  },
+  "validation_errors": 0,
+  "full_gold_sha256": "b14d65b53297f1d732402ce81351f19cadd3aed498084143072391dd75e974ab",
+  "dual_160_sha256": "f3c8e3b2073c126b4555147dbe06fa1cd03a26cc21055b693cc0ac14dc9bed96"
+}

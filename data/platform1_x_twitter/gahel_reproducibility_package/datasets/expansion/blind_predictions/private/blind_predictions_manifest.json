@@ -1,0 +1,20 @@
+{
+  "version": "blind_predictions_v1.0",
+  "status": "frozen_before_human_gold",
+  "created_at": "2026-07-22T12:50:15+00:00",
+  "candidate_pool_dependency": "E:/blue_bird/download_data/理论测试集/annotation/event_cards_expansion_draft/26_expansion_clean_gold_pool_v1_0/expansion_clean_gold_pool_v1_0_manifest.json",
+  "method_freeze_dependency": "E:/blue_bird/download_data/理论测试集/annotation/event_cards_expansion_draft/25_method_freeze_v1_0/gahel_method_freeze_v1_0_manifest.json",
+  "record_count": 650,
+  "methods_completed": [
+    "bge",
+    "bm25",
+    "cross_encoder",
+    "full_cards_llm",
+    "gahel_g",
+    "gahel_s"
+  ],
+  "prediction_files_hidden_from_reviewers": true,
+  "metrics_not_computed_before_gold": true,
+  "file_hashes": "blind_predictions_file_hashes.csv",
+  "file_hashes_sha256": "271d9da39f46cb4973b967be5f01630e4e5ba72fe7302481cc7b8196340aac6b"
+}

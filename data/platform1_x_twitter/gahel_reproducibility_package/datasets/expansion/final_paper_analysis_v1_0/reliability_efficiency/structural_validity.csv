@@ -1,0 +1,7 @@
+method,raw_invalid_event_id,raw_parent_child_violation,raw_label_path_inconsistency,parse_failure,empty_output,post_validation_matrix_violation,post_validation_invalid_path,post_validation_parent_child_violation
+bm25,NA,NA,NA,0,NA,0,0,0
+bge,NA,NA,NA,0,NA,0,0,0
+cross_encoder,NA,NA,NA,0,NA,0,0,0
+full_cards_llm,NA,NA,NA,0,NA,0,0,0
+gahel_s,NA,NA,NA,0,NA,23,0,0
+gahel_g,NA,NA,NA,0,NA,0,0,0

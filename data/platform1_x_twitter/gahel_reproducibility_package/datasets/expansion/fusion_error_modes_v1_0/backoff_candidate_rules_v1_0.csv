@@ -1,0 +1,4 @@
+rule_name,selected_method,covered_n,rescued_n,harmed_n,net_gain_n,switch_precision,harm_rate,covered_gahel_g_HEM,covered_selected_HEM,unchanged_correct_n,unchanged_wrong_n
+backoff_atomic_to_gahel_s_parent_episode,gahel_s,71,22,20,2,0.309859,0.28169,0.28169,0.309859,0,29
+backoff_episode_to_gahel_s_parent_storyline,gahel_s,10,1,3,-2,0.1,0.3,0.3,0.1,0,6
+backoff_atomic_to_any_gahel_s_episode,gahel_s,79,23,21,2,0.291139,0.265823,0.265823,0.291139,0,35

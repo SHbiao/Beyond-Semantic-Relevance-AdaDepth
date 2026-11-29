@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-11-28T15:59:44+08:00",
+  "genre": "homogeneous_hn_story_submissions_only",
+  "seed": 20261128,
+  "total_queue": 480,
+  "checkpoint1_counts": {
+    "SL24_STARLINER_CFT": 85,
+    "SL25_TIKTOK_US_BAN": 85,
+    "SL25_DEEPSEEK_R1": 85,
+    "HARD_POOL": 65
+  },
+  "dual160_counts": {
+    "SL24_STARLINER_CFT": 42,
+    "SL25_DEEPSEEK_R1": 42,
+    "SL25_TIKTOK_US_BAN": 42,
+    "HARD_POOL": 34
+  },
+  "reserve_counts": {
+    "SL24_STARLINER_CFT": 40,
+    "SL25_TIKTOK_US_BAN": 40,
+    "HARD_POOL": 40,
+    "SL25_DEEPSEEK_R1": 40
+  },
+  "file_sha256": {
+    "annotation_packages_v2.2_stories/annotator_A/annotator_A_stories_cp1_320.csv": "88ab06e7614d26838bec8f35d733c9b7c1c6dbc0520aca233511ad60659989c3",
+    "annotation_packages_v2.2_stories/annotator_A/annotator_A_stories_cp1_320.xlsx": "dce8b0c6b095be1aeb2196aea4dcd18c218a470b8a7e9b600b39d7a75439db88",
+    "annotation_packages_v2.2_stories/annotator_A/annotator_A_stories_reserve_321_480.csv": "cd2f4fbea93ffa600495bfa3e53ac6399bcc867c7f299357f2d443e1569470d1",
+    "annotation_packages_v2.2_stories/annotator_A/annotator_A_stories_reserve_321_480.xlsx": "3a1b75e744f76655fc1e54405d6036625648fee7c2527b3356e276d86a5be020",
+    "annotation_packages_v2.2_stories/annotator_B/annotator_B_stories_dual_160.csv": "d069608bbe0c134a5e0429627d9c5cff1b3d868864cb715dfe2fb31fb234a738",
+    "annotation_packages_v2.2_stories/annotator_B/annotator_B_stories_dual_160.xlsx": "6e1f98d1cebe0400b6e12d42944eccd817e9c3eb4fe45e793111e4abd77628fe",
+    "annotation_packages_v2.2_stories/shared/Event_Cards_and_Incremental_Assertions_v1.0.csv": "e4cfcba3874e78c07b599d723f0801fdfc3a8d61cee3d84ec564a26e50464204",
+    "annotation_packages_v2.2_stories/shared/Event_Cards_and_Incremental_Assertions_v1.0.xlsx": "6e46f151f14640d49bdccdb83aab68c4c4cd0ab6d6588030239c48c4d0353700",
+    "event_cards_v1_frozen/atomic_events_hn_v1.0_frozen.csv": "6e3818c71c1a4d006b2295a660a0d2796f247ce7409b4e78e9676d9d68274000",
+    "event_cards_v1_frozen/card_incremental_assertion_hn_v1.0_frozen.csv": "e4cfcba3874e78c07b599d723f0801fdfc3a8d61cee3d84ec564a26e50464204",
+    "event_cards_v1_frozen/episodes_hn_v1.0_frozen.csv": "49bcefdfac9be060e4f7d9dbb00668843b82454cb66123d60293fb498716a520",
+    "event_cards_v1_frozen/storylines_hn_v1.0_frozen.csv": "b0720d42ace3cf0b78ec4dc746369fb5c214ee47a6694c172696dc08289b4aef",
+    "hn_stories_cleaned_pool.csv": "e599f0aed4f9da26953b6913bbc982c833ac4d8dbfe9fec2c03b618d9abe27f6",
+    "private_master/hns_locked_queue_480_master.csv": "98ddc8a23b02bd44d4023070bde812b274cfcc81f9214cbedfa342ed53b68951",
+    "private_master/hns_queue_480_sanitized.jsonl": "ffc9dd5d9c471cd3cbbc0a8679ae1e553a226991b6237ec620ca3b68158e27f7"
+  }
+}

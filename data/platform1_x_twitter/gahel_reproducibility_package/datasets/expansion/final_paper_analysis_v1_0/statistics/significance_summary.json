@@ -1,0 +1,5 @@
+{
+  "bootstrap_rows": 24,
+  "mcnemar_rows": 12,
+  "holm_significant_bootstrap_n": 5
+}

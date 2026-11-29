@@ -1,0 +1,16 @@
+{
+  "version": "expansion_model_evaluation_v1.0",
+  "status": "computed_after_gold_freeze",
+  "created_at": "2026-07-23T01:44:30.606182+00:00",
+  "gold_dependency": "E:/blue_bird/download_data/理论测试集/annotation/event_cards_expansion_draft/28_expansion_clean_gold_annotation_v1_0/29_expansion_clean_gold_v1_0/expansion_clean_gold_v1_0_manifest.json",
+  "blind_prediction_dependency": "E:/blue_bird/download_data/理论测试集/annotation/event_cards_expansion_draft/27_blind_predictions_v1_0/private/blind_predictions_manifest.json",
+  "methods": [
+    "bm25",
+    "bge",
+    "cross_encoder",
+    "full_cards_llm",
+    "gahel_s",
+    "gahel_g"
+  ],
+  "file_hashes_sha256": "b5a5196dd9a32fb6788a33802e5978771323c6d3735d89689c5d9a42f2a7996f"
+}

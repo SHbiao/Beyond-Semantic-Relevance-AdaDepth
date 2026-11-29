@@ -1,0 +1,19 @@
+\begin{table}
+\caption{Paired bootstrap significance on Expansion.}
+\label{tab:significance}
+\begin{tabular}{llrrrr}
+\toprule
+comparison & metric & delta\_a\_minus\_b & ci\_low & ci\_high & holm\_adjusted\_p\_bootstrap \\
+\midrule
+GA-HEL-G vs Full Cards & HEM & 0.002 & -0.006 & 0.010 & 0.829 \\
+GA-HEL-G vs Full Cards & NONE F1 & 0.014 & -0.027 & 0.062 & 1.000 \\
+GA-HEL-G vs Full Cards & Hard Pool HEM & 0.028 & 0.000 & 0.064 & 0.280 \\
+GA-HEL-G vs Cross-encoder & HEM & 0.195 & 0.145 & 0.245 & 0.000 \\
+GA-HEL-G vs Cross-encoder & NONE F1 & 0.231 & 0.117 & 0.340 & 0.000 \\
+GA-HEL-G vs Cross-encoder & Hard Pool HEM & -0.046 & -0.165 & 0.073 & 1.000 \\
+GA-HEL-S vs Full Cards & HEM & -0.034 & -0.070 & 0.002 & 0.148 \\
+GA-HEL-S vs Full Cards & NONE F1 & 0.014 & -0.026 & 0.061 & 1.000 \\
+GA-HEL-S vs Full Cards & Hard Pool HEM & -0.009 & -0.073 & 0.055 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

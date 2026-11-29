@@ -1,0 +1,5 @@
+# Incremental dependencies for the GA-HEL-R analysis layer.
+# Core requirements already provide numpy, pandas, scipy, and scikit-learn.
+joblib>=1.3
+PyYAML>=6.0
+matplotlib>=3.8

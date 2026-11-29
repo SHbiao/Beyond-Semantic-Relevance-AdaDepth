@@ -1,0 +1,10 @@
+dataset,gold_label,n,prediction_unchanged,changed_and_harmed,net_gain
+Expansion,atomic_exact,130,129,1,-1
+Expansion,episode_only,239,237,NA,0
+Expansion,none,80,77,NA,3
+Expansion,storyline_only,48,47,1,-1
+Pilot,atomic_exact,32,29,2,-2
+Pilot,episode_only,91,82,6,-6
+Pilot,multi_event,10,8,NA,0
+Pilot,none,59,29,NA,30
+Pilot,storyline_only,8,2,NA,0

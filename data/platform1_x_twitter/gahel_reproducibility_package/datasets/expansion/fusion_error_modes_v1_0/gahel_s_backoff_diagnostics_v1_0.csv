@@ -1,0 +1,5 @@
+pattern,n,gahel_g_correct_n,gahel_s_correct_n,gold_atomic_n,gold_episode_n,gold_storyline_n,gold_none_n
+gahel_s_rescues_gahel_g,31,0,31,4,26,1,0
+gahel_s_unique_correct,30,0,30,4,26,0,0
+g_atomic_s_parent_episode,71,20,22,23,25,11,12
+g_episode_s_parent_storyline,10,3,1,2,5,1,2

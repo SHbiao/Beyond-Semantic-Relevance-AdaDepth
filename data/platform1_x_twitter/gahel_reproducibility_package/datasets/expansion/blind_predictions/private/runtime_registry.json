@@ -1,0 +1,34 @@
+{
+  "version": "blind_predictions_v1.0",
+  "status": "frozen_before_human_gold",
+  "candidate_pool_dependency": "E:/blue_bird/download_data/理论测试集/annotation/event_cards_expansion_draft/26_expansion_clean_gold_pool_v1_0/expansion_clean_gold_pool_v1_0_manifest.json",
+  "method_freeze_dependency": "E:/blue_bird/download_data/理论测试集/annotation/event_cards_expansion_draft/25_method_freeze_v1_0/gahel_method_freeze_v1_0_manifest.json",
+  "event_card_version": "event_card_v3.2",
+  "annotation_protocol_version": "v1.1",
+  "random_seed": 202607226,
+  "methods": [
+    "bge",
+    "bm25",
+    "cross_encoder",
+    "full_cards_llm",
+    "gahel_g",
+    "gahel_s"
+  ],
+  "llm_runtime": {
+    "provider": "DeepSeek",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "requested_model_id": "deepseek-chat",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 900,
+    "timeout_seconds": 90,
+    "max_attempts": 3,
+    "retry_backoff_seconds": [
+      5,
+      15,
+      45
+    ],
+    "api_key_saved": false,
+    "authorization_header_saved": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": "final_paper_analysis_v1.0",
+  "status": "FINAL_PAPER_ANALYSIS_FROZEN",
+  "created_at": "2026-07-23T02:53:08.674286+00:00",
+  "artifact_root": "E:/blue_bird/download_data/[dataset_root]/annotation/event_cards_expansion_draft",
+  "dataset_root_name": "non_ascii_dataset_root",
+  "seed": 202607227,
+  "bootstrap_repetitions": 10000,
+  "policy": {
+    "inputs_read_only": true,
+    "models_rerun": false,
+    "new_annotation": false,
+    "frozen_files_modified": false
+  },
+  "file_count": 42,
+  "file_hashes_sha256": "8f9744148e5df4b70c410d0afe669db1ddb7aac927e3a0fd27bede8e02e2266d"
+}

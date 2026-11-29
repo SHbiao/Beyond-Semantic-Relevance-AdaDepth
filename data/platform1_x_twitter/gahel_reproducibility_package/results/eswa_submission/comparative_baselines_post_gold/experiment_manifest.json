@@ -1,0 +1,33 @@
+{
+  "version": "eswa_additional_baselines_v1.0",
+  "status": "complete_post_gold_supplementary",
+  "inference_does_not_read_gold": true,
+  "execution_timing": "post_expansion_gold_freeze",
+  "methods": [
+    "flat_open_set_llm",
+    "top_down_hierarchical_llm",
+    "retrieve_then_reason_llm",
+    "full_cards_hierarchy_validated"
+  ],
+  "runtime": {
+    "provider": "DeepSeek",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "requested_model_id": "deepseek-v4-flash",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 900,
+    "timeout_seconds": 90,
+    "max_attempts": 3,
+    "max_workers": 8
+  },
+  "input_hashes": {
+    "queue": "2aa6a822a2a18802394fbf8966d95ab89b7e6f0fec872463975077da19dcb1cf",
+    "event_cards_storylines": "8c4d053b8632f7b1dd558fe38941023fa722778878b74b2fa5085ba913277d96",
+    "event_cards_episodes": "a1fc7f618806b9c367cbda23ede3101f8cee21f7fb5383c253e3e13576cfacd7",
+    "event_cards_atomics": "6f4ffa51b4aa14d740e63d748d0cf09edf6f1a262f7dc40af3ccf6cda88167de"
+  },
+  "file_hashes": "file_hashes.csv",
+  "summary_generated_at_utc": "2026-07-26T03:30:20+00:00",
+  "runtime_summary": "evaluation/additional_baseline_runtime_efficiency.csv",
+  "report": "evaluation/additional_baseline_report.md"
+}

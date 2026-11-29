@@ -1,0 +1,6 @@
+rule_name,selected_method,covered_n,rescued_n,harmed_n,net_gain_n,switch_precision,harm_rate,covered_gahel_g_HEM,covered_selected_HEM,unchanged_correct_n,unchanged_wrong_n
+always_switch_to_bm25,bm25,497,28,168,-140,0.056338,0.338028,0.442656,0.160966,52,249
+always_switch_to_bge,bge,497,40,143,-103,0.080483,0.287726,0.442656,0.235412,77,237
+always_switch_to_cross_encoder,cross_encoder,497,42,139,-97,0.084507,0.279678,0.442656,0.247485,81,235
+always_switch_to_full_cards_llm,full_cards_llm,497,2,3,-1,0.004024,0.006036,0.442656,0.440644,217,275
+always_switch_to_gahel_s,gahel_s,497,31,49,-18,0.062374,0.098592,0.442656,0.406439,171,246

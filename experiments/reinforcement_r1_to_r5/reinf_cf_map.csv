@@ -1,0 +1,84 @@
+﻿uid,cf_id,candidate_id,gold_atomic_id,neutral_pair_id,keep_ok,cond,k_masked,is_partial,text_variant
+cf_001__orig,cf_001,HNS_0024,AE25_04A_SCOTUS_UNANIMOUS_UPHOLD,P4__C5,1,orig,1,0,Supreme Court upholds TikTok ban
+cf_001__delta_masked,cf_001,HNS_0024,AE25_04A_SCOTUS_UNANIMOUS_UPHOLD,P4__C5,1,delta_masked,1,0,Supreme Court [...] TikTok ban
+cf_001__ctrl_masked,cf_001,HNS_0024,AE25_04A_SCOTUS_UNANIMOUS_UPHOLD,P4__C5,1,ctrl_masked,1,0,[...] Court upholds TikTok ban
+cf_002__orig,cf_002,HNS_0050,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,orig,3,1,Boeing Starliner launches first crewed mission
+cf_002__delta_masked,cf_002,HNS_0050,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,delta_masked,3,1,Boeing Starliner [...] crewed [...]
+cf_002__ctrl_masked,cf_002,HNS_0050,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,ctrl_masked,3,1,[...] launches first [...] mission
+cf_002__full_span_masked,cf_002,HNS_0050,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,full_span_masked,3,1,Boeing [...]
+cf_002__outside_span_masked,cf_002,HNS_0050,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,outside_span_masked,3,1,[...] Starliner launches first crewed mission
+cf_003__orig,cf_003,HNS_0052,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,0,orig,3,1,"TikTok returns on Apple, Google US app stores as Trump delays ban"
+cf_003__delta_masked,cf_003,HNS_0052,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,0,delta_masked,3,1,TikTok [...] on [...] US app stores as Trump delays ban
+cf_003__ctrl_masked,cf_003,HNS_0052,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,0,ctrl_masked,3,1,"[...] returns on Apple, Google [...] stores as Trump delays ban"
+cf_003__full_span_masked,cf_003,HNS_0052,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,0,full_span_masked,3,1,[...] as Trump delays ban
+cf_003__outside_span_masked,cf_003,HNS_0052,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,0,outside_span_masked,3,1,"TikTok returns on Apple, Google US app stores [...]"
+cf_004__orig,cf_004,HNS_0060,AE24_08A_NASA_DECIDES_UNCREWED,P8__C12,1,orig,4,1,NASA will bring stranded astronauts back on SpaceX – not Boeing's Starliner
+cf_004__delta_masked,cf_004,HNS_0060,AE24_08A_NASA_DECIDES_UNCREWED,P8__C12,1,delta_masked,4,1,NASA will [...] on SpaceX – not Boeing's Starliner
+cf_004__ctrl_masked,cf_004,HNS_0060,AE24_08A_NASA_DECIDES_UNCREWED,P8__C12,1,ctrl_masked,4,1,[...] will bring stranded astronauts back on [...] – not [...]
+cf_004__full_span_masked,cf_004,HNS_0060,AE24_08A_NASA_DECIDES_UNCREWED,P8__C12,1,full_span_masked,4,1,[...] – not Boeing's Starliner
+cf_004__outside_span_masked,cf_004,HNS_0060,AE24_08A_NASA_DECIDES_UNCREWED,P8__C12,1,outside_span_masked,4,1,NASA will bring stranded astronauts back on SpaceX [...]
+cf_005__orig,cf_005,HNS_0083,AE25_05A_TIKTOK_GOES_DARK,P5__C6,0,orig,3,0,TikTok Starts Going Dark in the U.S.
+cf_005__delta_masked,cf_005,HNS_0083,AE25_05A_TIKTOK_GOES_DARK,P5__C6,0,delta_masked,3,0,TikTok [...] in the U.S.
+cf_005__ctrl_masked,cf_005,HNS_0083,AE25_05A_TIKTOK_GOES_DARK,P5__C6,0,ctrl_masked,3,0,[...] Starts Going Dark in the [...] .[...] .
+cf_006__orig,cf_006,HNS_0085,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,orig,2,0,TikTok says it is restoring service for U.S. users
+cf_006__delta_masked,cf_006,HNS_0085,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,delta_masked,2,0,TikTok says it is [...] service for U.S. [...]
+cf_006__ctrl_masked,cf_006,HNS_0085,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,ctrl_masked,2,0,[...] says it is restoring [...] for U.S. users
+cf_007__orig,cf_007,HNS_0135,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,orig,1,1,TikTok is back after executive order stalling ban
+cf_007__delta_masked,cf_007,HNS_0135,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,delta_masked,1,1,TikTok is [...] after executive order stalling ban
+cf_007__ctrl_masked,cf_007,HNS_0135,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,ctrl_masked,1,1,[...] is back after executive order stalling ban
+cf_007__full_span_masked,cf_007,HNS_0135,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,full_span_masked,1,1,[...] after executive order stalling ban
+cf_007__outside_span_masked,cf_007,HNS_0135,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,outside_span_masked,1,1,TikTok is back [...]
+cf_008__orig,cf_008,HNS_0141,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,orig,2,0,Starliner departs space station and returns to Earth
+cf_008__delta_masked,cf_008,HNS_0141,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,delta_masked,2,0,Starliner [...] station and returns to Earth
+cf_008__ctrl_masked,cf_008,HNS_0141,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,ctrl_masked,2,0,[...] departs space station and returns to [...]
+cf_009__orig,cf_009,HNS_0168,AE24_09A_CREW9_SPLASHDOWN,P9__C14,1,orig,3,0,Starliner Astronauts Return to Earth After More Than 9 Months in Space
+cf_009__delta_masked,cf_009,HNS_0168,AE24_09A_CREW9_SPLASHDOWN,P9__C14,1,delta_masked,3,0,Starliner [...] Return to [...] After More Than 9 [...] in Space
+cf_009__ctrl_masked,cf_009,HNS_0168,AE24_09A_CREW9_SPLASHDOWN,P9__C14,1,ctrl_masked,3,0,[...] Astronauts [...] to Earth After More Than [...] Months in Space
+cf_010__orig,cf_010,HNS_0174,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,orig,3,1,"Boeing Starliner, leaving its crew behind, lands in New Mexico"
+cf_010__delta_masked,cf_010,HNS_0174,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,delta_masked,3,1,"Boeing Starliner, [...] its crew [...] in New Mexico"
+cf_010__ctrl_masked,cf_010,HNS_0174,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,ctrl_masked,3,1,"[...] leaving its [...] behind, lands in New Mexico"
+cf_010__full_span_masked,cf_010,HNS_0174,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,full_span_masked,3,1,"Boeing Starliner, [...]"
+cf_010__outside_span_masked,cf_010,HNS_0174,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,outside_span_masked,3,1,"[...] leaving its crew behind, lands in New Mexico"
+cf_011__orig,cf_011,HNS_0175,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,0,orig,1,0,TikTok is back in the App Store
+cf_011__delta_masked,cf_011,HNS_0175,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,0,delta_masked,1,0,TikTok is [...] in the App Store
+cf_011__ctrl_masked,cf_011,HNS_0175,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,0,ctrl_masked,1,0,[...] is back in the App Store
+cf_012__orig,cf_012,HNS_0192,AE24_07B_THRUSTER_HELIUM_FAILURES,P7__C11,1,orig,3,1,"Boeing's Starliner soars, but mission control reports more helium leaks"
+cf_012__delta_masked,cf_012,HNS_0192,AE24_07B_THRUSTER_HELIUM_FAILURES,P7__C11,1,delta_masked,3,1,"Boeing's Starliner soars, but [...] more helium leaks"
+cf_012__ctrl_masked,cf_012,HNS_0192,AE24_07B_THRUSTER_HELIUM_FAILURES,P7__C11,1,ctrl_masked,3,1,[...] but mission control reports more helium leaks
+cf_012__full_span_masked,cf_012,HNS_0192,AE24_07B_THRUSTER_HELIUM_FAILURES,P7__C11,1,full_span_masked,3,1,"Boeing's Starliner soars, but [...]"
+cf_012__outside_span_masked,cf_012,HNS_0192,AE24_07B_THRUSTER_HELIUM_FAILURES,P7__C11,1,outside_span_masked,3,1,[...] mission control reports more helium leaks
+cf_013__orig,cf_013,HNS_0203,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,1,orig,3,0,"TikTok app unavailable on Apple, Google stores in US"
+cf_013__delta_masked,cf_013,HNS_0203,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,1,delta_masked,3,0,TikTok app [...] on [...] stores in US
+cf_013__ctrl_masked,cf_013,HNS_0203,AE25_06B_APPSTORE_REMOVAL_RETURN,P6__C9,1,ctrl_masked,3,0,"[...] unavailable on Apple, Google [...] in US"
+cf_014__orig,cf_014,HNS_0226,AE25_01B_APP_STORE_NO1,P1__C2,1,orig,3,1,China's DeepSeek AI Dethrones ChatGPT on App Store
+cf_014__delta_masked,cf_014,HNS_0226,AE25_01B_APP_STORE_NO1,P1__C2,1,delta_masked,3,1,China's DeepSeek AI [...] on [...] Store
+cf_014__ctrl_masked,cf_014,HNS_0226,AE25_01B_APP_STORE_NO1,P1__C2,1,ctrl_masked,3,1,[...] Dethrones ChatGPT on App Store
+cf_014__full_span_masked,cf_014,HNS_0226,AE25_01B_APP_STORE_NO1,P1__C2,1,full_span_masked,3,1,China's [...]
+cf_014__outside_span_masked,cf_014,HNS_0226,AE25_01B_APP_STORE_NO1,P1__C2,1,outside_span_masked,3,1,[...] DeepSeek AI Dethrones ChatGPT on App Store
+cf_015__orig,cf_015,HNS_0227,AE25_04A_SCOTUS_UNANIMOUS_UPHOLD,P4__C5,0,orig,1,1,Supreme Court Upholds TikTok Ban; Clearss App to Shut Down in U.S. by Sunday
+cf_015__delta_masked,cf_015,HNS_0227,AE25_04A_SCOTUS_UNANIMOUS_UPHOLD,P4__C5,0,delta_masked,1,1,Supreme Court [...] TikTok Ban; Clearss App to Shut Down in U.S. by Sunday
+cf_015__ctrl_masked,cf_015,HNS_0227,AE25_04A_SCOTUS_UNANIMOUS_UPHOLD,P4__C5,0,ctrl_masked,1,1,[...] Court Upholds TikTok Ban; Clearss App to Shut Down in U.S. by Sunday
+cf_015__full_span_masked,cf_015,HNS_0227,AE25_04A_SCOTUS_UNANIMOUS_UPHOLD,P4__C5,0,full_span_masked,1,1,[...]; Clearss App to Shut Down in U.S. by Sunday
+cf_015__outside_span_masked,cf_015,HNS_0227,AE25_04A_SCOTUS_UNANIMOUS_UPHOLD,P4__C5,0,outside_span_masked,1,1,Supreme Court Upholds TikTok Ban [...]
+cf_016__orig,cf_016,HNS_0240,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,orig,3,1,Boeing's Starliner reaches orbit in first crewed mission to ISS
+cf_016__delta_masked,cf_016,HNS_0240,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,delta_masked,3,1,Boeing's Starliner [...] orbit in [...] crewed [...] to ISS
+cf_016__ctrl_masked,cf_016,HNS_0240,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,ctrl_masked,3,1,[...] reaches [...] in first crewed mission to ISS
+cf_016__full_span_masked,cf_016,HNS_0240,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,full_span_masked,3,1,Boeing's [...]
+cf_016__outside_span_masked,cf_016,HNS_0240,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,1,outside_span_masked,3,1,[...] Starliner reaches orbit in first crewed mission to ISS
+cf_017__orig,cf_017,HNS_0244,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,orig,1,0,"Without astronauts, Boeing's Starliner undocks from space station"
+cf_017__delta_masked,cf_017,HNS_0244,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,delta_masked,1,0,"[...] astronauts, Boeing's Starliner undocks from space station"
+cf_017__ctrl_masked,cf_017,HNS_0244,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,ctrl_masked,1,0,"Without astronauts, Boeing's [...] undocks from space station"
+cf_018__orig,cf_018,HNS_0280,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,0,orig,1,1,Boeing's starliner docks at ISS after five thrusters unexpectedly shut off
+cf_018__delta_masked,cf_018,HNS_0280,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,0,delta_masked,1,1,Boeing's starliner [...] at ISS after five thrusters unexpectedly shut off
+cf_018__ctrl_masked,cf_018,HNS_0280,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,0,ctrl_masked,1,1,[...] starliner docks at ISS after five thrusters unexpectedly shut off
+cf_018__full_span_masked,cf_018,HNS_0280,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,0,full_span_masked,1,1,Boeing's [...] after five thrusters unexpectedly shut off
+cf_018__outside_span_masked,cf_018,HNS_0280,AE24_07A_CFT_LAUNCH_DOCKING,P7__C10,0,outside_span_masked,1,1,[...] starliner docks at ISS [...]
+cf_019__orig,cf_019,HNS_0283,AE24_08A_NASA_DECIDES_UNCREWED,P8__C12,1,orig,2,0,NASA picks SpaceX to bring back astronauts stuck on space station
+cf_019__delta_masked,cf_019,HNS_0283,AE24_08A_NASA_DECIDES_UNCREWED,P8__C12,1,delta_masked,2,0,NASA [...] SpaceX to [...] back astronauts stuck on space station
+cf_019__ctrl_masked,cf_019,HNS_0283,AE24_08A_NASA_DECIDES_UNCREWED,P8__C12,1,ctrl_masked,2,0,[...] picks [...] to bring back astronauts stuck on space station
+cf_020__orig,cf_020,HNS_0293,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,orig,1,0,Starliner Lands in New Mexico
+cf_020__delta_masked,cf_020,HNS_0293,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,delta_masked,1,0,Starliner [...] in New Mexico
+cf_020__ctrl_masked,cf_020,HNS_0293,AE24_08B_STARLINER_EMPTY_LANDING,P8__C13,1,ctrl_masked,1,0,[...] Lands in New Mexico
+cf_021__orig,cf_021,HNS_0301,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,orig,1,0,TikTok says it is restoring service in US
+cf_021__delta_masked,cf_021,HNS_0301,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,delta_masked,1,0,TikTok says it is [...] service in US
+cf_021__ctrl_masked,cf_021,HNS_0301,AE25_05B_SERVICE_RESTORED_JAN19,P5__C7,1,ctrl_masked,1,0,[...] says it is restoring service in US

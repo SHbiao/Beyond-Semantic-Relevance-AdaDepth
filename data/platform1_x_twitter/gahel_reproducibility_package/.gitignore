@@ -1,0 +1,17 @@
+# Secrets and local runtime state
+.env
+.env.*
+*.key
+*.pem
+**/*API*.txt
+**/raw_responses*.jsonl
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/venv/
+
+# Source-platform material is not part of the public release.
+raw/
+normalized/
+deduplicated/
+media/

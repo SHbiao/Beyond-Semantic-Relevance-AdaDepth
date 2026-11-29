@@ -1,0 +1,2 @@
+storyline_id,episode_id,atomic_event_id,parent_desc,child_desc,incremental_assertion,disqualifying_parent_framing,pre_gold_granularity_gap,n_active_siblings,card_author,created_date
+SL_NEW_01,EP_NEW_01_01,AE_NEW_01_01,"<Episode title | Date | Scope>","<Atomic summary | Date | Boundary>","<One falsifiable sentence: what Atomic asserts strictly beyond Parent Episode>","<What broad/background posts must stay at Episode>","low|medium|high",0,"",""

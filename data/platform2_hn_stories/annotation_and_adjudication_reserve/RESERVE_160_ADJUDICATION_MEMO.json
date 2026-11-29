@@ -1,0 +1,38 @@
+{
+  "finalized_at": "2026-11-29T17:03:00+08:00",
+  "dual_overlap_n": 80,
+  "iaa_metrics": {
+    "eligibility_agree": 1.0,
+    "four_class_agree": 0.9125,
+    "four_class_cohen_kappa": 0.8519,
+    "exact_tuple_agree": 0.9,
+    "binary_ep_vs_at_n": 37,
+    "binary_ep_vs_at_agree": 0.9189,
+    "binary_ep_vs_at_kappa": 0.7232,
+    "consensus_atomic_n": 5,
+    "consensus_span_token_f1": 0.98
+  },
+  "provenance_counts": {
+    "dual_consensus": 72,
+    "dual_adjudicated_A": 3,
+    "dual_adjudicated_B": 5,
+    "single_reviewed": 80
+  },
+  "adjudication_choices": {
+    "HNS_0326": "B",
+    "HNS_0335": "A",
+    "HNS_0339": "B",
+    "HNS_0351": "B",
+    "HNS_0365": "B",
+    "HNS_0378": "A",
+    "HNS_0446": "B",
+    "HNS_0480": "A"
+  },
+  "final_level_counts": {
+    "none": 72,
+    "episode_only": 70,
+    "atomic_exact": 12,
+    "storyline_only": 6
+  },
+  "schema_and_span_errors": 0
+}

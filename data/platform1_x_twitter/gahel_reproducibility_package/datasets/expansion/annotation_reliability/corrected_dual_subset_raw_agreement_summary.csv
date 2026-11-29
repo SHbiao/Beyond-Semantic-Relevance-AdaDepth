@@ -1,0 +1,2 @@
+dual_rows,eligibility_agreement,eligibility_kappa,A_include_B_exclude,A_exclude_B_include,mutually_included_rows,four_class_agreement_mutually_included,four_class_kappa_mutually_included,linkable_agreement_all_dual,linkable_kappa_all_dual,path_agreement_mutually_included
+200,0.995,0.0,0,1,199,0.3518,0.12537903308234818,0.68,0.26165205353022625,0.2513

@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\caption{Exploratory Results of the Pilot-Trained GA-HEL-R on the Frozen Expansion Set. Selective labels denote Pilot-frozen target coverage; the Coverage column reports actual Expansion coverage.}
+\label{tab:gahel_r_final}
+\begin{tabular}{lrrlrrrrrrllllrll}
+\toprule
+Mode & Coverage & Review Rate & Full-set HEM & Auto-set HEM & Assignment Macro-F1 & NONE F1 & Hard HEM & Error Capture Rate & Hierarchy Violations & Delta HEM vs Full Cards & 95\% CI of Delta & Holm McNemar p & Non-inferior at 0.02 & Mean Router Latency (s) & Tokens/Post & Cost/1,000 Posts \\
+\midrule
+GA-HEL-R-Full & 1.000000 & 0.000000 & 0.422535 & 0.422535 & 0.399687 & 0.534247 & 0.541284 & 0.000000 & 0.000000 & -0.018109 & [-0.034, -0.002] & 0.098083 & False & 0.000205 & N/A & N/A \\
+GA-HEL-R (Pilot target 100\%) & 1.000000 & 0.000000 & N/A & 0.422535 & 0.399687 & 0.534247 & 0.541284 & 0.000000 & 0.000000 & N/A & N/A & N/A & N/A & 0.000205 & N/A & N/A \\
+GA-HEL-R (Pilot target 90\%) & 0.758551 & 0.241449 & N/A & 0.488064 & 0.455294 & 0.678261 & 0.692308 & 0.310469 & 0.000000 & N/A & N/A & N/A & N/A & 0.000205 & N/A & N/A \\
+GA-HEL-R (Pilot target 80\%) & 0.710262 & 0.289738 & N/A & 0.492918 & 0.454402 & 0.709091 & 0.722222 & 0.357401 & 0.000000 & N/A & N/A & N/A & N/A & 0.000205 & N/A & N/A \\
+GA-HEL-R (Pilot target 70\%) & 0.615694 & 0.384306 & N/A & 0.509804 & 0.469631 & 0.723810 & 0.727273 & 0.462094 & 0.000000 & N/A & N/A & N/A & N/A & 0.000205 & N/A & N/A \\
+\bottomrule
+\end{tabular}
+\end{table*}

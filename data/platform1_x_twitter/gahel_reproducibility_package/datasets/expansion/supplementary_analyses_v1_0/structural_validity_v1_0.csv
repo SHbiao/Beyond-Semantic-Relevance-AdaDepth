@@ -1,0 +1,7 @@
+method,n,non_core_label_count,non_core_label_rate,matrix_violation_count,matrix_violation_rate,invalid_path_count,invalid_path_rate,hierarchy_violation_count,hierarchy_violation_rate,example_candidate_ids
+bm25,497,0,0.0,0,0.0,0,0.0,0,0.0,
+bge,497,0,0.0,0,0.0,0,0.0,0,0.0,
+cross_encoder,497,0,0.0,0,0.0,0,0.0,0,0.0,
+full_cards_llm,497,0,0.0,0,0.0,0,0.0,0,0.0,
+gahel_s,497,23,0.046278,23,0.046278,0,0.0,0,0.0,ECGQ_0031|ECGQ_0054|ECGQ_0063|ECGQ_0078|ECGQ_0094|ECGQ_0133|ECGQ_0137|ECGQ_0172|ECGQ_0183|ECGQ_0185
+gahel_g,497,0,0.0,0,0.0,0,0.0,0,0.0,

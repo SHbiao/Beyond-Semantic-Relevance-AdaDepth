@@ -1,0 +1,16 @@
+{
+  "package_name": "GA-HEL anonymized reproducibility package",
+  "purpose": "Anonymous peer-review supplement for the GA-HEL manuscript",
+  "source_snapshot": "gahel_release public submission snapshot, copied read-only",
+  "source_text_policy": "No source social-media text, media, profiles, raw crawler output, raw LLM responses, API credentials, or Git history included.",
+  "identity_policy": "Author names, known author emails, public repository account/URL, local user paths, Git metadata, and author-identifying citation metadata are excluded or redacted.",
+  "redaction_summary": {
+    "copied_files": 339,
+    "redacted_text_files": 0,
+    "redactions": 0,
+    "excluded_files": 466
+  },
+  "file_count": 339,
+  "total_bytes": 14192436,
+  "hash_manifest": "ANONYMIZED_PACKAGE_FILE_HASHES.csv"
+}

@@ -1,0 +1,22 @@
+{
+  "rank_rows": [
+    {
+      "rank_reference_a": "Reviewer_A",
+      "rank_reference_b": "Reviewer_B",
+      "spearman_rho": NaN,
+      "kendall_tau": NaN
+    },
+    {
+      "rank_reference_a": "Reviewer_A",
+      "rank_reference_b": "Final",
+      "spearman_rho": NaN,
+      "kendall_tau": NaN
+    },
+    {
+      "rank_reference_a": "Reviewer_B",
+      "rank_reference_b": "Final",
+      "spearman_rho": NaN,
+      "kendall_tau": NaN
+    }
+  ]
+}

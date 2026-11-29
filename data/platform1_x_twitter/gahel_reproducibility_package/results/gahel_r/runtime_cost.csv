@@ -1,0 +1,2 @@
+component,mean_latency_seconds,p50_latency_seconds,p95_latency_seconds,input_tokens_per_post,output_tokens_per_post,api_calls,cost_per_1000_posts,hierarchy_violation_rate,review_workload_at_90
+GA-HEL-R router,0.00020537907692554514,N/A,N/A,N/A,N/A,0,N/A,0.0,0.2414486921529175

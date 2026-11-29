@@ -1,0 +1,6 @@
+source_group,N,Full_HEM,GAHEL_G_HEM,rescued,harmed,net_gain,gold_NONE_n,gold_linkable_n,NONE_rejected,linkable_misrejected
+CrowdStrike,115,0.3739,0.3739,0,0,0,0,115,0,1
+Vision Pro,112,0.4464,0.4375,0,1,-1,9,103,1,2
+Starship,95,0.4737,0.4632,0,1,-1,6,89,0,2
+EU AI Act,75,0.4133,0.4133,0,0,0,2,73,0,0
+Hard Pool,100,0.5,0.53,3,0,3,63,37,38,0

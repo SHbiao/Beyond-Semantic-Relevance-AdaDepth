@@ -1,0 +1,7 @@
+method,api_call_count,record_count,completed_before_gold,failed_before_gold,token_count,latency,note
+bge,NA,650,650,0,NA,NA,Provider-side token and latency metadata unavailable in frozen logs; no model rerun performed.
+bm25,NA,650,650,0,NA,NA,Provider-side token and latency metadata unavailable in frozen logs; no model rerun performed.
+cross_encoder,NA,650,650,0,NA,NA,Provider-side token and latency metadata unavailable in frozen logs; no model rerun performed.
+full_cards_llm,650,650,650,0,NA,NA,Provider-side token and latency metadata unavailable in frozen logs; no model rerun performed.
+gahel_g,650,650,650,0,NA,NA,Provider-side token and latency metadata unavailable in frozen logs; no model rerun performed.
+gahel_s,650,650,650,0,NA,NA,Provider-side token and latency metadata unavailable in frozen logs; no model rerun performed.

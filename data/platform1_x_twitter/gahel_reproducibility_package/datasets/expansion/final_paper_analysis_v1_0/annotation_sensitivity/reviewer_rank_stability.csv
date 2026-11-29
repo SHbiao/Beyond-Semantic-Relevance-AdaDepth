@@ -1,0 +1,4 @@
+rank_reference_a,rank_reference_b,spearman_rho,kendall_tau
+Reviewer_A,Reviewer_B,NA,NA
+Reviewer_A,Final,NA,NA
+Reviewer_B,Final,NA,NA

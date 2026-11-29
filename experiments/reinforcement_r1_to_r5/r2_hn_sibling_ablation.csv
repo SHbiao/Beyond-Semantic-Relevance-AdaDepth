@@ -1,0 +1,7 @@
+﻿platform,model,cond,n_all,n_dec,pos,AUC,mean_margin,zero_thr_keep,RetAt,RescEp,RemOD
+HN_Stories320,Qwen2.5-7B,real,135,67,14,0.8969,-4.1417,42,13,35,23
+HN_Stories320,Qwen2.5-7B,hidden,135,67,14,0.8814,-1.9528,55,13,28,32
+HN_Stories320,Qwen2.5-7B,unrelated,135,67,14,0.8679,-5.6241,31,10,37,17
+HN_Stories320,Phi-4-mini,real,135,67,14,0.8875,1.537,134,14,1,85
+HN_Stories320,Phi-4-mini,hidden,135,67,14,0.9218,1.6574,134,14,1,85
+HN_Stories320,Phi-4-mini,unrelated,135,67,14,0.8888,1.35,133,14,1,84

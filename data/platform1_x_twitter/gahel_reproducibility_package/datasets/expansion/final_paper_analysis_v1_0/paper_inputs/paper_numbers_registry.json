@@ -1,0 +1,10 @@
+{
+  "status": "FINAL_PAPER_ANALYSIS_FROZEN",
+  "expansion_n": 497,
+  "audited_subset_n": 200,
+  "bootstrap_repetitions": 10000,
+  "seed": 202607227,
+  "main_results_csv": "main_expansion_results.csv",
+  "audited_results_csv": "audited_subset_results.csv",
+  "annotation_reliability_source": "E:\\blue_bird\\download_data\\理论测试集\\annotation\\event_cards_expansion_draft\\28_expansion_clean_gold_annotation_v1_0\\checkpoint_500_analysis\\corrected_checkpoint_v1_0\\corrected_dual_subset_raw_agreement_summary.csv"
+}

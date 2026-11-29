@@ -1,0 +1,4 @@
+router_family,pilot_oof_HEM,mean_brier,mean_ece,selected
+rule,0.735,0.1878624351510382,0.18009869387001676,False
+logistic,0.745,0.16463203394634146,0.06954071480267,True
+hist_gradient_boosting,0.75,0.17203583860398006,0.08830380029108076,False

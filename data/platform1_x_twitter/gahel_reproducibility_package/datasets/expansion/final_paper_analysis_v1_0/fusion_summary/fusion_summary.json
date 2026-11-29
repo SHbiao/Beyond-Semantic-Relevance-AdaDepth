@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "method_or_oracle": "GA-HEL-G",
+      "HEM": 0.4426559356136821,
+      "gain_vs_GA_HEL_G": 0,
+      "type": "base"
+    },
+    {
+      "method_or_oracle": "GA-G + Full oracle",
+      "HEM": 0.44668,
+      "gain_vs_GA_HEL_G": 0.004024,
+      "type": "oracle"
+    },
+    {
+      "method_or_oracle": "GA-G + Cross oracle",
+      "HEM": 0.527163,
+      "gain_vs_GA_HEL_G": 0.084507,
+      "type": "oracle"
+    },
+    {
+      "method_or_oracle": "GA-G + BGE oracle",
+      "HEM": 0.523139,
+      "gain_vs_GA_HEL_G": 0.080483,
+      "type": "oracle"
+    },
+    {
+      "method_or_oracle": "Four-expert oracle",
+      "HEM": 0.54326,
+      "gain_vs_GA_HEL_G": 0.100604,
+      "type": "oracle"
+    },
+    {
+      "method_or_oracle": "All-six oracle",
+      "HEM": 0.613682,
+      "gain_vs_GA_HEL_G": 0.171026,
+      "type": "oracle"
+    },
+    {
+      "method_or_oracle": "Strict OOF selector",
+      "HEM": 0.434608,
+      "gain_vs_GA_HEL_G": -0.008048,
+      "type": "development_diagnostic"
+    }
+  ]
+}

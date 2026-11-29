@@ -1,0 +1,8 @@
+{
+  "version": "fusion_error_mode_decomposition_v1.0",
+  "status": "diagnostic_only_no_fusion_rule_selected",
+  "created_at": "2026-07-23T02:20:47.206577+00:00",
+  "input_prediction_dir": "27_blind_predictions_v1_0/predictions",
+  "input_evaluation_dir": "30_expansion_model_evaluation_v1_0",
+  "file_hashes_sha256": "bdc3b0c6d5d75ecfeb5d76105d4bb073c8ea00f6834d4c489efc9d3632cd14ca"
+}

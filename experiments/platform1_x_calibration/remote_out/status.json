@@ -1,0 +1,11 @@
+{
+  "state": "completed",
+  "pid": 4660,
+  "tag": "m7b_sib",
+  "done": 297,
+  "total": 297,
+  "pct": 100.0,
+  "total_min": 0.39,
+  "gpu_mem_mb": 14538.3,
+  "updated_at": "2026-11-28 11:24:20"
+}

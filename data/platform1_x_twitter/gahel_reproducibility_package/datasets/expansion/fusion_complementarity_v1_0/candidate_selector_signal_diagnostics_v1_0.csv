@@ -1,0 +1,6 @@
+signal,selected_method,n,selected_method_HEM,gahel_g_HEM_on_same_subset,full_cards_HEM_on_same_subset,oracle_all_six_HEM_on_same_subset
+accept_gahel_g_when_full_same,gahel_g,490,0.442857,0.442857,0.442857,0.612245
+accept_full_when_full_gahel_g_same,full_cards_llm,490,0.442857,0.442857,0.442857,0.612245
+accept_gahel_g_when_gahel_s_same,gahel_g,337,0.507418,0.507418,0.504451,0.5727
+accept_full_when_cross_bge_same_and_full_diff_g,full_cards_llm,7,0.285714,0.428571,0.285714,0.714286
+accept_cross_when_cross_bge_same_and_llm_disagree,cross_encoder,7,0.428571,0.428571,0.285714,0.714286

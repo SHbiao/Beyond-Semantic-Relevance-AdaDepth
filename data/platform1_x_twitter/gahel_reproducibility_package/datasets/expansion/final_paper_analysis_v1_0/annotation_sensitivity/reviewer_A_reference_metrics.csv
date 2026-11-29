@@ -1,0 +1,7 @@
+reference,method,method_label,n,HEM,Assignment_Macro_F1,NONE_F1,Linkable_F1,Storyline_Accuracy,Episode_Accuracy,Atomic_Accuracy
+Reviewer_A_corrected,bm25,BM25,0,NA,NA,NA,NA,NA,NA,NA
+Reviewer_A_corrected,bge,BGE-small,0,NA,NA,NA,NA,NA,NA,NA
+Reviewer_A_corrected,cross_encoder,Cross-encoder,0,NA,NA,NA,NA,NA,NA,NA
+Reviewer_A_corrected,full_cards_llm,Full Cards,0,NA,NA,NA,NA,NA,NA,NA
+Reviewer_A_corrected,gahel_s,GA-HEL-S,0,NA,NA,NA,NA,NA,NA,NA
+Reviewer_A_corrected,gahel_g,GA-HEL-G,0,NA,NA,NA,NA,NA,NA,NA

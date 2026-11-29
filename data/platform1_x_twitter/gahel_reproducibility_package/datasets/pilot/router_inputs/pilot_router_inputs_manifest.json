@@ -1,0 +1,30 @@
+{
+  "version": "gahel_r_pilot_inputs_v1.0",
+  "privacy_policy": "no post text, raw response, rationale, or Gold labels retained",
+  "methods": [
+    "bm25",
+    "bge_small",
+    "cross_encoder",
+    "full_cards",
+    "gahel_g",
+    "gahel_s"
+  ],
+  "sources": {
+    "pilot_gold_metadata_source": "E:\\blue_bird\\download_data\\gahel_release\\datasets\\pilot\\gold\\pilot_gold_v1.0.csv",
+    "bm25": "E:\\blue_bird\\download_data\\code\\bm25\\outputs\\predictions.csv",
+    "bge_small": "E:\\blue_bird\\download_data\\code\\biencoder\\outputs\\predictions.csv",
+    "cross_encoder": "E:\\blue_bird\\download_data\\code\\cross_encoder\\outputs\\predictions.csv",
+    "full_cards": "E:\\blue_bird\\download_data\\code\\LLM\\direct_full_cards\\outputs\\predictions.csv",
+    "gahel_g": "E:\\blue_bird\\download_data\\code\\LLM\\scope_gated_full_cards\\outputs\\predictions.csv",
+    "gahel_s": "E:\\blue_bird\\download_data\\code\\LLM\\two_stage_structured\\outputs\\predictions.csv"
+  },
+  "files": {
+    "bge_small_pilot_predictions_sanitized.csv": "29f9632395ea8305a898ad02820b8a704f89c1dd85e75e3ebc2e778e0b2f9d5b",
+    "bm25_pilot_predictions_sanitized.csv": "f2aa3c21dd6b11c0ce3116eb7869d5be5690c88d6c80089dde65b4f02fac0571",
+    "cross_encoder_pilot_predictions_sanitized.csv": "f546a26e43fd754a67a27b06c96a11b46a72ebb136e79e6691d96f6db8c41a53",
+    "full_cards_pilot_predictions_sanitized.csv": "cf9629d12558fbb082d7bfaaba21020a57e5e34d3317bd6bd2cfc1f05b96246c",
+    "gahel_g_pilot_predictions_sanitized.csv": "0f74f0605a179f5b4ad5b4482c574c006f91ab2c53d52ac6b2761f749df6c517",
+    "gahel_s_pilot_predictions_sanitized.csv": "c84ae3ce41a3fd17a841fd7be574fd938fd6eb8adfded70ac74adee54406173e",
+    "pilot_non_gold_metadata.csv": "21d39dfc63e0dc68016984edfd28dcac236bc6716d60b81518d6954842c390cf"
+  }
+}

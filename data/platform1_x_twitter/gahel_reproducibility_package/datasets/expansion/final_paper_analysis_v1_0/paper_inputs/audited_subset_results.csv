@@ -1,0 +1,7 @@
+split,method,n,HEM,assignment_macro_f1,none_f1,linkable_f1,storyline_acc_gold_linkable,episode_acc_gold_episode_known,atomic_acc_gold_atomic,hard_pool_HEM,gold_atomic_n,gold_none_n,prediction_failed_n
+audited_subset,bm25,200,0.19,0.2245,0.2767,0.5228,0.3875,0.2241,0.2203,0.3778,59,40,0
+audited_subset,bge,200,0.285,0.2447,0.4353,0.5826,0.4188,0.3017,0.3051,0.6444,59,40,0
+audited_subset,cross_encoder,200,0.32,0.2794,0.4645,0.6612,0.5062,0.3362,0.3729,0.6667,59,40,0
+audited_subset,full_cards_llm,200,0.44,0.418,0.5357,0.9244,0.9938,0.8879,0.8644,0.4222,59,40,0
+audited_subset,gahel_s,200,0.385,0.3858,0.5517,0.8916,0.9875,0.8534,0.6949,0.4667,59,40,0
+audited_subset,gahel_g,200,0.44,0.4126,0.5517,0.924,0.9875,0.8879,0.8644,0.4444,59,40,0

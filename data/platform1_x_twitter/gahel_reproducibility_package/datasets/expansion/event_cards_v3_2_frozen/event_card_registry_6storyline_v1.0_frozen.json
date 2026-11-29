@@ -1,0 +1,71 @@
+{
+  "version": "event_card_registry_6storyline_v1.0",
+  "status": "frozen",
+  "created_at": "2026-07-21T12:00:37.829694+00:00",
+  "pilot_storylines": [
+    "SL22_QATAR",
+    "SL26_USA"
+  ],
+  "expansion_storylines": [
+    "SL24_CROWDSTRIKE_OUTAGE",
+    "SL23_VISION_PRO_ROLLOUT",
+    "SL23_STARSHIP_FLIGHT_TESTS",
+    "SL24_EU_AI_ACT"
+  ],
+  "records": [
+    {
+      "registry_scope": "pilot_frozen_registry",
+      "storyline_id": "SL22_QATAR",
+      "source_version": "v0.1-pilot",
+      "source_directory": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\event_cards",
+      "source_manifest": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\event_cards\\event_card_version.json",
+      "source_manifest_sha256": "2af93749699e8667080cda23d3f15e7ad41eaaee468c00c5bf1e26013846fb4c",
+      "copy_policy": "referenced_not_copied_or_edited"
+    },
+    {
+      "registry_scope": "pilot_frozen_registry",
+      "storyline_id": "SL26_USA",
+      "source_version": "v0.1-pilot",
+      "source_directory": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\event_cards",
+      "source_manifest": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\event_cards\\event_card_version.json",
+      "source_manifest_sha256": "2af93749699e8667080cda23d3f15e7ad41eaaee468c00c5bf1e26013846fb4c",
+      "copy_policy": "referenced_not_copied_or_edited"
+    },
+    {
+      "registry_scope": "expansion_frozen_registry",
+      "storyline_id": "SL24_CROWDSTRIKE_OUTAGE",
+      "source_version": "event_card_v3.2",
+      "source_directory": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\annotation\\event_cards_expansion_draft\\14_event_card_v3_2_frozen",
+      "source_manifest": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\annotation\\event_cards_expansion_draft\\14_event_card_v3_2_frozen\\event_card_v3_2_frozen_manifest.json",
+      "source_manifest_sha256": "9d3212aa7eafd91eaa061557749acb8dd556c29b91a48bddb1469ef5cc205de8",
+      "copy_policy": "frozen_expansion_event_cards"
+    },
+    {
+      "registry_scope": "expansion_frozen_registry",
+      "storyline_id": "SL23_VISION_PRO_ROLLOUT",
+      "source_version": "event_card_v3.2",
+      "source_directory": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\annotation\\event_cards_expansion_draft\\14_event_card_v3_2_frozen",
+      "source_manifest": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\annotation\\event_cards_expansion_draft\\14_event_card_v3_2_frozen\\event_card_v3_2_frozen_manifest.json",
+      "source_manifest_sha256": "9d3212aa7eafd91eaa061557749acb8dd556c29b91a48bddb1469ef5cc205de8",
+      "copy_policy": "frozen_expansion_event_cards"
+    },
+    {
+      "registry_scope": "expansion_frozen_registry",
+      "storyline_id": "SL23_STARSHIP_FLIGHT_TESTS",
+      "source_version": "event_card_v3.2",
+      "source_directory": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\annotation\\event_cards_expansion_draft\\14_event_card_v3_2_frozen",
+      "source_manifest": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\annotation\\event_cards_expansion_draft\\14_event_card_v3_2_frozen\\event_card_v3_2_frozen_manifest.json",
+      "source_manifest_sha256": "9d3212aa7eafd91eaa061557749acb8dd556c29b91a48bddb1469ef5cc205de8",
+      "copy_policy": "frozen_expansion_event_cards"
+    },
+    {
+      "registry_scope": "expansion_frozen_registry",
+      "storyline_id": "SL24_EU_AI_ACT",
+      "source_version": "event_card_v3.2",
+      "source_directory": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\annotation\\event_cards_expansion_draft\\14_event_card_v3_2_frozen",
+      "source_manifest": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\annotation\\event_cards_expansion_draft\\14_event_card_v3_2_frozen\\event_card_v3_2_frozen_manifest.json",
+      "source_manifest_sha256": "9d3212aa7eafd91eaa061557749acb8dd556c29b91a48bddb1469ef5cc205de8",
+      "copy_policy": "frozen_expansion_event_cards"
+    }
+  ]
+}

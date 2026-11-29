@@ -1,0 +1,24 @@
+{
+  "version": "eswa_additional_baselines_v1.0",
+  "status": "evaluated_post_gold",
+  "gold_dependency": "E:\\blue_bird\\download_data\\\u7406\u8bba\u6d4b\u8bd5\u96c6\\annotation\\event_cards_expansion_draft\\28_expansion_clean_gold_annotation_v1_0\\29_expansion_clean_gold_v1_0\\expansion_clean_gold_v1_0.csv",
+  "methods": [
+    "flat_open_set_llm",
+    "top_down_hierarchical_llm",
+    "retrieve_then_reason_llm",
+    "full_cards_hierarchy_validated"
+  ],
+  "subsets": {
+    "full_expansion": 497,
+    "expert_consensus_v3": 117,
+    "expert_disagreement_v3": 83,
+    "episode_atomic_disagreement_v3": 42,
+    "source_HARD_POOL": 109,
+    "source_SL23_STARSHIP_FLIGHT_TESTS": 89,
+    "source_SL23_VISION_PRO_ROLLOUT": 112,
+    "source_SL24_CROWDSTRIKE_OUTAGE": 115,
+    "source_SL24_EU_AI_ACT": 72
+  },
+  "metrics_file": "evaluation/additional_baseline_metrics.csv",
+  "note": "These baselines were specified and executed after Expansion Gold freeze and must be reported as supplementary post-Gold comparisons, not as pre-Gold blind predictions."
+}

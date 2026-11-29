@@ -1,0 +1,10 @@
+{
+  "purpose": "TOIS Stage-2 Independent Blind Validation (Reserve-160: HNS_0321..HNS_0480)",
+  "total_items": 160,
+  "dual_overlap_items": 80,
+  "files": {
+    "annotator_A/annotator_A_stories_reserve_160.xlsx": "af86518af9d845bdd2dd414a4352555566264d1792f65582c92e9a57c0d14241",
+    "annotator_B/annotator_B_stories_reserve_dual_80.xlsx": "18599df76aee20730f60ed7913e03bfac4f8cb4deacf81bd6788f840d05c860b",
+    "reserve_dual_80_ids.json": "afa6b4bf0fae600051a2328261d3fedbf3034df26f9ba260ecd4b077a56f55ad"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": "v0.1-pilot",
+  "status": "frozen",
+  "storyline_count": 2,
+  "episode_count": 6,
+  "atomic_event_count": 36,
+  "frozen_at": "2026-07-17T10:25:06",
+  "source_policy": "official-first, authoritative-media-supplemented",
+  "change_policy": "version bump and changelog required"
+}

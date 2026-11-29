@@ -1,0 +1,2 @@
+candidate_id,tweet_id,created_at,media_present,eligibility,exclusion_reason,storyline_id,episode_id,atomic_event_id,assignment_level,supports_incremental_assertion,incremental_evidence_span,parent_framing_cue,annotator_confidence,annotator_id,notes
+NEW_0001,"","","",include,"","","","","episode_only|atomic_exact|storyline_only|none","yes|no","<exact substring from post or NONE>","<broad_reaction|multi_impact_summary|background_mention|speculation|N/A>","high|medium|low","",""

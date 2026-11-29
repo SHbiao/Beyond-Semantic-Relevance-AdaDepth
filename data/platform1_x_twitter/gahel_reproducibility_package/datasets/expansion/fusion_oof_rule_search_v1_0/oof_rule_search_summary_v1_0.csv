@@ -1,0 +1,2 @@
+diagnostic,n,HEM,gahel_g_HEM,gain_vs_gahel_g,folds_non_decreasing_n,total_test_rescued_n,total_test_harmed_n,net_gain_n
+single_rule_per_fold_oof,497,0.434608,0.442656,-0.008048,3,7,11,-4

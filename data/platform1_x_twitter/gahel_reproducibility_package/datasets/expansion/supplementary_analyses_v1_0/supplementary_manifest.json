@@ -1,0 +1,16 @@
+{
+  "version": "expansion_final_supplementary_analyses_v1.0",
+  "status": "computed_after_gold_and_prediction_freeze",
+  "created_at": "2026-07-23T02:06:38.235630+00:00",
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 2026072301,
+  "inputs": {
+    "artifact_root": "E:/blue_bird/download_data/[dataset_root]/annotation/event_cards_expansion_draft",
+    "dataset_root_name": "non_ascii_dataset_root",
+    "gold_dir": "28_expansion_clean_gold_annotation_v1_0/29_expansion_clean_gold_v1_0",
+    "prediction_dir": "27_blind_predictions_v1_0/predictions",
+    "evaluation_dir": "30_expansion_model_evaluation_v1_0",
+    "event_card_dir": "14_event_card_v3_2_frozen"
+  },
+  "file_hashes_sha256": "7ea4735785b8bcc896a2bca0a227cdc149fc5b01b22ac0352d185fb8d170dab8"
+}

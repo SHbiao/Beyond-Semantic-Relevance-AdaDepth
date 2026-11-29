@@ -1,0 +1,21 @@
+{
+  "pilot_gold": "datasets\\pilot\\gold\\pilot_gold_v1.0.csv",
+  "expansion_gold": "datasets\\expansion\\gold\\expansion_clean_gold_v1_0.csv",
+  "pilot_prediction_inputs": {
+    "bm25": "datasets/pilot/router_inputs/bm25_pilot_predictions_sanitized.csv",
+    "bge_small": "datasets/pilot/router_inputs/bge_small_pilot_predictions_sanitized.csv",
+    "cross_encoder": "datasets/pilot/router_inputs/cross_encoder_pilot_predictions_sanitized.csv",
+    "full_cards": "datasets/pilot/router_inputs/full_cards_pilot_predictions_sanitized.csv",
+    "gahel_s": "datasets/pilot/router_inputs/gahel_s_pilot_predictions_sanitized.csv",
+    "gahel_g": "datasets/pilot/router_inputs/gahel_g_pilot_predictions_sanitized.csv"
+  },
+  "expansion_prediction_inputs": {
+    "bm25": "datasets/expansion/blind_predictions/predictions/bm25_predictions_650.csv",
+    "bge_small": "datasets/expansion/blind_predictions/predictions/bge_predictions_650.csv",
+    "cross_encoder": "datasets/expansion/blind_predictions/predictions/cross_encoder_predictions_650.csv",
+    "full_cards": "datasets/expansion/blind_predictions/predictions/full_cards_llm_predictions_650.csv",
+    "gahel_s": "datasets/expansion/blind_predictions/predictions/gahel_s_predictions_650.csv",
+    "gahel_g": "datasets/expansion/blind_predictions/predictions/gahel_g_predictions_650.csv"
+  },
+  "audit_report_sha256": "92baeb47b364805043eebec72d6ac38d74b912a3ece76ffe93485f95bf920686"
+}

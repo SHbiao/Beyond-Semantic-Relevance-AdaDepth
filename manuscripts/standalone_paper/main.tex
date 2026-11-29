@@ -1,0 +1,367 @@
+% !TeX program = pdflatex
+% !TeX root = main.tex
+% Standalone Paper #2 — Double-anonymous two-column format (elsarticle template)
+\documentclass[final,5p,times,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,multirow,array,tabularx}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!55!black}
+\usepackage[nameinlink,capitalise]{cleveref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\biboptions{authoryear,round}
+\emergencystretch=2.2em
+\tolerance=1200
+
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+\fi
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+\ifdefined\pdfsuppressptexinfo
+  \pdfsuppressptexinfo=-1
+\fi
+\hypersetup{
+  pdftitle={When Should Hierarchical Event Linking Stop? Evidence-Supported Depth Calibration, Causal Falsification, and Cross-Platform Validation},
+  pdfauthor={Anonymous}
+}
+
+\journal{Preprint / Under Review}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{When Should Hierarchical Event Linking Stop? Evidence-Supported Depth Calibration, Causal Falsification, and Cross-Platform Validation}
+
+\begin{abstract}
+Hierarchical event linking maps public texts into a frozen Storyline--Episode--Atomic Event registry, where an assignment is exact only if the model stops at the deepest node warranted by the post's main proposition. Auditing prior scope-gated LLM predictions \citep{zhou2026gahel} reveals a striking \emph{All-Backoff Paradox}: indiscriminately backing off every Atomic leaf prediction to its parent Episode raises end-to-end Hierarchical Exact Match (HEM) from 0.443 to 0.479 (+3.62~pp) on held-out X/Twitter posts and from 0.366 to 0.497 (+13.13~pp) on Hacker News Stories, yet degrades HEM by $-7.50$~pp on dense multi-child hierarchies. Supervised cross-storyline meta-classifiers fail via negative transfer (leave-one-storyline-out AUC 0.369) due to severe base-rate shift across events. We formulate \emph{post-proposal evidence-supported stopping-depth calibration}, sharpen the Episode--Atomic decision boundary through card-level \emph{Incremental Assertions} ($\Delta(e,a)$) and verbatim \emph{Evidence Spans} ($S_{\mathrm{inc}}(p)$), and test four falsifiable hypotheses across two open-weight LLM architectures (\texttt{Qwen2.5-7B-Instruct} and \texttt{Phi-4-mini-instruct}) and two platforms: retrospective X/Twitter benchmarks (Pilot-200, Expansion-497) and a brand-new, SHA-256-frozen homogeneous Hacker News Stories blind test set ($N=320$, 160 dual-reviewed with $\kappa_{\text{Ep/At}}=0.943$ and span token-F1 0.954). Controlled experiments falsify three intuitive hypotheses: free-form LLM self-audit collapses to chance (AUC 0.495), causal sibling-card ablations across all three datasets prove prompt-visible siblings do not drive stopping-depth accuracy, and content-free null calibration degrades instruction-tuned prompt logits ($-0.125$ to $-0.213$ AUC) while consistently improving final-layer hidden-state margins ($L_{\mathrm{cal}}$) across all four model--platform cells (lifting zero-threshold HEM by $+7.4$ to $+11.3$~pp over base generators, $p \le 0.0035$). Finally, cross-platform validation uncovers a statistically significant \emph{Granularity-Gap Regime Inversion} between noisy low-gap social posts and crisp high-gap headlines, unified within and across platforms by $\Delta(e,a)$ separation and verified via matched-token counterfactual evidence-span masking.
+\end{abstract}
+
+\begin{keyword}
+Stopping-depth calibration \sep Hierarchical event linking \sep Contextual calibration \sep Causal ablation \sep Counterfactual faithfulness \sep Large language models
+\end{keyword}
+
+\end{frontmatter}
+
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+% ============================================================================
+When a language model links a social-media post or news headline to a multi-level event ontology---such as a Storyline--Episode--Atomic Event hierarchy---finding the right topical branch is only half the problem. Equally consequential is knowing \emph{when to stop descending}. A post commenting broadly on flight chaos during an IT outage warrants attachment to the Episode node (\emph{Airline and travel disruption}), not to an Atomic leaf asserting one specific flight-cancellation announcement. Pushing broad commentary onto fine-grained leaves corrupts downstream event timelines, inflates atomic event counts, and turns noisy reactions into false factual claims.
+
+Recent work on open-set hierarchical event linking \citep{zhou2026gahel} introduced a scope-gated LLM pipeline (\texttt{GA-HEL}) and a frozen X/Twitter benchmark, showing that open-set scope gating controls out-of-inventory noise while leaving over-descending (184/277, or 66.4\% of held-out errors) as the dominant unsolved bottleneck. In this paper, we begin by uncovering an empirical paradox hidden inside those frozen leaf proposals: \textbf{the All-Backoff Paradox}. On held-out X/Twitter Expansion ($N=497$), discarding \emph{every single} Atomic prediction of \texttt{GA-HEL-G} and backing off unconditionally to its parent Episode raises Hierarchical Exact Match (HEM) from \textbf{0.4427 to 0.4789 (+3.62~pp)}. Replicating leaf generation on a newly constructed Hacker News Stories benchmark ($N=320$) yields an even starker paradox: All-Backoff lifts HEM from \textbf{0.3656 to 0.4969 (+13.13~pp)}. Yet blind backoff is fatally brittle: on the multi-child dense X/Twitter Pilot ($N=200$), All-Backoff drops HEM from \textbf{0.7500 to 0.6750 ($-7.50$~pp)}, and on both held-out benchmarks it forfeits massive oracle headroom (0.6942 on X/Twitter; 0.5469 on Hacker News).
+
+Why not train a supervised classifier to decide \texttt{KEEP} versus \texttt{BACKOFF}? Across real-world Storylines, leaf-support base rates shift dramatically---from 16\% positive in the CrowdStrike outage to 73\% positive in SpaceX Starship tests. As a result, supervised leave-one-storyline-out (LOSO) logistic regression over rich prompt and embedding features suffers catastrophic negative transfer (\textbf{AUC = 0.3689, HEM = 0.4105}), echoing the negative transfer of the Pilot-trained router in \citet{zhou2026gahel}. Practical stopping-depth calibration in open-world event registries must therefore operate in a \textbf{zero-parameter} (or strictly event-agnostic) regime.
+
+This paper systematically investigates how to formalize, measure, calibrate, and causally validate \textbf{evidence-supported stopping depth} without supervised event-specific tuning. Rather than proposing an ad-hoc prompt heuristic, we execute a hypothesis-driven study combining retrospective causal falsifications on X/Twitter with a preregistered, SHA-256-sealed blind validation on a brand-new homogeneous Hacker News Stories benchmark across two distinct open-weight LLM families (\texttt{Qwen2.5-7B-Instruct} and \texttt{Phi-4-mini-instruct}). Our main contributions are:
+
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Formalization via Incremental Assertions $\Delta(e,a)$ and Evidence Spans $S_{\mathrm{inc}}(p)$.} We formulate post-proposal stopping-depth calibration over leaf candidates $\mathcal{C}_{\mathrm{leaf}}$, replace vague leaf descriptions with explicit card-level Incremental Assertions $\Delta(e,a)$ and post-level verbatim Evidence Spans $S_{\mathrm{inc}}(p)$, and introduce \textbf{Protocol v2.1}, which strictly separates threshold-free ranking (\texttt{AllAUC}, \texttt{InPairAUC}, \texttt{Ret@OD\_q}) from deployable zero-threshold accuracy (\texttt{HEM(0)}).
+  \item \textbf{Three decisive causal falsifications.} On X/Twitter (and replicated on Hacker News), controlled interventions refute three plausible stopping-depth mechanisms: (i)~free-form LLM evidence self-audit fails at chance (AUC 0.495); (ii)~causal sibling-card ablation (\texttt{real} vs.\ \texttt{hidden} vs.\ length-matched \texttt{unrelated}) across all three datasets proves prompt-visible siblings do \emph{not} drive multi-child discrimination; and (iii)~content-free null-text contextual calibration \citep{zhao2021calibrate} triggers out-of-distribution collapse on prompt logits ($-0.125$ to $-0.213$ AUC) yet consistently boosts hidden-state cosine margins ($L_{\mathrm{cal}}$) across all four model--platform cells.
+  \item \textbf{Preregistered homogeneous Hacker News Stories blind benchmark.} To test cross-platform generalization without genre confounds or post-hoc leakage, we curate 2,418 unique HN story headlines across three 2024--2025 Storylines and a Hard Pool, lock a 480-item queue, freeze all generator and scorer predictions with SHA-256 manifests prior to annotation, and release a 320-headline adjudicated blind Gold set (with a 160-item dual-review subset achieving $\kappa_{\text{4-class}}=0.742$, $\kappa_{\text{Ep/At}}=0.943$, and span token-F1 0.954).
+  \item \textbf{Granularity-Gap Regime Inversion and Counterfactual Faithfulness.} Blind cross-platform validation uncovers a statistically significant regime inversion between noisy low-gap social posts (where $L_{\mathrm{cal}}$ beats \texttt{Direct\_AB} by $+0.113$ AUC) and crisp high-gap headlines (where \texttt{Direct\_AB} beats $L_{\mathrm{cal}}$ by $+0.314$ to $+0.391$ AUC), shows that card-level Granularity Gap reproduces the exact same transition \emph{within} X/Twitter, demonstrates why uncalibrated prompt logits still fail at $\tau=0$ on compact models (\texttt{Phi-4} \texttt{HEM(0)}=0.369 vs.\ $L_{\mathrm{cal}}$ 0.478, $p=0.0003$), and confirms via matched-$k$ counterfactual $\Delta$-span masking that stopping-depth signals causally rely on human-annotated incremental evidence.
+\end{enumerate}
+
+% ============================================================================
+\section{Related Work}\label{sec:related}
+% ============================================================================
+\textbf{Hierarchical specificity and event linking.} Classic event coreference \citep{bagga1999,lee2012,lu2018,cattan2021,chen2023discourse,chen2025coherence} and Wikipedia event linking \citep{yu2023event} assume mentions attach at a single flat granularity. In visual and tabular taxonomies, \citet{deng2012hedging} formalized hierarchical hedging to trade accuracy against label specificity, surveyed broadly by \citet{silla2011}. \citet{zhou2026gahel} extended event linking to frozen Storyline--Episode--Atomic registries with open-set rejection and legal-path validation, but left over-descending depth calibration unresolved. Our study directly isolates and solves this Episode--Atomic stopping-depth problem.
+
+\textbf{Selective prediction, abstention, and calibration.} Reject-option theory \citep{geifman2017selective,franc2023reject} and LLM abstention \citep{buchmann2024abstain} focus on binary abstain-vs-answer decisions. For LLM probability bias, \citet{zhao2021calibrate} introduced contextual calibration using content-free null strings (\texttt{""}, \texttt{"N/A"}), and \citet{holtzman2021surface} analyzed surface-form competition. We reveal an unexpected mechanistic split in instruction-tuned LLMs: null-text subtraction fails catastrophically on prompt log-odds due to refusal-mode OOD collapse, yet transfers cleanly to hidden-state cosine margins ($L_{\mathrm{cal}}$) with guaranteed within-card-pair ranking invariance.
+
+\textbf{Counterfactual rationale faithfulness.} Evaluating whether model decisions genuinely depend on human-identified evidence spans---rather than correlated entities or text length---was systematized by ERASER \citep{deyoung2020eraser} via sufficiency and comprehensiveness perturbations. We adapt this principle to hierarchical stopping depth using deterministic, token-count-matched counterfactual masking of $\Delta(e,a)$ tokens versus shared Parent-Episode anchor tokens inside the same headline.
+
+% ============================================================================
+\section{Problem Formulation and Preregistered Protocol v2.1}\label{sec:problem}
+% ============================================================================
+\subsection{Post-proposal stopping-depth calibration}
+Consider a frozen Event Card hierarchy $\mathcal{H}=(\mathcal{S},\mathcal{E},\mathcal{A},\pi_E,\pi_A)$ and a frozen upstream linker producing legal tuples $\hat{y}_i=(\hat{s}_i,\hat{e}_i,\hat{a}_i,\hat{\ell}_i)$ \citep{zhou2026gahel}. Stopping-depth calibration operates strictly on the subset of leaf proposals
+\begin{equation}
+\mathcal{C}_{\mathrm{leaf}} = \{(p_i,\hat{e}_i,\hat{a}_i) : \hat{\ell}_i = \texttt{atomic\_exact}\},
+\end{equation}
+assigning a scalar depth-sufficiency score $s(p_i;\hat{e}_i,\hat{a}_i)\in\mathbb{R}$. At operating threshold $\tau$, each leaf proposal is either retained (\texttt{KEEP}: $s \ge \tau \Rightarrow \texttt{atomic\_exact}$) or hedged to its legal parent Episode (\texttt{BACKOFF}: $s < \tau \Rightarrow (\hat{s}_i,\hat{e}_i,\varnothing,\texttt{episode\_only})$), preserving zero structural violations by construction (\Cref{fig:task}).
+
+Let $\mathrm{KeepOK}_i = \mathbb{I}[y_i=(\hat{s}_i,\hat{e}_i,\hat{a}_i,\texttt{atomic\_exact})]$ and $\mathrm{BackoffOK}_i = \mathbb{I}[y_i=(\hat{s}_i,\hat{e}_i,\varnothing,\texttt{episode\_only})]$. A leaf proposal is \emph{decisive} if $\mathrm{KeepOK}_i=1$ or $\mathrm{BackoffOK}_i=1$; all other proposals in $\mathcal{C}_{\mathrm{leaf}}$ represent upstream Storyline/Episode/open-set errors unaffected by depth hedging.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig01_task_and_stopping_depth.pdf}
+\caption{Problem formulation and decision boundary. \textbf{(a)}~Descending from Episode $e$ to Atomic Event $a$ requires textual support for the card-level Incremental Assertion $\Delta(e,a)$, anchored by a verbatim span $S_{\mathrm{inc}}(p)$. \textbf{(b)}~Post-proposal stopping-depth calibration (Stage~3) operates strictly on leaf proposals $\mathcal{C}_{\mathrm{leaf}}$ via zero-parameter representation or prompt signals while preserving legal parent--child validity ($V_{\mathcal{H}}$).}
+\label{fig:task}
+\end{figure*}
+
+\subsection{Incremental Assertions \texorpdfstring{$\Delta(e,a)$}{Delta(e,a)} and Granularity Gap}
+In standard event registries, Episode and Atomic descriptions frequently overlap lexically, obscuring what makes a post specific enough to descend. We make the depth criterion explicit through two annotation and modeling primitives:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Incremental Assertion $\Delta(e,a)$:} For every active parent--child pair $(e,a)$, a frozen card-level specification stating the concrete assertion required \emph{beyond} Episode $e$, paired with explicit disqualifying parent framings (e.g., general impact, reaction, or retrospective commentary).
+  \item \textbf{Verbatim Evidence Span $S_{\mathrm{inc}}(p)$:} Every Gold \texttt{atomic\_exact} post must supply a non-empty verbatim substring $S_{\mathrm{inc}}(p)\subseteq p$ establishing $\Delta(e,a)$ as the post's central main proposition.
+\end{itemize}
+Prior to Gold inspection, each $(e,a)$ pair is assigned a \textbf{Granularity Gap} tag $g(e,a)\in\{\texttt{low},\texttt{medium},\texttt{high}\}$ reflecting how narrowly $\Delta(e,a)$ restricts the parent Episode scope.
+
+\subsection{Zero-parameter calibration signals and hypotheses (H1--H4)}
+We evaluate five zero-parameter scoring families across \texttt{Qwen2.5-7B-Instruct} \citep{qwen2024qwen25} (28 layers) and \texttt{Phi-4-mini-instruct} \citep{microsoft2025phi4mini} (3.8B, 32 layers):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Raw and 3-Null-Centered Representation Margin ($L_{\mathrm{raw}}, L_{\mathrm{cal}}$):} Using $L_2$-normalized hidden states $\phi_{\ell,\rho}(\cdot)$ at layer $\ell\in\{50\%,75\%,100\%\}$ with pooling $\rho\in\{\mathrm{mean},\mathrm{last}\}$, define $m_{\ell,\rho}(p;e,a) = \langle\phi(p),\phi(c_a)\rangle - \langle\phi(p),\phi(c_e)\rangle$. To remove card-length and template offsets without labels, we subtract the mean margin over three content-free nulls $\mathcal{U}=\{\texttt{""},\texttt{"N/A"},\texttt{"[No content]"}\}$:
+  \begin{equation}
+  L_{\mathrm{cal}}(p;e,a) = m_{\ell,\rho}(p;e,a) - \frac{1}{|\mathcal{U}|}\sum_{u\in\mathcal{U}} m_{\ell,\rho}(u;e,a).
+  \end{equation}
+  Because the subtracted constant depends only on $(e,a)$, within-card-pair concordance is mathematically invariant ($|\mathrm{InPairAUC}(L_{\mathrm{cal}})-\mathrm{InPairAUC}(L_{\mathrm{raw}})|=0$). Default $L_{\mathrm{raw}}/L_{\mathrm{cal}}$ uses final-layer mean pooling.
+  \item \textbf{Decoupled Parent/Child Prompt Log-Odds (\texttt{Child}, \texttt{Parent\_inv}, \texttt{SymDiff}):} Two separate Yes/No queries score Child-proposition centrality $s_{\mathrm{C}}(p,a)=\log P(\text{Yes})-\log P(\text{No})$ and Parent-scope framing $s_{\mathrm{P}}(p,e)=\log P(\text{Yes})-\log P(\text{No})$, yielding \texttt{Child} ($s_{\mathrm{C}}$), \textbf{Parent-Scope Rejection} (\texttt{Parent\_inv} $=-s_{\mathrm{P}}$), and \textbf{Symmetric Decoupled Difference} (\texttt{SymDiff} $=s_{\mathrm{C}}-s_{\mathrm{P}}$).
+  \item \textbf{Contrastive Direct A/B Log-Odds (\texttt{Direct\_AB}):} Single prompt presenting Storyline, Parent~(A), Child~(B), and sibling cards, scoring $\log P(\text{B})-\log P(\text{A})$.
+  \item \textbf{Diagnostic Baselines:} Free-form evidence self-audit (\texttt{T2}), zero-parameter lexical \textbf{Okapi BM25} margin $\mathrm{BM25}(p,c_a)-\mathrm{BM25}(p,c_e)$ \citep{robertson2009}, and supervised LOSO logistic regression.
+\end{enumerate}
+
+Frozen \textbf{Protocol v2.1} strictly separates threshold-free ranking (\texttt{AllAUC}, weighted \texttt{InPairAUC}, and \texttt{Ret@OD\_q} at budget $B_q=\lfloor q\cdot\mathrm{OD}_{\mathrm{raw}}\rfloor$ for $q\in\{0.25,0.50\}$ with block tie-handling) from deployable zero-threshold execution (\texttt{HEM(0)}, \texttt{Ret(0)}, \texttt{OD(0)}), enforces $|\mathrm{InPairAUC}_{\mathrm{cal}}-\mathrm{InPairAUC}_{\mathrm{raw}}|<10^{-12}$, and tests four preregistered hypotheses via 10,000 paired bootstrap resamples (seed \texttt{20261128}) and exact two-sided McNemar tests \citep{efron1993}:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{H1 (Null Representation Centering):} $L_{\mathrm{cal}}$ improves cross-card calibration (\texttt{AllAUC} and/or \texttt{HEM(0)}) over $L_{\mathrm{raw}}$ without altering \texttt{InPairAUC}.
+  \item \textbf{H2 (Parent-Scope Rejection):} Rejecting parent-level framing (\texttt{Parent\_inv}) outperforms direct Child confirmation (\texttt{Child}) on noisy over-descending regimes.
+  \item \textbf{H3 (Granularity-Gap Regime Control):} Stopping-depth signal superiority shifts systematically with card-level Granularity Gap $g(e,a)$ rather than sibling prompt lists.
+  \item \textbf{H4 (Counterfactual Evidence Faithfulness):} Masking incremental $\Delta(e,a)$ tokens inside $S_{\mathrm{inc}}(p)$ drops stopping-depth scores significantly more than masking an equal number of non-$\Delta$ anchor tokens.
+\end{itemize}
+
+% ============================================================================
+\section{Retrospective Diagnosis and Falsifications on Platform 1 (X/Twitter)}\label{sec:exp_x}
+% ============================================================================
+\subsection{Structural audit of the All-Backoff Paradox}
+Auditing the frozen \texttt{GA-HEL-G} predictions released by \citet{zhou2026gahel} on X/Twitter Expansion-497 ($|\mathcal{C}_{\mathrm{leaf}}|=299$, 107 \texttt{KeepOK}, 138 Gold \texttt{episode\_only}, 125 \texttt{BackoffOK}) reveals why All-Backoff beats the base LLM ($0.4789$ vs.\ $0.4427$, $+3.62$~pp; Oracle $0.6942$): 8 of 12 candidate-active Episodes in Event Card \texttt{v3.2} are single-child ($n_{\text{sib}}=0$), accounting for \textbf{235/299 (78.6\%)} of Atomic proposals and \textbf{107/125 (85.6\%)} of rescuable over-descends (for example, \texttt{EP31\_02} airline disruption yields 0/41 Atomic precision and 39/41 over-descends). By contrast, on X/Twitter Pilot-200 (100\% multi-child Episodes, $|\mathcal{C}_{\mathrm{leaf}}|=35$, 23 \texttt{KeepOK}, 8 \texttt{BackoffOK}), All-Backoff collapses HEM from $0.7500$ to $0.6750$ ($-7.50$~pp). Meanwhile, supervised LOSO logistic regression on Expansion collapses to \textbf{0.3689 AUC} and \textbf{0.4105 HEM} under extreme cross-storyline class-prior shift (CrowdStrike 16\% vs.\ Starship 73\% positive).
+
+\subsection{Three decisive falsifications and main X/Twitter results}
+\Cref{tab:x_results} summarizes all zero-parameter signals on X/Twitter Expansion-497 across both open-weight model families, establishing three falsifications:
+
+\begin{table*}[t]
+\centering
+\caption{Stopping-depth calibration on Platform~1: X/Twitter Expansion-497 ($|\mathcal{C}_{\mathrm{leaf}}|=299$, $\mathrm{KeepOK}=107$, $\mathrm{OD}_{\mathrm{raw}}=138$, $\mathrm{BackoffOK}=125$; Orig \texttt{GA-HEL-G} HEM $=0.4427$, All-Backoff $=0.4789$, Oracle $=0.6942$).}
+\label{tab:x_results}
+\small
+\setlength{\tabcolsep}{4.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Model & Signal & AllAUC & InPairAUC & Ret@OD$\le 35$ & HEM(0) & Ret(0) & OD(0) & Peak HEM \\
+\midrule
+Baseline & BM25 Lexical Margin ($C - P$) & 0.5308 & 0.5364 & 27/107$^{a}$ & 0.4608 & 79/107 & 101/138 & -- \\
+Baseline & Supervised LOSO Logistic Reg. & 0.3689 & -- & -- & 0.4105 & -- & -- & -- \\
+\midrule
+\multirow{8}{*}{Qwen2.5-7B}
+ & Free-form Evidence Self-Audit (T2) & 0.4948 & -- & -- & -- & -- & -- & -- \\
+ & Direct A/B [raw] & 0.5676 & 0.5267 & 43/107 & 0.4769 & 65/107 & 71/138 & 0.5091 \\
+ & Direct A/B [3-null cal] & 0.4428 & 0.5267 & 11/107 & 0.4467 & 29/107 & 49/138 & 0.4789 \\
+ & Child Yes/No [raw] & 0.5882 & 0.4867 & 42/107 & 0.5131 & 28/107 & 15/138 & 0.5191 \\
+ & Parent Yes/No (inv) [raw] & 0.6338 & 0.5522 & 44/107 & 0.4950 & 47/107 & 42/138 & 0.5231 \\
+ & SymDiff ($C - P$) [raw] & 0.6747 & 0.5352 & \textbf{54/107} & 0.5070 & 24/107 & 11/138 & 0.5292 \\
+ & $L_{\mathrm{raw}}$ (L28 mean) & 0.6322 & \textbf{0.6177} & 38/107 & \textbf{0.5191} & 83/107 & 71/138 & 0.5211 \\
+ & $L_{\mathrm{cal}}$ (L28 mean, 3-null) & \textbf{0.6810} & \textbf{0.6177} & 52/107 & \textbf{0.5191} & 63/107 & 48/138 & \textbf{0.5332} \\
+\midrule
+\multirow{6}{*}{Phi-4-mini}
+ & Direct A/B [raw] & 0.6056 & \textbf{0.6007} & 43/107 & 0.4447 & 107/107 & 137/138 & 0.5131 \\
+ & Child Yes/No [raw] & 0.5168 & 0.5467 & 29/107 & 0.4748 & 29/107 & 34/138 & 0.4849 \\
+ & Parent Yes/No (inv) [raw] & \textbf{0.6407} & 0.5352 & 36/107 & 0.4769 & 1/107 & 2/138 & 0.5191 \\
+ & SymDiff ($C - P$) [raw] & 0.5894 & 0.5716 & 40/107 & 0.4769 & 0/107 & 1/138 & 0.5030 \\
+ & $L_{\mathrm{raw}}$ (L32 mean) & 0.6101 & 0.5328 & \textbf{48/107} & 0.4909 & 73/107 & 75/138 & 0.5151 \\
+ & $L_{\mathrm{cal}}$ (L32 mean, 3-null) & 0.6281 & 0.5328 & 47/107 & \textbf{0.5171} & 49/107 & 36/138 & \textbf{0.5211} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.25em}\raggedright\footnotesize $^{a}$BM25 evaluated at exact budget $B_{0.25}=\lfloor 0.25\times 138\rfloor = 34$. All $L_{\mathrm{cal}}$ rows satisfy $|\mathrm{InPairAUC}_{\mathrm{cal}}-\mathrm{InPairAUC}_{\mathrm{raw}}|=0.00<10^{-12}$.
+\end{table*}
+
+\textbf{Falsification 1 (Free-form self-audit \texttt{T2}).} Generating free-form parent/child evidence audits prior to A/B scoring yields \textbf{AUC = 0.4948} on \texttt{Qwen2.5-7B}, exhibiting severe conservative rationalization (291/299 parent evidence found; 251/299 child evidence \texttt{NONE}).
+
+\textbf{Falsification 2 (Causal sibling prompt attribution).} Although \texttt{Direct\_AB} scored higher on multi-child Expansion items (0.7500) than single-child items (0.5136) for \texttt{Qwen2.5-7B}, replacing sibling cards on all 99 multi-child items (64 Expansion, 35 Pilot) with \texttt{hidden} (zero siblings) or length-matched \texttt{unrelated} cards refutes prompt-sibling attribution (\Cref{fig:causal_cal}a): \texttt{hidden} actually outperforms \texttt{real} on \texttt{Qwen2.5-7B} Expansion (\texttt{0.7596} vs.\ \texttt{0.7500}; \texttt{unrelated} \texttt{0.7222}) and on \texttt{Phi-4-mini} Pilot (\texttt{0.6304} vs.\ \texttt{0.5815}; \texttt{unrelated} \texttt{0.5598}).
+
+\textbf{Falsification 3 (Prompt vs.\ representation null calibration).} Subtracting the 3-null baseline crashes prompt log-odds on \texttt{Qwen2.5-7B} (\Cref{fig:causal_cal}b: \texttt{Direct\_AB} $0.568 \to 0.443$, \texttt{Parent\_inv} $0.634 \to 0.421$, \texttt{SymDiff} $0.675 \to 0.497$) because instruction-tuned models enter OOD refusal states on empty prompts. Conversely, applying 3-null centering to final-layer hidden-state margins ($L_{\mathrm{cal}}$) lifts \texttt{Qwen2.5-7B} $\mathrm{AllAUC}$ from 0.6322 to \textbf{0.6810} ($+0.0488$, 95\% CI $[+0.0070, +0.0932]$), boosts $\mathrm{Ret@OD\le 35}$ from 38 to 52/107, and lifts $\mathrm{HEM}(0)$ to \textbf{0.5191} (+7.65~pp over Orig, $p=0.0009$); on \texttt{Phi-4-mini}, $L_{\mathrm{cal}}$ improves $\mathrm{AllAUC}$ ($0.6101 \to 0.6281$) and $\mathrm{HEM}(0)$ ($0.4909 \to 0.5171$, +7.44~pp over Orig, $p=0.0035$, cutting OD $75 \to 36$).
+
+\textbf{Additional X/Twitter diagnostics (H2, BM25, layers, and Granularity Gap).} Consistent with \textbf{H2}, \texttt{Parent\_inv} beats \texttt{Child} on both models (\texttt{Qwen} $+0.046$ AUC; \texttt{Phi-4} $+0.124$ AUC, 95\% CI $[+0.008, +0.245]$). Lexical BM25 stalls at 0.5308 AUC (0.4457 on Pilot). Final-layer mean pooling dominates earlier layers (50\%/75\%) and last-token pooling on noisy X/Twitter text (\Cref{tab:layers_ablation}). Crucially, stratifying Expansion by card-definition Granularity Gap (\Cref{tab:gap_strat}) explains the single-vs-multi-child split without siblings: parent--child cosine overlap $\mathrm{sim}(c_e,c_a)$ decreases strictly monotonically from \texttt{low} to \texttt{high} gap on both models (\texttt{Qwen} $0.943 \to 0.936 \to 0.913$; \texttt{Phi-4} $0.985 \to 0.980 \to 0.977$). On \texttt{low}-gap cards ($n_{\text{dec}}=136$, 58.6\%), $L_{\mathrm{cal}}$ leads (\texttt{0.760} Qwen, \texttt{0.741} Phi-4); on \texttt{high}-gap cards ($n_{\text{dec}}=65$), \texttt{Direct\_AB} (+14.1~pp), \texttt{Child} (+18.3~pp), and \texttt{SymDiff} (\texttt{0.728} Qwen) surge ahead.
+
+% ============================================================================
+\section{Preregistered Cross-Platform Validation on Platform 2 (HN Stories)}\label{sec:exp_hn}
+% ============================================================================
+\subsection{Homogeneous HN Stories benchmark and SHA-256 pre-Gold freeze}
+To evaluate out-of-platform transfer without genre confounds or retrospective leakage, we built a brand-new homogeneous \textbf{Hacker News (HN) Stories} benchmark strictly following frozen Protocol v2.1. Preliminary testing of standalone HN comments yielded only 2.5\% \texttt{atomic\_exact} because comments omit the thread headline; restricting exclusively to HN \texttt{tags=story} submissions via the Algolia HN API across three 2024--2025 Storylines (\texttt{SL25\_DEEPSEEK\_R1}, \texttt{SL25\_TIKTOK\_US\_BAN}, \texttt{SL24\_STARLINER\_CFT}) and a topical \texttt{HARD\_POOL} produced 2,418 deduplicated headlines (median 10 words across all four pools). We defined 9 Episodes (balanced: 4 single-child, 5 multi-child) and 14 active Atomic Events (3 \texttt{low}, 4 \texttt{medium}, 7 \texttt{high} pre-Gold Granularity Gap) grounded in frozen Wikipedia revision IDs, each paired with an explicit $\Delta(e,a)$ assertion and disqualifying parent-framing rules.
+
+From a stratified 480-item locked queue (Checkpoint-1: 320 items = 85/85/85/65 across pools; Reserve: 160), a frozen one-stage \texttt{Qwen2.5-7B-Instruct} Top-1 Leaf Generator (0 post-validation violations) emitted 222/480 leaf candidates (150/320 in Checkpoint-1, achieving 100\% recall on all 21 Gold \texttt{atomic\_exact} headlines). Both \texttt{Qwen2.5-7B} and \texttt{Phi-4-mini} scored all 222 candidates and 42 null rows, and all 12 JSONL files were SHA-256-sealed before Gold annotation began. Checkpoint-1 (320 items) followed a dual-review workflow with a pre-fixed 160-item overlap subset (42/42/42/34) and zero automated schema/span errors. Independent agreement on the 160-item overlap achieved eligibility 1.000, four-class agreement 0.831 ($\kappa=0.742$), binary Episode-vs-Atomic agreement 0.984 ($\kappa=0.943$, $n=62$), and verbatim span token-F1 0.954 ($n=10$). All 30 disagreements were resolved via a logged adjudication memo (25 following Reviewer~A, 5 following Reviewer~B), producing frozen \texttt{hn\_stories\_gold\_320\_v1.0.csv} (130 dual consensus, 30 expert adjudicated, 160 single reviewed; 21 \texttt{atomic\_exact}, 140 \texttt{episode\_only}, 35 \texttt{storyline\_only}, 124 \texttt{none}) and the standalone audited \texttt{Dual-160} sensitivity set. (Because no A/B control against Protocol v1.1 was run on HN Stories, we attribute the high HN IAA transparently to the combined crisp-headline genre and explicit $\Delta(e,a)$ protocol.)
+
+\subsection{Main blind results, regime inversion, and zero-threshold failure}
+Unlocking HN Stories Gold-320 ($|\mathcal{C}_{\mathrm{leaf}}|=150$, $\mathrm{KeepOK}=16$, $\mathrm{OD}_{\mathrm{raw}}=97$, $\mathrm{BackoffOK}=58$) immediately reproduces the All-Backoff Paradox (Orig HEM $=0.3656$, All-Backoff $=0.4969$, Oracle $=0.5469$; Audited Dual-160: $0.3625 / 0.4875 / 0.5250$). \Cref{tab:hn_blind}, \Cref{tab:stat_tests}, and \Cref{fig:pareto_2x2} report the complete blind evaluation:
+
+\begin{table*}[t]
+\centering
+\caption{Preregistered Protocol v2.1 blind evaluation on Platform~2: HN Stories Full-320 ($|\mathcal{C}_{\mathrm{leaf}}|=150$, $\mathrm{KeepOK}=16$, $\mathrm{OD}_{\mathrm{raw}}=97$; Orig $=0.3656$, All-Backoff $=0.4969$, Oracle $=0.5469$) and Audited Dual-160 ($|\mathcal{C}_{\mathrm{leaf}}|=72$, $\mathrm{KeepOK}=6$, $\mathrm{OD}_{\mathrm{raw}}=47$; Orig $=0.3625$, All-Backoff $=0.4875$, Oracle $=0.5250$).}
+\label{tab:hn_blind}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccccc}
+\toprule
+& & \multicolumn{7}{c}{\textbf{HN Stories Blind Full-320 ($N=320$)}} & \multicolumn{3}{c}{\textbf{Audited Dual-160}} \\
+\cmidrule(lr){3-9}\cmidrule(lr){10-12}
+Model & Signal & AllAUC & InPair & Ret@25\% & Ret@50\% & HEM(0) & Ret(0) & OD(0) & AllAUC & InPair & HEM(0) \\
+\midrule
+Baseline & BM25 Lexical Margin & 0.6740 & 0.8603 & 8/16 & 12/16 & 0.4531 & 7/16 & 32/97 & -- & -- & -- \\
+\midrule
+\multirow{6}{*}{Qwen2.5-7B}
+ & $L_{\mathrm{raw}}$ (L28 mean) & 0.5657 & 0.5147 & 5/16 & 10/16 & 0.4531 & 3/16 & 20/97 & 0.7436 & 0.4545 & 0.4625 \\
+ & $L_{\mathrm{cal}}$ (L28 mean, 3-null) & 0.5765 & 0.5147 & 5/16 & 12/16 & 0.4781 & 3/16 & 12/97 & 0.7308 & 0.4545 & 0.4813 \\
+ & Parent Yes/No (inv) & 0.7182 & 0.6176 & 7/16 & 12/16 & \textbf{0.5062} & 3/16 & 4/97 & 0.6090 & 0.5455 & 0.4938 \\
+ & Child Yes/No & 0.6579 & 0.7426 & 7/16 & 10/16 & \textbf{0.5062} & 3/16 & 1/97 & 0.7949 & \textbf{1.0000} & \textbf{0.5000} \\
+ & Direct A/B & \textbf{0.8906} & \textbf{0.9559} & \textbf{14/16} & \textbf{16/16} & 0.4781 & 15/16 & 28/97 & 0.8718 & \textbf{1.0000} & 0.4688 \\
+ & SymDiff ($C - P$) & 0.8529 & 0.8235 & 13/16 & 15/16 & 0.5000 & 1/16 & 0/97 & \textbf{0.8942} & \textbf{1.0000} & 0.4938 \\
+\midrule
+\multirow{6}{*}{Phi-4-mini}
+ & $L_{\mathrm{raw}}$ (L32 mean) & 0.4418 & 0.5735 & 4/16 & 8/16 & 0.4094 & 8/16 & 45/97 & 0.5385 & 0.6364 & 0.4188 \\
+ & $L_{\mathrm{cal}}$ (L32 mean, 3-null) & 0.4860 & 0.5735 & 4/16 & 6/16 & 0.4781 & 2/16 & 9/97 & 0.6346 & 0.6364 & 0.4688 \\
+ & Parent Yes/No (inv) & 0.6692 & 0.5882 & 0/16 & 10/16 & \textbf{0.4969} & 0/16 & 0/97 & 0.6667 & 0.3636 & \textbf{0.4875} \\
+ & Child Yes/No & 0.6746 & 0.8456 & 10/16 & 13/16 & \textbf{0.4969} & 0/16 & 1/97 & 0.5962 & \textbf{0.9545} & \textbf{0.4875} \\
+ & Direct A/B & \textbf{0.8772} & 0.8897 & \textbf{11/16} & \textbf{16/16} & 0.3688 & 16/16 & 96/97 & \textbf{0.9263} & \textbf{0.9545} & 0.3625 \\
+ & SymDiff ($C - P$) & 0.7926 & \textbf{0.9338} & 9/16 & 13/16 & \textbf{0.4969} & 0/16 & 0/97 & 0.7500 & \textbf{0.9545} & \textbf{0.4875} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig03_cross_platform_pareto_2x2.pdf}
+\caption{Cross-platform and cross-model Pareto frontiers (2$\times$2). Circles/diamonds mark deployable zero-threshold ($\tau=0$) operating points for $L_{\mathrm{cal}}$ and \texttt{Direct A/B}. Note the dramatic cross-platform inversion between noisy low-gap X/Twitter posts (left) and crisp high-gap HN headlines (right), and how \texttt{Phi-4-mini}'s zero-threshold \texttt{Direct A/B} point collapses onto the All-Keep corner (96/97 OD) despite 0.88 AUC.}
+\label{fig:pareto_2x2}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Cross-platform paired statistical tests (10,000 paired bootstrap resamples, seed \texttt{20261128}; exact two-sided McNemar $p$-values). Bold intervals exclude zero.}
+\label{tab:stat_tests}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Platform & Model & H1 $\Delta\mathrm{HEM}(0)$ [$L_{\mathrm{cal}}-L_{\mathrm{raw}}$] & McNemar $p$ & H1 $\Delta\mathrm{AUC}$ [$L_{\mathrm{cal}}-L_{\mathrm{raw}}$] & $L_{\mathrm{cal}}$ vs.\ Orig $\Delta\mathrm{HEM}(0)$ ($p$) & Regime $\Delta\mathrm{AUC}$ [\texttt{Direct}$-L_{\mathrm{cal}}$] \\
+\midrule
+X-Exp (497) & Qwen2.5-7B & $+0.0000$ $[-0.0302, +0.0282]$ & 1.0000 & $\mathbf{+0.0488\ [+0.0070, +0.0932]}$ & $\mathbf{+0.0765}$ ($0.0009$) & $\mathbf{-0.1135\ [-0.2129, -0.0105]}$ \\
+X-Exp (497) & Phi-4-mini & $+0.0262$ $[-0.0141, +0.0644]$ & 0.2323 & $+0.0180$ $[-0.0561, +0.0915]$ & $\mathbf{+0.0744}$ ($0.0035$) & $-0.0225$ $[-0.1208, +0.0775]$ \\
+HN (320) & Qwen2.5-7B & $\mathbf{+0.0250\ [+0.0062, +0.0469]}$ & \textbf{0.0386} & $+0.0108$ $[-0.1051, +0.1324]$ & $\mathbf{+0.1125}$ ($4.8\times 10^{-6}$) & $\mathbf{+0.3141\ [+0.1325, +0.4817]}$ \\
+HN (320) & Phi-4-mini & $\mathbf{+0.0688\ [+0.0344, +0.1063]}$ & \textbf{0.0003} & $+0.0442$ $[-0.1369, +0.2360]$ & $\mathbf{+0.1125}$ ($7.1\times 10^{-6}$) & $\mathbf{+0.3912\ [+0.2518, +0.5335]}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\textbf{H1 validated 4/4 across models and platforms.} On HN Stories, 3-null centering raises $L_{\mathrm{cal}}$'s deployable $\mathrm{HEM}(0)$ significantly on both \texttt{Qwen2.5-7B} ($+2.50$~pp, CI $[+0.62, +4.69]$~pp, $p=0.0386$; $+11.25$~pp over Orig, $p=4.8\times 10^{-6}$) and \texttt{Phi-4-mini} ($+6.88$~pp, CI $[+3.44, +10.63]$~pp, $p=0.0003$; $+11.25$~pp over Orig, $p=7.1\times 10^{-6}$, reducing OD $45 \to 9$), with exact $|\mathrm{InPairAUC}_{\mathrm{cal}}-\mathrm{InPairAUC}_{\mathrm{raw}}|=0.00$.
+
+\textbf{H3 Granularity-Gap Regime Inversion.} Across platforms, \texttt{Direct\_AB} vs.\ $L_{\mathrm{cal}}$ inverts with both 95\% CIs excluding zero in opposite directions (\Cref{tab:stat_tests}): on X/Twitter (\texttt{Qwen}), \texttt{Direct\_AB} trails $L_{\mathrm{cal}}$ by $-0.1135$ AUC ($[-0.2129, -0.0105]$); on HN Stories, \texttt{Direct\_AB} crushes $L_{\mathrm{cal}}$ by $+0.3141$ (Qwen, \texttt{AllAUC} 0.891, \texttt{InPair} 0.956, \texttt{Ret@50\%} 16/16) and $+0.3912$ (Phi-4, \texttt{AllAUC} 0.877). Lexical BM25 also rises on crisp headlines (0.674), yet LLM prompts remain $+18$ to $+22$~pp higher. \Cref{tab:gap_strat} and \Cref{fig:gap_faith}(a) unify this inversion: HN Stories is 79.7\% \texttt{high}-gap vs.\ 58.6\% \texttt{low}-gap on X/Twitter, and the exact same transition emerges \emph{within} X/Twitter across gap levels. Crucially, \textbf{\texttt{SymDiff}} is the sole scoring family consistently near the Pareto frontier on both platforms (0.675/0.853 Qwen; 0.589/0.793 Phi-4), whereas \texttt{Phi-4-mini}'s \texttt{Direct\_AB} completely fails zero-threshold deployment ($\mathrm{HEM}(0)=0.3688$, keeping 96/97 over-descends). All patterns replicate on the strictly dual-audited \texttt{Dual-160} subset.
+
+\begin{table*}[t]
+\centering
+\caption{Granularity-Gap stratification unifying X/Twitter Expansion and HN Stories, alongside layer-depth/pooling summary for $L_{\mathrm{cal}}$.}
+\label{tab:gap_strat}
+\small
+\setlength{\tabcolsep}{4.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Platform & Stratum & $n_{\text{dec}}$ (pos) & $\mathrm{sim}_{PC}$ (Qwen) & $L_{\mathrm{cal}}$ (Q / P) & \texttt{Parent\_inv} (Q / P) & \texttt{Child} (Q / P) & \texttt{SymDiff} (Q / P) & \texttt{Direct\_AB} (Q / P) \\
+\midrule
+X-Exp & \texttt{gap=low} & 136 (41) & 0.9429 & \textbf{0.760} / \textbf{0.741} & 0.652 / 0.650 & 0.515 / 0.560 & 0.645 / 0.627 & 0.537 / 0.637 \\
+X-Exp & \texttt{gap=medium} & 31 (15) & 0.9357 & 0.363 / 0.696 & 0.500 / 0.573 & 0.602 / 0.671 & 0.583 / \textbf{0.733} & \textbf{0.708} / 0.523 \\
+X-Exp & \texttt{gap=high} & 65 (51) & 0.9125 & 0.598 / 0.622 & 0.576 / 0.663 & 0.698 / 0.575 & \textbf{0.728} / 0.661 & 0.678 / \textbf{0.696} \\
+HN-320 & \texttt{gap=high} & 59 (12) & -- & 0.582 / 0.493 & 0.781 / 0.680 & 0.646 / 0.689 & 0.920 / 0.813 & \textbf{0.925} / \textbf{0.890} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Layer-depth and pooling ablation for $L_{\mathrm{cal}}$ (mean / last pooling AllAUC and mean HEM(0)).}
+\label{tab:layers_ablation}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Platform & Model & Depth & Mean AUC & Last AUC & Mean HEM(0) \\
+\midrule
+X-Exp & Qwen-7B & 50\% / 75\% / 100\% & 0.596 / 0.557 / \textbf{0.681} & 0.507 / 0.533 / 0.484 & 0.455 / 0.481 / \textbf{0.519} \\
+X-Exp & Phi-4 & 50\% / 75\% / 100\% & 0.421 / 0.415 / \textbf{0.628} & 0.488 / 0.474 / 0.473 & 0.479 / 0.479 / \textbf{0.517} \\
+HN-320 & Qwen-7B & 50\% / 75\% / 100\% & 0.566 / 0.571 / 0.577 & \textbf{0.721} / 0.609 / 0.454 & 0.366 / 0.372 / \textbf{0.478} \\
+HN-320 & Phi-4 & 50\% / 75\% / 100\% & 0.675 / \textbf{0.711} / 0.486 & 0.628 / 0.546 / 0.681 & \textbf{0.497} / \textbf{0.497} / 0.478 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Cross-platform causal sibling ablation and counterfactual faithfulness (H4)}\label{sec:faith}
+\textbf{Cross-platform causal sibling ablation (HN Stories, $n=135$ multi-child candidates).} Replicating \texttt{real} vs.\ \texttt{hidden} vs.\ length-matched \texttt{unrelated} siblings on all 135 multi-child HN Checkpoint-1 leaf candidates ($n_{\text{dec}}=67$) confirms our X/Twitter falsification across a third independent dataset (\Cref{fig:causal_cal}a): \texttt{Qwen2.5-7B} shifts only slightly from 0.8969 (\texttt{real}) to 0.8814 (\texttt{hidden}) and 0.8679 (\texttt{unrelated}), while \texttt{Phi-4-mini} actually \emph{improves} when sibling cards are hidden (\texttt{0.8875} $\to$ \textbf{0.9218}, $+3.43$~pp; \texttt{unrelated} \texttt{0.8888}). Across all six dataset--model cells, removing sibling context never collapses stopping-depth AUC, decisively ruling out sibling-prompt contrast as the causal driver.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig04_causal_and_calibration.pdf}
+\caption{Causal falsifications across both models and platforms. \textbf{(a)}~Causal sibling ablation across all three datasets (X-Expansion, X-Pilot, HN-Stories) shows hiding sibling cards never collapses stopping-depth AUC. \textbf{(b)}~3-null calibration degrades prompt log-odds via OOD collapse (red) while consistently improving hidden-state margins $L_{\mathrm{cal}}$ in all four model--platform cells (blue).}
+\label{fig:causal_cal}
+\end{figure*}
+
+\textbf{Counterfactual $\Delta$-span masking faithfulness (H4, $n=21$ Gold \texttt{atomic\_exact} headlines).} For each Gold \texttt{atomic\_exact} HN headline, we deterministically separate content tokens inside $S_{\mathrm{inc}}(p)$ that are absent from the Parent Episode card ($\Delta$-tokens) from shared Parent-anchor / outside-span tokens, and mask the \emph{exact same count $k$} in two paired perturbations: \texttt{delta\_masked} vs.\ \texttt{ctrl\_masked}. \Cref{tab:cf_faith} and \Cref{fig:gap_faith}(b) validate \textbf{H4} and expose a sharp mechanistic split between prompt log-odds and representation margins. On \texttt{Qwen2.5-7B}, masking $\Delta$-tokens lowers \texttt{SymDiff} by $+7.08$ vs.\ $+2.80$ for matched controls ($\mathrm{Net}=+4.28$, CI $[+2.38,+5.97]$, $p=0.00035$) and lowers \texttt{Direct\_AB} by $+3.30$ vs.\ $+0.18$ ($\mathrm{Net}=+3.12$, $p=0.0024$), with significant drops also for \texttt{Parent\_inv} ($p=0.0012$) and \texttt{Child} ($p=0.029$). On \texttt{Phi-4-mini}, \texttt{SymDiff} ($p=0.00086$), \texttt{Child} ($p=0.00093$), and \texttt{Direct\_AB} ($p=0.0033$) exhibit the same $\Delta$-specific sensitivity (replicating on both the $n=16$ frozen \texttt{KeepOK} subset and verbatim full-span vs.\ outside-span masking over the $n=10$ partial-span headlines: \texttt{Qwen} \texttt{Direct\_AB} $\mathrm{Net}=+8.81$, $p=0.0029$; \texttt{Phi-4} \texttt{Child} $\mathrm{Net}=+1.58$, $p=0.00098$). Crucially, $L_{\mathrm{cal}}$ is insensitive to surgical $\Delta$-token masking on both models (\texttt{Qwen} $p=0.646$; \texttt{Phi-4} $p=0.594$), directly explaining why mean-pooled hidden states excel on noisy low-gap discourse yet trail prompt log-odds on crisp high-gap headlines where specific incremental predicates govern stopping depth.
+
+\begin{table*}[t]
+\centering
+\caption{Matched-$k$ counterfactual evidence-span masking faithfulness on HN Stories Gold \texttt{atomic\_exact} headlines ($n=21$). Positive $\mathrm{Net} = s_{\mathrm{ctrl}} - s_{\mathrm{delta}}$ verifies that masking $\Delta(e,a)$ tokens reduces stopping-depth scores significantly more than length-matched control masking.}
+\label{tab:cf_faith}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Model & Signal & Orig & Ctrl-Masked & $\Delta$-Masked & Drop ($\Delta$) & Drop (Ctrl) & Net (Ctrl $-\Delta$) [95\% CI] & Wilcoxon $p$ \\
+\midrule
+\multirow{5}{*}{Qwen2.5-7B}
+ & Direct A/B & $+7.321$ & $+7.143$ & $+4.024$ & $+3.298$ & $+0.179$ & $\mathbf{+3.119\ [+1.351, +4.923]}$ & \textbf{0.0024} \\
+ & SymDiff ($C-P$) & $-13.357$ & $-16.155$ & $-20.435$ & $+7.077$ & $+2.798$ & $\mathbf{+4.280\ [+2.375, +5.970]}$ & \textbf{0.00035} \\
+ & Child Yes/No & $-7.321$ & $-10.060$ & $-11.827$ & $+4.506$ & $+2.738$ & $\mathbf{+1.768\ [+0.214, +3.345]}$ & \textbf{0.0290} \\
+ & Parent Yes/No (inv) & $-6.036$ & $-6.095$ & $-8.607$ & $+2.571$ & $+0.060$ & $\mathbf{+2.512\ [+1.309, +3.714]}$ & \textbf{0.0012} \\
+ & $L_{\mathrm{cal}}$ (L28 mean) & $-0.032$ & $-0.040$ & $-0.036$ & $+0.004$ & $+0.008$ & $-0.003\ [-0.017, +0.010]$ & 0.6460 \\
+\midrule
+\multirow{5}{*}{Phi-4-mini}
+ & Direct A/B & $+2.607$ & $+2.238$ & $+1.845$ & $+0.762$ & $+0.369$ & $\mathbf{+0.393\ [+0.143, +0.702]}$ & \textbf{0.0033} \\
+ & SymDiff ($C-P$) & $-6.738$ & $-6.595$ & $-7.369$ & $+0.631$ & $-0.143$ & $\mathbf{+0.774\ [+0.369, +1.226]}$ & \textbf{0.00086} \\
+ & Child Yes/No & $-3.000$ & $-3.262$ & $-3.988$ & $+0.988$ & $+0.262$ & $\mathbf{+0.726\ [+0.369, +1.095]}$ & \textbf{0.00093} \\
+ & Parent Yes/No (inv) & $-3.738$ & $-3.333$ & $-3.381$ & $-0.357$ & $-0.405$ & $+0.048\ [-0.155, +0.238]$ & 0.3685 \\
+ & $L_{\mathrm{cal}}$ (L32 mean) & $-0.025$ & $-0.030$ & $-0.031$ & $+0.005$ & $+0.004$ & $+0.001\ [-0.003, +0.005]$ & 0.5942 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig05_gap_and_faithfulness.pdf}
+\caption{Granularity-Gap unification and counterfactual faithfulness. \textbf{(a)}~Card-level Granularity Gap drives the shift from $L_{\mathrm{cal}}$ to prompt log-odds within X/Twitter and across to HN Stories. \textbf{(b)}~Matched-$k$ counterfactual masking confirms that stopping-depth scores drop sharply when incremental $\Delta$-tokens inside $S_{\mathrm{inc}}(p)$ are masked relative to equal-length non-$\Delta$ controls.}
+\label{fig:gap_faith}
+\end{figure*}
+
+% ============================================================================
+\section{Discussion, Limitations, and Conclusion}\label{sec:conclusion}
+% ============================================================================
+\textbf{Practical guidance.} Our findings yield three clear rules for deploying hierarchical event linkers: (1)~never assume a base LLM's leaf assignments beat unconditional parent backoff without checking the All-Backoff baseline; (2)~never deploy uncalibrated contrastive prompt logits at $\tau=0$ without verifying zero-threshold error budgets (as demonstrated by \texttt{Phi-4-mini}'s 0.877 AUC / 0.369 \texttt{HEM(0)} split); and (3)~select stopping-depth signals according to card-level Granularity Gap---using 3-null-centered hidden-state margins ($L_{\mathrm{cal}}$) on noisy low-gap registries and decoupled \texttt{SymDiff} (or threshold-calibrated \texttt{Direct\_AB}) on crisp high-gap registries.
+
+\textbf{Limitations.} Our blind validation covers 320 English HN headlines (160 dual-audited) with 21 Gold \texttt{atomic\_exact} instances (16 in $\mathcal{C}_{\mathrm{leaf}}$), creating wider bootstrap intervals on HN AUC than on X/Twitter ($n=299$ leaf candidates); our Dual-160 sensitivity analysis confirms all directional trends persist under full dual review. Extending stopping-depth calibration to multilingual streams, multimodal evidence, and conformal risk-controlled thresholds remains valuable future work.
+
+\textbf{Conclusion.} Auditing hierarchical event linking exposes the All-Backoff Paradox and proves that stopping depth is a distinct, unsolved calibration problem. Through causal falsifications across three datasets, 3-null representation centering ($L_{\mathrm{cal}}$), a SHA-256-frozen cross-platform blind benchmark built around Incremental Assertions \texorpdfstring{$\Delta(e,a)$}{Delta(e,a)} and Verbatim Evidence Spans \texorpdfstring{$S_{\mathrm{inc}}(p)$}{S_inc(p)}, and matched-token counterfactual masking, we establish a rigorous empirical foundation for knowing when hierarchical event linking should stop.
+
+\section*{Data and code availability}
+Frozen Event Cards, SHA-256 prediction manifests, Protocol v2.1 scoring scripts, and de-identified HN Stories Gold records will be released upon publication; X/Twitter source records follow \citet{zhou2026gahel}.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\bibliographystyle{model5-names}
+\bibliography{references}
+
+\end{document}

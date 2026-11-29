@@ -1,0 +1,17 @@
+\begin{table}
+\caption{Fusion complementarity envelope.}
+\label{tab:fusion_oracle}
+\begin{tabular}{lrrl}
+\toprule
+method\_or\_oracle & HEM & gain\_vs\_GA\_HEL\_G & type \\
+\midrule
+GA-HEL-G & 0.443 & 0.000 & base \\
+GA-G + Full oracle & 0.447 & 0.004 & oracle \\
+GA-G + Cross oracle & 0.527 & 0.085 & oracle \\
+GA-G + BGE oracle & 0.523 & 0.080 & oracle \\
+Four-expert oracle & 0.543 & 0.101 & oracle \\
+All-six oracle & 0.614 & 0.171 & oracle \\
+Strict OOF selector & 0.435 & -0.008 & development\_diagnostic \\
+\bottomrule
+\end{tabular}
+\end{table}

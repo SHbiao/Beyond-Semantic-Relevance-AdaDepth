@@ -1,0 +1,187 @@
+{
+  "groups": [
+    {
+      "gid": "G1",
+      "title": "DeepSeek-R1 open-weight release, AI market shock, and industry scrutiny",
+      "time_span": "2025-01-20 to 2025-03-31",
+      "scope": "Covers DeepSeek-R1's Jan 2025 open-weight release, consumer adoption surge, Jan 27 AI hardware market sell-off, and subsequent distillation/regulatory scrutiny."
+    },
+    {
+      "gid": "G2",
+      "title": "U.S. TikTok divest-or-ban ruling, brief shutdown, and enforcement delay",
+      "time_span": "2025-01-01 to 2025-04-15",
+      "scope": "Covers the U.S. Supreme Court ruling in TikTok Inc. v. Garland, TikTok's brief Jan 18-19 U.S. shutdown and restoration, executive-order enforcement pause, and U.S. app-store status."
+    },
+    {
+      "gid": "G3",
+      "title": "Boeing Starliner Crewed Flight Test anomalies, uncrewed return, and Crew-9 return",
+      "time_span": "2024-06-05 to 2025-03-31",
+      "scope": "Covers Boeing Starliner's first crewed flight test (Boe-CFT) launch and ISS propulsion issues, NASA's decision to return Starliner uncrewed, its empty landing, and the astronauts' return on SpaceX Crew-9."
+    }
+  ],
+  "parents": [
+    {
+      "pid": "P1",
+      "gid": "G1",
+      "title": "DeepSeek-R1 open-weight release and rapid consumer adoption",
+      "date": "2025-01-20 / 2025-01-27",
+      "scope": "Covers the launch of DeepSeek-R1, reactions to its open-weight reasoning capabilities and efficiency, and its viral consumer adoption."
+    },
+    {
+      "pid": "P2",
+      "gid": "G1",
+      "title": "Global AI hardware and tech stock sell-off following DeepSeek shock",
+      "date": "2025-01-27",
+      "scope": "Covers financial market turmoil, valuation drops across AI chipmakers and energy/data-center stocks, and debates over AI infrastructure capex triggered by DeepSeek."
+    },
+    {
+      "pid": "P3",
+      "gid": "G1",
+      "title": "Distillation allegations, privacy/censorship concerns, and government restrictions",
+      "date": "2025-01-28 / 2025-02-28",
+      "scope": "Covers post-launch scrutiny of DeepSeek including training-data/distillation disputes, censorship behavior, data-privacy worries, and institutional/government bans."
+    },
+    {
+      "pid": "P4",
+      "gid": "G2",
+      "title": "Supreme Court review and ruling on the TikTok divest-or-ban statute",
+      "date": "2025-01-10 / 2025-01-17",
+      "scope": "Covers Supreme Court oral arguments, First Amendment vs national-security legal debate, and the Court's ruling in TikTok Inc. v. Garland."
+    },
+    {
+      "pid": "P5",
+      "gid": "G2",
+      "title": "TikTok's brief U.S. service shutdown and rapid restoration",
+      "date": "2025-01-18 / 2025-01-19",
+      "scope": "Covers TikTok's short U.S. blackout around the January 19 deadline, user reactions, and the rapid return of service within ~14 hours."
+    },
+    {
+      "pid": "P6",
+      "gid": "G2",
+      "title": "Executive-order enforcement pause and U.S. app-store availability",
+      "date": "2025-01-19 / 2025-02-14",
+      "scope": "Covers executive non-enforcement actions, legal uncertainty for hosting/distribution partners, and TikTok's removal from and return to U.S. mobile app stores."
+    },
+    {
+      "pid": "P7",
+      "gid": "G3",
+      "title": "Starliner CFT crewed launch, ISS docking, and propulsion anomalies",
+      "date": "2024-06-05 / 2024-07-31",
+      "scope": "Covers the launch of Wilmore and Williams aboard Starliner, ISS arrival, technical anomalies discovered in orbit, and extended on-orbit testing."
+    },
+    {
+      "pid": "P8",
+      "gid": "G3",
+      "title": "NASA uncrewed return decision and Starliner's autonomous landing",
+      "date": "2024-08-24 / 2024-09-07",
+      "scope": "Covers NASA's safety review deciding not to fly crew home on Starliner, reassignment to SpaceX, and Starliner's empty return to Earth."
+    },
+    {
+      "pid": "P9",
+      "gid": "G3",
+      "title": "Extended ISS stay and return of Starliner crew aboard SpaceX Crew-9",
+      "date": "2025-03-18",
+      "scope": "Covers the conclusion of Wilmore and Williams's extended ISS mission, commentary on their 9-month stay, and their return aboard SpaceX Crew-9 Dragon."
+    }
+  ],
+  "children": [
+    {
+      "cid": "C1",
+      "pid": "P1",
+      "gid": "G1",
+      "date": "2025-01-20",
+      "summary": "DeepSeek publicly released the DeepSeek-R1 reasoning model weights and technical report under the MIT license."
+    },
+    {
+      "cid": "C2",
+      "pid": "P1",
+      "gid": "G1",
+      "date": "2025-01-27",
+      "summary": "DeepSeek's chatbot surpassed ChatGPT to become the #1 free app on the U.S. iOS App Store."
+    },
+    {
+      "cid": "C3",
+      "pid": "P2",
+      "gid": "G1",
+      "date": "2025-01-27",
+      "summary": "Nvidia stock plunged roughly 17% on January 27, 2025, erasing nearly $600 billion in single-day market capitalization."
+    },
+    {
+      "cid": "C4",
+      "pid": "P3",
+      "gid": "G1",
+      "date": "2025-01-29",
+      "summary": "OpenAI and Microsoft alleged/investigated whether DeepSeek improperly distilled outputs from OpenAI's models via API."
+    },
+    {
+      "cid": "C5",
+      "pid": "P4",
+      "gid": "G2",
+      "date": "2025-01-17",
+      "summary": "The U.S. Supreme Court unanimously upheld the TikTok divest-or-ban law (PAFACA) in TikTok Inc. v. Garland."
+    },
+    {
+      "cid": "C6",
+      "pid": "P5",
+      "gid": "G2",
+      "date": "2025-01-18 / 2025-01-19",
+      "summary": "TikTok shut down U.S. user access late on January 18 and displayed a shutdown notice ahead of the statutory deadline."
+    },
+    {
+      "cid": "C7",
+      "pid": "P5",
+      "gid": "G2",
+      "date": "2025-01-19",
+      "summary": "TikTok restored U.S. service on January 19 after receiving assurances from incoming President Trump regarding non-enforcement."
+    },
+    {
+      "cid": "C8",
+      "pid": "P6",
+      "gid": "G2",
+      "date": "2025-01-20",
+      "summary": "President Trump signed an executive order directing the Justice Department to delay enforcement of PAFACA for 75 days."
+    },
+    {
+      "cid": "C9",
+      "pid": "P6",
+      "gid": "G2",
+      "date": "2025-01-19 / 2025-02-13",
+      "summary": "Apple and Google removed TikTok from their U.S. app stores under PAFACA and later restored it in February 2025."
+    },
+    {
+      "cid": "C10",
+      "pid": "P7",
+      "gid": "G3",
+      "date": "2024-06-05 / 2024-06-06",
+      "summary": "Boeing Starliner launched crewed with Wilmore and Williams on June 5, 2024, and docked with the ISS on June 6."
+    },
+    {
+      "cid": "C11",
+      "pid": "P7",
+      "gid": "G3",
+      "date": "2024-06-06",
+      "summary": "Five of Starliner's RCS thrusters malfunctioned during ISS approach alongside multiple helium leaks in its service module."
+    },
+    {
+      "cid": "C12",
+      "pid": "P8",
+      "gid": "G3",
+      "date": "2024-08-24",
+      "summary": "NASA decided on August 24, 2024, to return Starliner uncrewed and bring Wilmore and Williams home on SpaceX Crew-9."
+    },
+    {
+      "cid": "C13",
+      "pid": "P8",
+      "gid": "G3",
+      "date": "2024-09-07",
+      "summary": "The uncrewed Starliner capsule undocked from the ISS and landed autonomously at White Sands Space Harbor on September 7, 2024."
+    },
+    {
+      "cid": "C14",
+      "pid": "P9",
+      "gid": "G3",
+      "date": "2025-03-18",
+      "summary": "Wilmore and Williams returned to Earth aboard SpaceX Crew-9 Dragon with a splashdown off Florida on March 18, 2025."
+    }
+  ]
+}

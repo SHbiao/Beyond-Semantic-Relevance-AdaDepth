@@ -1,0 +1,7 @@
+method,full_HEM,audited_HEM,HEM_delta_audited_minus_full,full_assignment_macro_f1,audited_assignment_macro_f1,full_none_f1,audited_none_f1
+bm25,0.161,0.19,0.029,0.1843,0.2245,0.2749,0.2767
+bge,0.2354,0.285,0.0496,0.1989,0.2447,0.3707,0.4353
+cross_encoder,0.2475,0.32,0.0725,0.2456,0.2794,0.3978,0.4645
+full_cards_llm,0.4406,0.44,-0.0006,0.4295,0.418,0.6154,0.5357
+gahel_s,0.4064,0.385,-0.0214,0.4177,0.3858,0.629,0.5517
+gahel_g,0.4427,0.44,-0.0027,0.4243,0.4126,0.629,0.5517

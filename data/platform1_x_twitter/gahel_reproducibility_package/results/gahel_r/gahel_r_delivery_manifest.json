@@ -1,0 +1,15 @@
+{
+  "version": "gahel_r_delivery_v1.0",
+  "status": "FINAL_PAPER_ANALYSIS_FROZEN",
+  "created_at": "2026-07-26T01:03:45.124483+00:00",
+  "git_commit": "2dc5caf7f0779d9b957afaa470f74946eb9d4b3b",
+  "working_tree_had_uncommitted_delivery_files": true,
+  "file_hashes_csv": "results/gahel_r/gahel_r_delivery_file_hashes.csv",
+  "file_hashes_csv_sha256": "331089d425466c51a3765fe6878b06aa25febdb0664ef7a0b48cdd11cd483738",
+  "notes": [
+    "No base expert was re-run.",
+    "No Expansion Gold was read by the development entry point.",
+    "The Expansion evaluation used the pre-existing frozen prediction files.",
+    "Original provider token/cost telemetry unavailable values are represented as N/A."
+  ]
+}

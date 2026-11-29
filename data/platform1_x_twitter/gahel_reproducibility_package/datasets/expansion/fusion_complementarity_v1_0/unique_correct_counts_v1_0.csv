@@ -1,0 +1,7 @@
+method,correct_n,HEM,unique_correct_n,gahel_g_wrong_method_correct_n,method_wrong_gahel_g_correct_n
+bm25,80,0.160966,5,28,168
+bge,117,0.235412,3,40,143
+cross_encoder,123,0.247485,6,42,139
+full_cards_llm,219,0.440644,2,2,3
+gahel_s,202,0.406439,30,31,49
+gahel_g,220,0.442656,0,0,0

@@ -1,0 +1,5 @@
+retrieval_method,gahel_g_wrong_method_correct_n,method_correct_total_n,method_unique_correct_n,median_atomic_margin_when_rescue,median_episode_margin_when_rescue,p75_atomic_margin_when_rescue
+bge,40,117,3,0.008594,0.013292,0.015789
+cross_encoder,42,123,6,0.234405,0.333512,0.585805
+bm25,28,80,5,1.543322,2.21942,4.438279
+bge_and_cross,34,,,,,

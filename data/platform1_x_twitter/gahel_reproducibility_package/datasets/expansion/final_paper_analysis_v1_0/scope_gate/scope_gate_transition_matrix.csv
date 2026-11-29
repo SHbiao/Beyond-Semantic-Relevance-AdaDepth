@@ -1,0 +1,14 @@
+dataset,predicted_label_transition,n,prediction_unchanged
+Expansion,atomic_exact->atomic_exact,299,299
+Expansion,atomic_exact->none,2,NA
+Expansion,episode_only->episode_only,151,151
+Expansion,episode_only->none,3,NA
+Expansion,none->none,37,37
+Expansion,storyline_only->none,2,NA
+Expansion,storyline_only->storyline_only,3,3
+Pilot,atomic_exact->atomic_exact,35,35
+Pilot,atomic_exact->none,5,NA
+Pilot,episode_only->episode_only,89,89
+Pilot,episode_only->none,33,NA
+Pilot,none->none,26,26
+Pilot,storyline_only->none,12,NA

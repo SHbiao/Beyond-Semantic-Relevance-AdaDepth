@@ -1,0 +1,7 @@
+{
+  "status": "generated_before_expansion_gold_read",
+  "n": 650,
+  "router_model_sha256": "acb2754b6c1bee1c820d75ec6d4187f2ac07bdd88acd37bce45a15f15da5ef69",
+  "prediction_sha256": "b98f5fb3825f8ecb5d98bd821d165c60247beaf891c2f5f453df47b6ceedc3c2",
+  "router_cpu_seconds": 0.13349640000160434
+}

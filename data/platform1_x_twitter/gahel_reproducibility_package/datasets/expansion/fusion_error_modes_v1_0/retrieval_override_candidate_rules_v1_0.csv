@@ -1,0 +1,6 @@
+rule_name,selected_method,covered_n,rescued_n,harmed_n,net_gain_n,switch_precision,harm_rate,covered_gahel_g_HEM,covered_selected_HEM,unchanged_correct_n,unchanged_wrong_n
+cross_bge_same_signature,cross_encoder,323,34,93,-59,0.105263,0.287926,0.482972,0.30031,63,133
+cross_bge_same_signature_and_g_diff,cross_encoder,222,34,93,-59,0.153153,0.418919,0.418919,0.153153,0,95
+cross_bge_same_signature_high_margin,cross_encoder,52,0,12,-12,0.0,0.230769,0.442308,0.211538,11,29
+cross_bge_same_parent_episode,cross_encoder,91,2,12,-10,0.021978,0.131868,0.417582,0.307692,26,51
+bge_none_cross_none_g_linkable,bge,199,33,85,-52,0.165829,0.427136,0.427136,0.165829,0,81

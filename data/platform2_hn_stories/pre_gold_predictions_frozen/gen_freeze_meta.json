@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-11-28T16:34:25",
+  "generator_type": "one_stage_full_card_top1_leaf_bfloat16",
+  "model_dir_name": "m7b",
+  "model_config_sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+  "tokenizer_config_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+  "catalog_sha256": "8b55272d1b47737128be8578904036d866316df2c642dd9fc987b268ea84d58f",
+  "full_card_sys_sha256": "4d1831d74587bd5ae3eb7fecefb0976447bc49acf4b4a2c71efcbdfdd487b1bb",
+  "full_catalog_sha256": "360669a5a8833c316f52175d13a0c5a55c2fd1e3239704e88babd94ba86df385",
+  "decoding": {
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 80
+  }
+}

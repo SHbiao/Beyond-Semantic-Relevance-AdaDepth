@@ -1,0 +1,37 @@
+{
+  "version": "AdaDepth_v1.0_frozen",
+  "files": {
+    "adadepth_m7b_x_exp_299.csv": {
+      "rows": 299,
+      "sha256": "ab8d7fdacd15d81af7f5f82e1daf7965cf57f10edf18112f7c035d868523da3d"
+    },
+    "adadepth_m4b_x_exp_299.csv": {
+      "rows": 299,
+      "sha256": "c0e233613d2524636592d0cbe2a31128f5cfc25f3ef2c1bc045b868d5a003f7a"
+    },
+    "adadepth_m7b_x_pil_35.csv": {
+      "rows": 35,
+      "sha256": "f1d756ed3de85b413a19fa7538c7c64f991a4e1773e4ca8030e35aca1c495c35"
+    },
+    "adadepth_m4b_x_pil_35.csv": {
+      "rows": 35,
+      "sha256": "e21e3ce4121b9e99d105bbc489cc88be2a0a4fa588c171ae1e05bf08311ed752"
+    },
+    "adadepth_m7b_hn_cp1_150.csv": {
+      "rows": 150,
+      "sha256": "cf3974f3e9895a5f1bc8ffce7a949ae4721f8b89936cc9e741fbd33a1d4c0152"
+    },
+    "adadepth_m7b_hn_reserve_72_PRE_GOLD.csv": {
+      "rows": 72,
+      "sha256": "a412ff4ce409e823f82478ea122d385a4bcdfa19e76b66d5c69b85613819a406"
+    },
+    "adadepth_m4b_hn_cp1_150.csv": {
+      "rows": 150,
+      "sha256": "9fa977892e16f7d7fc41497625b099bcbbe2a39a718a0f9ad36698c119bd6ad5"
+    },
+    "adadepth_m4b_hn_reserve_72_PRE_GOLD.csv": {
+      "rows": 72,
+      "sha256": "c7ea0679e7d23d512249b26d73fa4d12db9caa14eeb90181eea9fc31475c3600"
+    }
+  }
+}

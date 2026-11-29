@@ -1,0 +1,5 @@
+﻿method,completed_api_responses,failed_attempt_records,raw_attempt_records,api_call_count,mean_latency_seconds,total_latency_seconds,total_input_tokens,total_output_tokens,token_source,prediction_file
+flat_open_set_llm,650,36,686,686,6.9429,4512.868,NA,NA,NA,predictions/flat_open_set_llm_predictions_650.csv
+top_down_hierarchical_llm,1718,0,1718,1718,3.3552,5764.161,NA,NA,NA,predictions/top_down_hierarchical_llm_predictions_650.csv
+retrieve_then_reason_llm,650,0,650,650,6.8771,4470.141,NA,NA,NA,predictions/retrieve_then_reason_llm_predictions_650.csv
+full_cards_hierarchy_validated,0,0,0,0,NA,NA,NA,NA,NA,predictions/full_cards_hierarchy_validated_predictions_650.csv

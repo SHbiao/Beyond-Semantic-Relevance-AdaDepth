@@ -1,0 +1,81 @@
+{
+  "version": "event_card_v3.2",
+  "status": "frozen",
+  "frozen_at": "2026-07-21T12:00:37.829694+00:00",
+  "event_ids_changed": false,
+  "candidate_structure_changed": false,
+  "semantic_changes_after_freeze": false,
+  "change_policy": "version bump and changelog required; do not overwrite v3.2",
+  "storyline_count": 4,
+  "episode_count": 14,
+  "atomic_trace_row_count": 23,
+  "stable_episode_targets": 14,
+  "active_atomic_targets": 16,
+  "sparse_but_usable_atomic": 1,
+  "demoted_atomic_candidates": 6,
+  "evaluable_episode_atomic_targets": 31,
+  "stable_metric_targets": 30,
+  "manual_override_count": 0,
+  "IFT2_generic_loss_policy": "parent_episode_only",
+  "C3_status": "invalid_for_intended_fallback_test",
+  "C3b_threshold_retest_conducted": false,
+  "C3b_jointly_eligible_n": 4,
+  "C3b_max_possible_after_dispute_inclusion_n": 7,
+  "freeze_candidate_file_hash_check": {
+    "storylines_v3_2_freeze_candidate.csv": {
+      "expected": "a39885cd929897d8d7e4355e6e2c501b3fc12ce3d3f5592748aeb733773d0920",
+      "actual": "a39885cd929897d8d7e4355e6e2c501b3fc12ce3d3f5592748aeb733773d0920",
+      "ok": true
+    },
+    "episodes_v3_2_freeze_candidate.csv": {
+      "expected": "6c2e82254f7649acf9005f2cd911540a902dcda240f503034fa7f87ef6b6a1b2",
+      "actual": "6c2e82254f7649acf9005f2cd911540a902dcda240f503034fa7f87ef6b6a1b2",
+      "ok": true
+    },
+    "atomic_events_v3_2_freeze_candidate.csv": {
+      "expected": "cfd2fc2bfb92bdbf462734f613c19a630847eb6eaca5d3691fa6d95130002635",
+      "actual": "cfd2fc2bfb92bdbf462734f613c19a630847eb6eaca5d3691fa6d95130002635",
+      "ok": true
+    },
+    "IFT2_generic_loss_fallback_policy.md": {
+      "expected": "a47193f6632a29a6d9c3da712b422c98e5fbdc423af72b087a4bddf9deba1ff1",
+      "actual": "a47193f6632a29a6d9c3da712b422c98e5fbdc423af72b087a4bddf9deba1ff1",
+      "ok": true
+    },
+    "C3_invalidity_and_C3b_sparsity_note.md": {
+      "expected": "37c222556d5dfcb45d6fd0c82ffb98815ca8651c0e1dc1a17abbe354e543e729",
+      "actual": "37c222556d5dfcb45d6fd0c82ffb98815ca8651c0e1dc1a17abbe354e543e729",
+      "ok": true
+    },
+    "event_card_validation_status.csv": {
+      "expected": "33d199d2c850b77bf60401d32eed88f30c1cdb1998b0c803bcfc3039ca5850cc",
+      "actual": "33d199d2c850b77bf60401d32eed88f30c1cdb1998b0c803bcfc3039ca5850cc",
+      "ok": true
+    },
+    "event_card_v3_2_freeze_candidate_report.md": {
+      "expected": "a2beadaac6f71c4f20ec453758020ffae2e5b4c8b96a954538f04ca5a1f78de6",
+      "actual": "a2beadaac6f71c4f20ec453758020ffae2e5b4c8b96a954538f04ca5a1f78de6",
+      "ok": true
+    },
+    "event_card_v3_2_freeze_candidate_manifest.json": {
+      "expected": "a6bbf2b2751887dfde10304cdc5ef6560a8712cf12f8b5d0f2a9f9fffe2db6ef",
+      "actual": "a6bbf2b2751887dfde10304cdc5ef6560a8712cf12f8b5d0f2a9f9fffe2db6ef",
+      "ok": true
+    }
+  },
+  "validation_error_count": 0,
+  "validation_errors": [],
+  "output_hashes": {
+    "storylines_v3_2_frozen.csv": "8c4d053b8632f7b1dd558fe38941023fa722778878b74b2fa5085ba913277d96",
+    "episodes_v3_2_frozen.csv": "a1fc7f618806b9c367cbda23ede3101f8cee21f7fb5383c253e3e13576cfacd7",
+    "atomic_events_v3_2_frozen.csv": "6f4ffa51b4aa14d740e63d748d0cf09edf6f1a262f7dc40af3ccf6cda88167de",
+    "event_card_validation_status_frozen.csv": "33d199d2c850b77bf60401d32eed88f30c1cdb1998b0c803bcfc3039ca5850cc",
+    "IFT2_generic_loss_fallback_policy.md": "a47193f6632a29a6d9c3da712b422c98e5fbdc423af72b087a4bddf9deba1ff1",
+    "C3_invalidity_and_C3b_sparsity_note.md": "37c222556d5dfcb45d6fd0c82ffb98815ca8651c0e1dc1a17abbe354e543e729",
+    "event_card_v3_2_freeze_report.md": "0806669dd70a2c9fdd38a5d86726655a3e46d460484dca2d486f79fe4f01ffdc"
+  },
+  "registry_hashes": {
+    "event_card_registry_6storyline_v1.0_frozen.csv": "2c2f1fac9ae6e6d4c32734096cd6fe469f7bec82c0191ebcab6913bf9b81503c",
+    "event_card_registry_6storyline_v1.0_frozen.json": "f00ffe5ad1588c082ddc83bf24a1037c99831415a8f2e9d0098b1a29c3109c04"
+  }
+}

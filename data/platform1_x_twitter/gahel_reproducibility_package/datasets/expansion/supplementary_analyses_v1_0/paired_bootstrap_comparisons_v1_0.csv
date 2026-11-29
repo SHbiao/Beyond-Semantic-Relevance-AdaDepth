@@ -1,0 +1,9 @@
+split,metric,method_a,method_b,n,method_a_value,method_b_value,diff_a_minus_b,bootstrap_ci_low,bootstrap_ci_high,bootstrap_p_two_sided_approx,bootstrap_repetitions,bootstrap_seed
+full_expansion,HEM,gahel_g,full_cards_llm,497,0.442656,0.440644,0.002012,-0.006036,0.012072,0.8114,10000,2026072301
+full_expansion,assignment_macro_f1,gahel_g,full_cards_llm,497,0.424288,0.429534,-0.005246,-0.031014,0.015113,0.723,10000,2026072301
+full_expansion,none_f1,gahel_g,full_cards_llm,497,0.629032,0.615385,0.013648,-0.027312,0.060068,0.5604,10000,2026072301
+hard_pool,hard_HEM,gahel_g,full_cards_llm,109,0.541284,0.513761,0.027523,0.0,0.06422,0.092,10000,2026072301
+full_expansion,none_f1,gahel_s,full_cards_llm,497,0.629032,0.615385,0.013648,-0.027073,0.062807,0.5418,10000,2026072301
+full_expansion,HEM,gahel_s,full_cards_llm,497,0.406439,0.440644,-0.034205,-0.070423,0.002012,0.0732,10000,2026072301
+audited_subset,HEM,gahel_g,full_cards_llm,200,0.44,0.44,0.0,-0.015,0.015,1.0,10000,2026072301
+audited_subset,HEM,gahel_s,full_cards_llm,200,0.385,0.44,-0.055,-0.11,0.0,0.052,10000,2026072301

@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "source_group": "HARD_POOL",
+      "n": 109,
+      "atomic_exact": 6,
+      "episode_only": 28,
+      "storyline_only": 12,
+      "none": 63
+    },
+    {
+      "source_group": "SL24_CROWDSTRIKE_OUTAGE",
+      "n": 115,
+      "atomic_exact": 13,
+      "episode_only": 102,
+      "storyline_only": 0,
+      "none": 0
+    },
+    {
+      "source_group": "SL23_VISION_PRO_ROLLOUT",
+      "n": 112,
+      "atomic_exact": 45,
+      "episode_only": 49,
+      "storyline_only": 9,
+      "none": 9
+    },
+    {
+      "source_group": "SL23_STARSHIP_FLIGHT_TESTS",
+      "n": 95,
+      "atomic_exact": 41,
+      "episode_only": 27,
+      "storyline_only": 21,
+      "none": 6
+    },
+    {
+      "source_group": "SL24_EU_AI_ACT",
+      "n": 75,
+      "atomic_exact": 28,
+      "episode_only": 38,
+      "storyline_only": 7,
+      "none": 2
+    }
+  ]
+}

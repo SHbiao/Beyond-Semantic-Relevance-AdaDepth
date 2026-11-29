@@ -1,0 +1,10 @@
+oracle_set,methods,n,oracle_correct_n,oracle_HEM,gahel_g_correct_n,gain_vs_gahel_g_n,loss_vs_gahel_g_n,oracle_HEM_gain_vs_gahel_g
+gahel_g+full_cards_llm,gahel_g|full_cards_llm,497,222,0.44668,220,2,0,0.004024
+gahel_g+cross_encoder,gahel_g|cross_encoder,497,262,0.527163,220,42,0,0.084507
+gahel_g+bge,gahel_g|bge,497,260,0.523139,220,40,0,0.080483
+gahel_g+bm25,gahel_g|bm25,497,248,0.498994,220,28,0,0.056338
+gahel_g+gahel_s,gahel_g|gahel_s,497,251,0.50503,220,31,0,0.062374
+llm_trio,full_cards_llm|gahel_s|gahel_g,497,253,0.509054,220,33,0,0.066398
+retrieval_trio,bm25|bge|cross_encoder,497,153,0.307847,220,53,0,-0.134809
+gahel_g+full+cross+bge,gahel_g|full_cards_llm|cross_encoder|bge,497,270,0.54326,220,50,0,0.100604
+all_six,bm25|bge|cross_encoder|full_cards_llm|gahel_s|gahel_g,497,305,0.613682,220,85,0,0.171026
