@@ -28,11 +28,11 @@
 
 \begin{abstract}
 Linking open-world social posts and news headlines to hierarchical event ontologies requires deciding not only topical relevance, but also \emph{evidence-supported stopping depth}: when textual evidence justifies descending to a fine-grained leaf versus backing off to a coarser ancestor.
-Across two platforms (X/Twitter and Hacker News), nine Storylines, and 1,177 annotated records (including a dual-audited prospective blind split, \texttt{Reserve-160}, $\kappa=0.852$), we observe an \emph{All-Backoff Paradox}: 66.4\% (184/277) of held-out errors stem from over-descending into unsupported Atomic leaves, so blanket backoff raises exact match by $+3.62$--$16.25$~pp on low-density splits yet lowers high-density accuracy by $-7.50$~pp.
+Across two platforms (X/Twitter and Hacker News), nine Storylines, and 1,177 annotated records (including a prospective blind split, \texttt{Reserve-160}, with 80 dual-audited items, $\kappa=0.852$), we observe an \emph{All-Backoff Paradox}: 66.4\% (184/277) of held-out errors stem from over-descending into unsupported Atomic leaves, so blanket backoff raises exact match by $+3.62$--$16.25$~pp on low-density splits yet lowers high-density accuracy by $-7.50$~pp.
 Benchmarking 15+ IR, NLI, selective-prediction, and hierarchical-hedging (DARTS) baselines shows none reliably beats All-Backoff.
 Through causal falsifications, counterfactual span masking, and direct $\Delta(e,a)$ verification on \texttt{Qwen2.5-7B} and \texttt{Phi-4-mini}, we link 3-null representation centering ($L_{\mathrm{cal}}$) and prompt log-odds via card-intrinsic \emph{Granularity Gap} $\Delta(e,a)$.
-We unify scope gating, path decoding, and zero-parameter stopping-depth calibration (\textbf{\texttt{AdaDepth}}) inside \textbf{\texttt{EviLink}}.
-Direct $\Delta(e,a)$ verification excels on high-gap Hacker News (0.90--0.95~AUC even with auto-extracted $\widehat{\Delta}_{\mathrm{auto}}$) yet falls below All-Backoff on noisy X/Twitter ($-1.61$~pp), whereas \texttt{AdaDepth} achieves the top $+2.97$~pp 8-cell mean gain (7/8 cells) and stronger Risk--Coverage frontiers across both regimes.
+We unify scope gating, path decoding, and zero-parameter calibration (\textbf{\texttt{AdaDepth}}) inside \textbf{\texttt{EviLink}}.
+Direct $\Delta(e,a)$ verification excels on high-gap Hacker News (0.87--0.90~AUC with auto-extracted $\widehat{\Delta}_{\mathrm{auto}}$; 0.88--0.95 with manual $\Delta$) yet falls below All-Backoff on noisy X/Twitter ($-1.61$~pp), whereas \texttt{AdaDepth} achieves the top $+2.97$~pp 8-cell mean gain (7/8 cells) and stronger Risk--Coverage frontiers.
 \end{abstract}
 
 \begin{CCSXML}
@@ -313,9 +313,14 @@ Single-child episodes whose Atomic card largely paraphrases the Episode yield lo
 \textbf{2. Robust MAD Standardization and Gap-Weighted Fusion.}
 Because representation margins ($\sim 10^{-2}$) and prompt log-odds ($\sim 10^1$) live on incommensurate scales, we standardize each signal $x\in\{L_{\mathrm{cal}}, \mathrm{SymDiff}, \mathrm{Direct}_{AB}\}$ across the unlabeled leaf-candidate batch $\mathcal{C}_{\mathrm{leaf}}$ using outlier-resistant Median Absolute Deviation (MAD):
 \begin{equation}\label{eq:mad}
-z(x_i) = \frac{x_i - \mathrm{median}(x)}{1.4826\,\mathrm{MAD}(x) + \epsilon}, \qquad \mathrm{MAD}(x) = \mathrm{median}\bigl(|x - \mathrm{median}(x)|\bigr),
+z(x_i) = \frac{x_i - \mathrm{median}(x)}{\hat{\sigma}(x)}, \qquad
+\hat{\sigma}(x) =
+\begin{cases}
+1.4826\,\mathrm{MAD}(x), & \mathrm{MAD}(x) > 0,\\
+\mathrm{std}(x), & \mathrm{MAD}(x) = 0,
+\end{cases}
 \end{equation}
-with $\epsilon=10^{-6}$ (falling back to standard deviation if $\mathrm{MAD}=0$).
+where $\mathrm{MAD}(x) = \mathrm{median}(|x - \mathrm{median}(x)|)$ (setting $z(x_i)=0$ for constant vectors with $\hat{\sigma}(x)=0$, using $10^{-8}$ numerical zero tolerance in implementation).
 Setting $z_{\mathrm{prm}}(i) = 0.5\,\bigl(z(\mathrm{SymDiff}_i) + z(\mathrm{Direct}_{AB,i})\bigr)$, the fused \texttt{AdaDepth} sufficiency score is
 \begin{equation}\label{eq:adadepth_score}
 S_{\mathrm{AdaDepth}}(i) = \bigl(1 - w_{\mathrm{gap}}(\hat{e}_i,\hat{a}_i)\bigr)\,z(L_{\mathrm{cal},i}) + w_{\mathrm{gap}}(\hat{e}_i,\hat{a}_i)\,z_{\mathrm{prm}}(i).
@@ -380,14 +385,14 @@ Under $m(p;e,a) = \mu_{\mathrm{ev}}(p;e,a) + \beta_{e,a}$, averaging over $\math
 \end{proof}
 
 \begin{proposition}[Decoupled Prevalence-Anchored Quantile Control and Exact HEM Decomposition]\label{prop:quantile}
-Let $S_{\mathrm{AdaDepth}}$ be any fused score whose threshold is set by $\hat{\tau}_{\mathrm{Ada}} = \mathrm{Quantile}_{1-\hat{\pi}_L}(S_{\mathrm{AdaDepth}})$, and let $\tilde{x}_i = \alpha x_i + \gamma$ be any strictly positive affine drift ($\alpha>0,\gamma\in\mathbb{R}$) affecting a prompt log-odds component $x\in\{\mathrm{SymDiff}, \mathrm{Direct}_{AB}\}$ due to instruction-tuning bias or domain shift.
+Let $S_{\mathrm{AdaDepth}}$ be the fused score whose threshold is set by $\hat{\tau}_{\mathrm{Ada}} = \mathrm{Quantile}_{1-\hat{\pi}_L}(S_{\mathrm{AdaDepth}})$, and let $\tilde{x}_i = \alpha x_i + \gamma$ be any strictly positive affine drift ($\alpha>0,\gamma\in\mathbb{R}$) affecting a non-constant prompt log-odds component $x\in\{\mathrm{SymDiff}, \mathrm{Direct}_{AB}\}$ ($\hat{\sigma}(x) > 0$) due to instruction-tuning bias or domain shift.
 For any decision rule retaining a leaf subset $\mathcal{K}\subseteq\mathcal{C}_{\mathrm{leaf}}$ of size $K = |\mathcal{K}|$, let $k_1 = \sum_{i\in\mathcal{K}}\mathbb{I}[\mathrm{KeepOK}_i=1]$, $k_2 = \sum_{i\in\mathcal{K}}\mathbb{I}[\mathrm{BackoffOK}_i=1]$, and $k_3 = K - k_1 - k_2$ denote the kept counts of correct leaves, rescuable over-descends, and upstream errors.
 Then:
-(i)~the KEEP/BACKOFF decision vector $\mathrm{Dec}_{\hat{\tau}_{\mathrm{Ada}}}$ is strictly invariant to $(\alpha,\gamma)$;
+(i)~the KEEP/BACKOFF decision vector $\mathrm{Dec}_{\hat{\tau}_{\mathrm{Ada}}}$ is invariant to $(\alpha,\gamma)$;
 (ii)~end-to-end exact match obeys the exact identity $\mathrm{HEM}(\mathcal{K}) - \mathrm{HEM}_{\mathrm{All\text{-}BO}} = (k_1 - k_2)/N$; consequently, at identical keep budget $K$ (specificity $\bar{D}=2+K/|\mathcal{C}_{\mathrm{leaf}}|$), higher \texttt{KeepOK} retention ($k_1$) strictly guarantees higher $\mathrm{HEM}$ on the decisive subset ($k_3=0$, where $k_2 = K - k_1$), and more generally in open-set streams whenever kept \texttt{BackoffOK} count does not increase faster than \texttt{KeepOK} ($\Delta k_1 > \Delta k_2$).
 \end{proposition}
 \begin{proof}
-(i)~Under any positive affine shift $\tilde{x}_i = \alpha x_i + \gamma$ ($\alpha>0$), $\mathrm{median}(\tilde{x}) = \alpha\,\mathrm{median}(x)+\gamma$ and $\mathrm{MAD}(\tilde{x}) = \alpha\,\mathrm{MAD}(x)$, so $z(\tilde{x}_i) = z(x_i)$ (up to negligible $\epsilon$) and $S_{\mathrm{AdaDepth}}$ is invariant; since $\hat{\pi}_L$ depends only on $L_{\mathrm{cal}}$, $\mathrm{Dec}_{\hat{\tau}_{\mathrm{Ada}}}$ is invariant to prompt logit drift $(\alpha,\gamma)$.
+(i)~Under any positive affine shift $\tilde{x}_i = \alpha x_i + \gamma$ ($\alpha>0$) on a non-constant vector ($\hat{\sigma}(x)>0$), $\mathrm{median}(\tilde{x}) = \alpha\,\mathrm{median}(x)+\gamma$, $\mathrm{MAD}(\tilde{x}) = \alpha\,\mathrm{MAD}(x)$, and $\mathrm{std}(\tilde{x}) = \alpha\,\mathrm{std}(x)$, hence $\hat{\sigma}(\tilde{x}) = \alpha\,\hat{\sigma}(x)$ and $z(\tilde{x}_i) = \frac{\alpha(x_i-\mathrm{median}(x))}{\alpha\,\hat{\sigma}(x)} = z(x_i)$ identically. Thus $S_{\mathrm{AdaDepth}}$ is invariant, and because $\hat{\pi}_L$ depends solely on $L_{\mathrm{cal}}$, $\mathrm{Dec}_{\hat{\tau}_{\mathrm{Ada}}}$ is invariant to $(\alpha,\gamma)$.
 (ii)~Relative to unconditional All-Backoff (which scores exact match on all \texttt{BackoffOK} items and zero on \texttt{KeepOK} and upstream-error items), retaining $\mathcal{K}$ gains $+1$ exact match on each of the $k_1$ kept \texttt{KeepOK} items, loses $-1$ exact match on each of the $k_2$ kept \texttt{BackoffOK} items, and incurs $0$ change on the $k_3$ kept upstream errors, yielding $\mathrm{HEM}(\mathcal{K}) - \mathrm{HEM}_{\mathrm{All\text{-}BO}} = (k_1 - k_2)/N$.
 When $k_3=0$ (no upstream errors in $\mathcal{C}_{\mathrm{leaf}}$), $k_2 = K - k_1$ gives $\mathrm{HEM}(\mathcal{K}) - \mathrm{HEM}_{\mathrm{All\text{-}BO}} = (2k_1 - K)/N$, which is strictly increasing in $k_1$ at fixed $K$.
 In open-set streams with $k_3 > 0$, substituting a kept upstream error ($k_3$, cost $0$) with a \texttt{BackoffOK} item ($k_2$, cost $-1$) can offset a smaller increase in $k_1$; thus net exact-match improvement requires $\Delta(k_1 - k_2) > 0$.
@@ -407,7 +412,7 @@ Over identical frozen leaf candidate sets $\mathcal{C}_{\mathrm{leaf}}$ across a
   \item \textbf{Modern Dense Bi-Encoder IR:} \texttt{BAAI/bge-large-en-v1.5} \citep{xiao2024cpack} cosine margin $\langle e(p), e(c_a)\rangle - \langle e(p), e(c_e)\rangle$, evaluated both raw and with 3-null centering.
   \item \textbf{Neural Cross-Encoder Reranker:} \nolinkurl{cross-encoder/ms-marco-MiniLM-L-6-v2} \citep{wang2020minilm} relevance margin $r(p,c_a) - r(p,c_e)$ (raw and 3-null centered).
   \item \textbf{Modern NLI Entailment Classifiers:} \nolinkurl{MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli} \citep{he2023debertav3,laurer2024less} and \nolinkurl{facebook/bart-large-mnli} \citep{lewis2020bart}, scoring Child-minus-Parent entailment log-odds margin (raw and 3-null centered).
-  \item \textbf{Selective Prediction \& Hierarchical Hedging:} Maximum Softmax Probability (\textbf{MSP}), \textbf{Negative Entropy} \citep{geifman2017selective}, and hierarchical accuracy--specificity hedging (\textbf{DARTS}; \citealp{deng2012hedging}) using A/B option posteriors ($P(\text{leaf}) = \sigma(\mathrm{Direct}_{AB})$, hedging to parent Episode when $P(\text{leaf}) < \lambda_{\mathrm{DARTS}}$ with equal-reward threshold $\lambda_{\mathrm{DARTS}} = 0.5$, i.e., $\mathrm{Direct}_{AB} < 0$, and full curve sweep for AURC). Under matched-budget $\hat{\pi}_L$ evaluation, we audit both inclusive quantile thresholding ($S \ge \hat{\tau}$) and strict exact-$K$ uniform tie-breaking to account for discrete logit ties.
+  \item \textbf{Selective Prediction \& Hierarchical Hedging:} Maximum Softmax Probability (\textbf{MSP}, keeping when $\max(P_A,P_B)\ge 0.75$), \textbf{Negative Entropy} (keeping when binary entropy $H\le 0.5$~bits) \citep{geifman2017selective}, and hierarchical accuracy--specificity hedging (\textbf{DARTS}; \citealp{deng2012hedging}) using A/B option posteriors $P(\text{leaf}) = \sigma(\mathrm{Direct}_{AB})$. Following \citet{deng2012hedging}, DARTS maximizes expected information gain $P(\text{leaf})\cdot I_{\mathrm{atomic}}$ vs.\ $1.0\cdot I_{\mathrm{episode}}$, keeping the leaf iff $P(\text{leaf}) \ge \lambda_{\mathrm{DARTS}} = \log_2|\mathcal{E}|/\log_2|\mathcal{A}|$ ($0.931$ on X-Exp, $0.500$ on X-Pilot, and $0.832$ on HN Stories), with full curve sweep for AURC. Under matched-budget $\hat{\pi}_L$ evaluation, we audit both inclusive quantile thresholding ($S \ge \hat{\tau}$) and strict exact-$K$ uniform tie-breaking to account for discrete logit ties.
   \item \textbf{LLM Diagnostic \& Supervised Comparators:} Free-form evidence self-audit (\texttt{T2}), supervised leave-one-storyline-out (LOSO) regularized logistic regression, individual zero-parameter signals ($L_{\mathrm{cal}}$, \texttt{SymDiff}, \texttt{Direct\_AB}), and a fixed-weight ablation (\textbf{\texttt{Fixed-0.5} + $\hat{\pi}_L$}, setting $w_{\mathrm{gap}}\equiv 0.5$) to isolate the contribution of ontology-intrinsic gap gating in \texttt{AdaDepth}.
 \end{enumerate}
 All paired comparisons report 10,000-resample paired bootstrap 95\% confidence intervals (seed \texttt{20261128}) and exact two-sided McNemar tests on discordant outcomes \citep{efron1993}. All GPU benchmarks run on a single NVIDIA RTX~PRO~4500 GPU with VRAM and throughput logged directly.
@@ -1005,7 +1010,8 @@ HN-All-480 / Phi-4 (0.523) & $0.524 \pm 0.005$ & $0.527 \pm 0.004$ & $0.529 \pm 
 \caption{Pre-annotation prediction freeze inventory and file consistency check for Stage-2 Blind \texttt{Reserve-160} (6 primary artifacts shown out of 12 locked prior to dual annotation; full checksum records are included in the reproducibility package).}
 \label{tab:app_freeze}
 \footnotesize
-\setlength{\tabcolsep}{5.0pt}
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llcc}
 \toprule
 Frozen Prediction Artifact & Model Role & Scope & Consistency Check \\
@@ -1017,7 +1023,8 @@ Frozen Prediction Artifact & Model Role & Scope & Consistency Check \\
 \texttt{bi\_bge\_large\_hn\_all.jsonl} & BGE-large-en-v1.5 Bi-Encoder & 222 HN cands. & Pass \\
 \texttt{ce\_minilm\_hn\_all.jsonl} & MiniLM-L6 Cross-Encoder & 222 HN cands. & Pass \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \FloatBarrier
