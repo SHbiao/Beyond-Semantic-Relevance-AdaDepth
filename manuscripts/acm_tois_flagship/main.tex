@@ -6,6 +6,12 @@
 \usepackage{enumitem}
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
 \usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{placeins}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
 
 \newtheorem{proposition}{Proposition}
 
@@ -1014,7 +1020,7 @@ Frozen Prediction Artifact & Model Role & Scope & Consistency Check \\
 \end{tabular}
 \end{table}
 
-\clearpage
+\FloatBarrier
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 
