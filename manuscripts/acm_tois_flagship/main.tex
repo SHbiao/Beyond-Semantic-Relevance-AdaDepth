@@ -313,14 +313,9 @@ Single-child episodes whose Atomic card largely paraphrases the Episode yield lo
 \textbf{2. Robust MAD Standardization and Gap-Weighted Fusion.}
 Because representation margins ($\sim 10^{-2}$) and prompt log-odds ($\sim 10^1$) live on incommensurate scales, we standardize each signal $x\in\{L_{\mathrm{cal}}, \mathrm{SymDiff}, \mathrm{Direct}_{AB}\}$ across the unlabeled leaf-candidate batch $\mathcal{C}_{\mathrm{leaf}}$ using outlier-resistant Median Absolute Deviation (MAD):
 \begin{equation}\label{eq:mad}
-z(x_i) = \frac{x_i - \mathrm{median}(x)}{\hat{\sigma}(x)}, \qquad
-\hat{\sigma}(x) =
-\begin{cases}
-1.4826\,\mathrm{MAD}(x), & \mathrm{MAD}(x) > 0,\\
-\mathrm{std}(x), & \mathrm{MAD}(x) = 0,
-\end{cases}
+z(x_i) = \frac{x_i - \mathrm{median}(x)}{\hat{\sigma}(x)}, \qquad \mathrm{MAD}(x) = \mathrm{median}\bigl(|x - \mathrm{median}(x)|\bigr),
 \end{equation}
-where $\mathrm{MAD}(x) = \mathrm{median}(|x - \mathrm{median}(x)|)$ (setting $z(x_i)=0$ for constant vectors with $\hat{\sigma}(x)=0$, using $10^{-8}$ numerical zero tolerance in implementation).
+where $\hat{\sigma}(x) = 1.4826\,\mathrm{MAD}(x)$ if $\mathrm{MAD}(x) > 0$ and $\hat{\sigma}(x) = \mathrm{std}(x)$ otherwise (setting $z(x_i)=0$ for constant vectors with $\hat{\sigma}(x)=0$, using $10^{-8}$ numerical tolerance in implementation).
 Setting $z_{\mathrm{prm}}(i) = 0.5\,\bigl(z(\mathrm{SymDiff}_i) + z(\mathrm{Direct}_{AB,i})\bigr)$, the fused \texttt{AdaDepth} sufficiency score is
 \begin{equation}\label{eq:adadepth_score}
 S_{\mathrm{AdaDepth}}(i) = \bigl(1 - w_{\mathrm{gap}}(\hat{e}_i,\hat{a}_i)\bigr)\,z(L_{\mathrm{cal},i}) + w_{\mathrm{gap}}(\hat{e}_i,\hat{a}_i)\,z_{\mathrm{prm}}(i).
